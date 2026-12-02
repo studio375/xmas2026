@@ -54,33 +54,33 @@ export class PlayerController
     private createAnimations()
     {
         if (this.scene.anims.exists('left')) return;
-        this.scene.anims.create({
-            key: 'left',
-            frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: 0, end: 3 }),
-            frameRate: 10,
-            repeat: -1
-        });
+
+        if(this.isMainGame){
+            this.scene.anims.create({
+                key: 'left',
+                frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: 1, end: 4 }),
+                frameRate: 10,
+                repeat: -1
+            });
+            this.scene.anims.create({
+                key: 'down',
+                frames: [{ key: ASSET_KEYS.dude, frame: 0 }],
+                frameRate: 20,
+            });
+        }
 
         this.scene.anims.create({
             key: 'turn',
-            frames: [{ key: ASSET_KEYS.dude, frame: 4 }],
+            frames: [{ key: ASSET_KEYS.dude, frame: (this.isMainGame)?5:0 }],
             frameRate: 20
         });
 
         this.scene.anims.create({
             key: 'right',
-            frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: 5, end: 8 }),
+            frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: (this.isMainGame)?6:1, end: (this.isMainGame)?9:4 }),
             frameRate: 10,
             repeat: -1
         });
-
-        if (this.scene.textures.get(ASSET_KEYS.dude).has('9')) {
-            this.scene.anims.create({
-                key: 'down',
-                frames: [{ key: ASSET_KEYS.dude, frame: 9 }],
-                frameRate: 20,
-            });
-        }
     }
 
     update()

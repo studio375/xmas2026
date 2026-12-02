@@ -62,9 +62,9 @@ export class Game extends Scene
         var spriteImg = (this.isMainGame)?'sprite':'babbo';
         var frameWidth = (this.selectedPlayerObject.frameWidth)?this.selectedPlayerObject.frameWidth:98;
         var frameHeight = (this.selectedPlayerObject.frameHeight)?this.selectedPlayerObject.frameHeight:190;
-        if(!this.isMainGame && this.selectedPlayerObject.name === 'Rams'){
-            frameWidth = 197;
-            frameHeight = 190;
+        if(!this.isMainGame){
+            frameWidth = 206;
+            frameHeight = 199;
         }
         this.load.spritesheet(
             ASSET_KEYS.dude,
