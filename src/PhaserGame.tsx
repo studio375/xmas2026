@@ -3,6 +3,7 @@ import StartGame from './game/main';
 import { EventBus } from './game/EventBus';
 import { useStore } from './store/useStore';
 import { gsap } from './helpers/gsap';
+import { Howl } from 'howler';
 
 export interface IRefPhaserGame
 {
@@ -17,7 +18,29 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean }>(functi
     const [currentScene, setCurrentScene] = useState<Phaser.Scene | null>(null);
     const selectedPlayer = useStore(state => state.selectedPlayer);
     const divRef = useRef<HTMLDivElement | null>(null);
-    const { gameStep } = useStore();
+    const musicRef = useRef<Howl | null>(null);
+    const { gameStep, musicEnabled } = useStore();
+
+    useEffect(() => {
+        musicRef.current = new Howl({
+            src: ['/assets/sounds/main-music.mp3'],
+            loop: true,
+            volume: 0.05,
+        });
+        return () => {
+            musicRef.current?.stop();
+            musicRef.current?.unload();
+            musicRef.current = null;
+        };
+    }, []);
+
+    useEffect(() => {
+        const music = musicRef.current;
+        if (!music) return;
+        music.mute(!musicEnabled);
+        if (musicEnabled && !music.playing()) music.play();
+    }, [musicEnabled]);
+
 
     //valorizzo il ref del forward ref come un oggetto con dentro l'istanza del gioco e l'istanza della scena
     useImperativeHandle(ref, () => ({

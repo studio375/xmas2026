@@ -1,6 +1,7 @@
 import type { Character, ClueVariable } from "@/helpers/gameData";
 import type { Difficulty } from "@/helpers/gameConfig";
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export type SuspectStatus = 'neutral' | 'excluded' | 'suspected';
 type GameOverlay = 'clues' | 'suspected';
@@ -17,6 +18,8 @@ interface GameSession {
    guilty: Character | null;
    difficulty: Difficulty;
    selectedGuilty: Character | null;
+   musicEnabled: boolean;
+   effectsEnabled: boolean;
 }
 
 interface GameState extends GameSession {
@@ -30,6 +33,8 @@ interface GameState extends GameSession {
    restartGame: () => void;
    resetGame: () => void;
    setSelectedGuilty: (character: Character | null) => void;
+   setMusicEnabled: (enabled: boolean) => void;
+   setEffectsEnabled: (enabled: boolean) => void;
 }
 
 const initialState: GameSession = {
@@ -43,13 +48,17 @@ const initialState: GameSession = {
    guilty: null,
    difficulty: 'medium',
    selectedGuilty: null,
+   musicEnabled: true,
+   effectsEnabled: true,
 };
 
-export const useStore = create<GameState>((set) => ({
+export const useStore = create<GameState>()(persist((set) => ({
    ...initialState,
    setShowComponents: (showComponents) => set({showComponents}),
    setDifficulty: (difficulty) => set({difficulty}),
    setSelectedGuilty: (selectedGuilty) => set({selectedGuilty}),
+   setMusicEnabled: (musicEnabled) => set({musicEnabled}),
+   setEffectsEnabled: (effectsEnabled) => set({effectsEnabled}),
    cycleSuspect: (characterId) => set(state => { //state è la variabile di set che sta è a disposizione per leggere lo stato corrente della variabile suspectStatuses
       const current = state.suspectStatuses[characterId] ?? 'neutral';
       const next: SuspectStatus = current === 'neutral' ? 'excluded' : current === 'excluded' ? 'suspected' : 'neutral';
@@ -64,8 +73,14 @@ export const useStore = create<GameState>((set) => ({
       guilty,
       clues,
       difficulty: state.difficulty,
+      musicEnabled: state.musicEnabled,
+      effectsEnabled: state.effectsEnabled,
    })),
-   resetGame: () => set(initialState),
+   resetGame: () => set(state => ({
+      ...initialState,
+      musicEnabled: state.musicEnabled,
+      effectsEnabled: state.effectsEnabled,
+   })),
    setGameStep: (gameStep) => set({gameStep}),
    restartGame: () => set(state => ({
       ...initialState,
@@ -73,5 +88,14 @@ export const useStore = create<GameState>((set) => ({
       selectedGuilty: state.selectedGuilty,
       selectedPlayer: state.guilty,
       gameStep: 'revealGuilty',
+      difficulty: state.difficulty,
+      musicEnabled: state.musicEnabled,
+      effectsEnabled: state.effectsEnabled,
    })),
+}), {
+   name: 'xmas2026-audio-preferences',
+   partialize: (state) => ({
+      musicEnabled: state.musicEnabled,
+      effectsEnabled: state.effectsEnabled,
+   }),
 }));

@@ -116,6 +116,7 @@ export class PlayerController
             if ((this.cursors.up.isDown || this.cursors.space.isDown || this.keyW.isDown) && this.sprite.body?.blocked.down)
             {
                 this.sprite.setVelocityY(GAME_CONFIG.jumpVelocity);
+                EventBus.emit('jump');
             }
         }else{
             if(this.lastSceneAction === 'sneaky'){

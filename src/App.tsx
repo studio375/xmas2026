@@ -17,13 +17,14 @@ import GameResult from './components/gameResult';
 import { GAME_DATA } from './helpers/gameData';
 import ClosurePage from './components/closurePage';
 import Tutorial from './components/intro/tutorial';
-import KeysTutorial from './components/keysTutoria';
+import KeysTutorial from './components/keysTutorial';
+import { Howl } from 'howler';
 
 function App()
 {
     //  References to the PhaserGame component (game and scene are exposed)
     const phaserRef = useRef<IRefPhaserGame | null>(null);
-    const {gameStep, clues, clueIndex, setClueIndex, showComponents, setShowComponents, menuOpen, setGameStep} = useStore(useShallow(state => ({
+    const {gameStep, clues, clueIndex, setClueIndex, showComponents, setShowComponents, menuOpen, setGameStep, effectsEnabled} = useStore(useShallow(state => ({
         gameStep: state.gameStep,
         clues: state.clues,
         clueIndex: state.clueIndex,
@@ -32,6 +33,7 @@ function App()
         setShowComponents: state.setShowComponents,
         menuOpen: state.menuOpen,
         setGameStep: state.setGameStep,
+        effectsEnabled: state.effectsEnabled,
     })));
     const [showClue, setShowClue] = useState(false);
     const boardOpenedByMenu = showComponents.includes('clues');
@@ -42,6 +44,7 @@ function App()
     const phaserContainerRef = useRef<HTMLDivElement | null>(null);
     const [keysTutorial, setKeysTutorial] = useState<boolean>(true);
     const paused = (sectionOpen || countdown !== 0) && gameStep !== 'revealGuilty';
+
     useLayoutEffect(() => {
         if (previousSectionOpen.current && !sectionOpen) {
             setCountdown(3);
@@ -88,6 +91,21 @@ function App()
             EventBus.removeListener('escape-done', handleEscapeDone);
         }
     }, [gameStep]);
+
+
+    //sounds effects
+    useEffect(() => {
+        if(!effectsEnabled) return;
+        const jumpSound = new Howl({
+            src: ['/assets/sounds/jump.mp3'],
+            volume: 0.3,
+        });
+        const playJumpSound = () => { jumpSound.play(); };
+        EventBus.on('jump', playJumpSound);
+        return () => {
+            EventBus.removeListener('jump', playJumpSound);
+        }
+    }, [effectsEnabled]);
 
     const handleCloseBoard = (openSuspects = false) => {
         const newIndex = showClue ? clueIndex + 1 : clueIndex;
