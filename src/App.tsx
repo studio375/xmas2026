@@ -5,7 +5,6 @@ import ChoosePlayer from './components/choose player/chosePlayer';
 import { EventBus } from './game/EventBus';
 import ClueBoard from './components/clue board/clueBoard'
 import GameOverlay from './components/game overlay/gameOverlay';
-import SuspectedSection from './components/suspectedSection';
 import { useShallow } from 'zustand/react/shallow';
 import Intro from './components/intro/intro';
 import CountDown from './components/countdown';
@@ -19,6 +18,7 @@ import ClosurePage from './components/closurePage';
 import Tutorial from './components/intro/tutorial';
 import KeysTutorial from './components/keysTutorial';
 import { Howl } from 'howler';
+import SuspectedSection from './components/suspected section/suspectedSection';
 
 function App()
 {

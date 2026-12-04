@@ -55,17 +55,18 @@ export default function ChoosePlayer(){
     };
 
     return <section ref={ref} className={`classic-bg w-screen max-h-dvh overflow-y-auto relative`}>
-        <Background /> 
-        <div ref={innerRef} className={`${step === 0 ? "character-selection" : "h-screen justify-center"} flex flex-col items-center w-full h-full gap-5 md:gap-10 px-[5vw] py-4 relative`}>
+        <div ref={innerRef} className={`flex flex-col items-center w-[70%] bg-[var(--beige)] mx-auto p-4 rounded-[50px] border-5 border-black gap-5`}>
+            <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Scegli la difficoltà'}</ArcadeText>
             {
-                step === 0 ? <><ArcadeText>Seleziona un personaggio</ArcadeText>
-                <div className="character-selection-content flex flex-col md:flex-row items-center gap-3 w-full relative justify-between">
-                    <PlayersGallery characters={GAME_DATA.characters} onSlideChange={(char:Character) => {setCharacter(char)}} />
-                    <PlayerDescription character={character} />
-                </div></> : <SetDifficulty />
-            }
-            {
-                step === 0 ? <Button onClick={() => setStep(1)}>Avanti</Button> : <Button onClick={handleChoose}>Start Game</Button>
+                step === 0 ? <>
+                    <div className="character-selection-content flex flex-col md:flex-row items-center gap-3 w-full relative justify-between">
+                        <PlayersGallery characters={GAME_DATA.characters} onSlideChange={(char:Character) => {setCharacter(char)}} />
+                    </div>
+                    <Button onClick={() => setStep(1)}>Avanti</Button>
+                </> : <>
+                    <SetDifficulty />
+                    <Button onClick={handleChoose}>Start Game</Button>
+                </>
             }
         </div>
     </section>

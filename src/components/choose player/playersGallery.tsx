@@ -15,7 +15,7 @@ interface PlayersGalleryProps{
 }
 export default function PlayersGallery({characters, onSlideChange}:PlayersGalleryProps){
     return <Swiper 
-                className="player-gallery !w-full md:!w-[60%] [&_.swiper-pagination-bullet]:!bg-white"
+                className="player-gallery !w-full [&_.swiper-pagination-bullet]:!bg-white"
                 modules={[A11y, Navigation, Pagination, EffectCarousel]}
                 effect="carousel" 
                 grabCursor={true}
@@ -23,7 +23,7 @@ export default function PlayersGallery({characters, onSlideChange}:PlayersGaller
                 loopAdditionalSlides={1}
                 slidesPerView={2}
                 navigation={true}
-                pagination={true}
+                //pagination={true}
                 onSlideChange={(swiper) => {
                     onSlideChange(characters[swiper.realIndex]);
                 }}
@@ -33,7 +33,7 @@ export default function PlayersGallery({characters, onSlideChange}:PlayersGaller
                 return <SwiperSlide key={character.id} className="[&:not(.swiper-slide-active)]:!opacity-50">
                     <div className="relative flex flex-col items-center gap-3">
                         <Image className="h-25 w-auto" src={`/assets/characters/${character.name}/${(character.name).toLowerCase()}-front.png`} width={400} height={100} alt={character.name} />
-                        <ArcadeText Tag="span">{character.name}</ArcadeText>
+                        <ArcadeText Tag="span" addClassName="text-black">{character.name}</ArcadeText>
                     </div>
                 </SwiperSlide>
             })

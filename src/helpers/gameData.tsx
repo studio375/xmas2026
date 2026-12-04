@@ -131,9 +131,8 @@ export const GAME_DATA:GameData = {
 
     tutorialText: {
         title: 'Come si gioca',
-        subtitle: 'In questo gioco il detective sarai tu!',
+        subtitle: 'Qui il detective sarai tu!',
         text: `<ul>
-                    <li>- Leggi le descrizioni di ogni personaggio, fai attenzione ad ogni dettaglio</li>
                     <li>- Raccogli tutti gli oggetti nascosti</li>
                     <li>- Schiva le palline...sono cattive!</li>
                     <li>- Se perdi una vita, raccogli 3 stelline per recuperarla</li>
