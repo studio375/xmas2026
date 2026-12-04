@@ -43,21 +43,20 @@ export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 
 	return <>
 		<div ref={section} className="bg-[var(--black-overlay)] fixed w-screen h-screen flex items-center justify-center z-12" >
-			<div className="relative flex flex-col items-center bg-[var(--beige)] rounded-[30px] w-[min(94vw,1100px)] max-h-[94dvh] overflow-y-auto py-4">
+			<div className="relative flex flex-col items-center bg-[var(--beige)] rounded-[30px] w-[90%] h-[90%] overflow-y-auto py-4">
 				
-                <header className="suspected-heading px-4 mb-3">
+                <header className="suspected-heading px-4 mb-15">
 					<ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText>
 					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
 				</header>
 
-                {/* <SingleFile character={characters[0]} /> */}
                 <Swiper
-                    className="!w-full"
+                    className=""
                     modules={[A11y, Navigation, Pagination, EffectCarousel]}
                     effect="carousel" 
                     grabCursor={true}
                     loop={true} 
-                    slidesPerView={1}
+                    slidesPerView={1.5}
                     navigation={true}
                 >
                     {characters.map((character, index) => (

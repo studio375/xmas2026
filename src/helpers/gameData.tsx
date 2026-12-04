@@ -51,7 +51,7 @@ export const GAME_DATA:GameData = {
             role: 'Non so cosa faccia',
             description: 'Il suo hobby è andare in presenza dai clienti, nessuno lo ha mai visto programmare, eppure lavora sempre e conosce tutto, di ogni progetto.<br>Ama tenersi allenato: palestra, corsa e cibo sano, o almeno così ci racconta.<br>Quando si mangia qualcosa di dolce dategli tutto, ma non la crema. Se salite in macchina con lui allacciate bene le cinture.',
             frameWidth:97,
-            frameHeight: 198,
+            frameHeight: 199,
         },
         {
             id: 2,
