@@ -45,26 +45,29 @@ export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 		<div ref={section} className="bg-[var(--black-overlay)] fixed w-screen h-screen flex items-center justify-center z-12" >
 			<div className="relative flex flex-col items-center bg-[var(--beige)] rounded-[30px] w-[90%] h-[90%] overflow-y-auto py-4">
 				
-                <header className="suspected-heading px-4 mb-15">
+                <header className="suspected-heading px-4 mb-10">
 					<ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText>
 					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
 				</header>
 
-                <Swiper
-                    className=""
-                    modules={[A11y, Navigation, Pagination, EffectCarousel]}
-                    effect="carousel" 
-                    grabCursor={true}
-                    loop={true} 
-                    slidesPerView={1.5}
-                    navigation={true}
-                >
-                    {characters.map((character, index) => (
-                        <SwiperSlide key={character.id} className="px-[5%]">
-                            <SingleFile character={character} />
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
+				<div className="w-full px-0">
+					<Swiper
+						className=""
+						modules={[A11y, Navigation, Pagination, EffectCarousel]}
+						effect="carousel" 
+						grabCursor={true}
+						loop={true} 
+						slidesPerView={1.3}
+						navigation={true}
+					>
+						{characters.map((character, index) => (
+							<SwiperSlide key={character.id} className="px-[5%] [&:not(.swiper-slide-active)]:!opacity-100">
+								<SingleFile character={character} />
+							</SwiperSlide>
+						))}
+					</Swiper>
+				</div>
+                
 				{/* <div
 					className="suspected-carousel"
 					onScroll={event => {

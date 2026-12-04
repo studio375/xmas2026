@@ -31,12 +31,12 @@ export default function Board({clues, visibleCount, onSelect}: BoardProps){
                 const path = `M ${prevRect.left + prevRect.width / 2 - bounds.left},${prevRect.top + prevRect.height / 2 - bounds.top} L ${rect.left + rect.width / 2 - bounds.left},${rect.top + rect.height / 2 - bounds.top}`;
                 return {
                     mask: `<mask id="board-connection-mask-${index}" maskUnits="userSpaceOnUse" x="0" y="0" width="${bounds.width}" height="${bounds.height}"><path class="board-connection-reveal" data-index="${index}" d="${path}" pathLength="1" style="fill:none;stroke:white;stroke-width:8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:${p.animated ? 0 : 1}"></path></mask>`,
-                    path: `<path class="board-connection" data-index="${index}" mask="url(#board-connection-mask-${index})" d="${path}"></path>`,
+                    path: `<path class="board-connection" data-index="${index}" fill="none" stroke-dasharray="1500" stroke-dashoffset="${p.animated ? 0 : 1500}" stroke="url(#board-connection-pattern)" d="${path}"></path>`,
                 };
             });
             const masks = allPaths.map((connection) => connection?.mask ?? "").join("");
             const paths = allPaths.map((connection) => connection?.path ?? "").join("");
-            setConnectionHtml(`<defs>${masks}</defs>${paths}`);
+            setConnectionHtml(`${paths}`);
         };
         updateConnections();
         window.addEventListener("resize", updateConnections);
@@ -49,7 +49,7 @@ export default function Board({clues, visibleCount, onSelect}: BoardProps){
         if (!container || !connectionHtml) return;
         postIt.current.forEach((p, index) => {
             if(shouldAnimateLast && index === clueIndex){
-                const revealPath = container.querySelector(`.board-connection-reveal[data-index="${index}"]`);
+                const revealPath = container.querySelector(`.board-connection[data-index="${index}"]`);
                 if (index > 0 && !revealPath) return;
                 const tml = gsap.timeline();
                 if (revealPath) {
@@ -63,7 +63,14 @@ export default function Board({clues, visibleCount, onSelect}: BoardProps){
         
     return <div className="board" ref={boardClues}>
         <h2>Lavagna degli indizi</h2>
-        <svg className="board-connections" aria-hidden="true" focusable="false">{parse(connectionHtml)}</svg>
+        <svg className="board-connections" aria-hidden="true" focusable="false">
+            <defs>
+                <pattern id="board-connection-pattern" patternUnits="userSpaceOnUse" width="8" height="8">
+                    <image href="/corda.svg" width="8" height="8" />
+                </pattern>
+            </defs>
+            {parse(connectionHtml)}
+        </svg>
         <div className="flex justify-start items-start flex-wrap relative content-start pt-5 gap-x-15 gap-y-7">
             {Array.from({length: 8}, (_, index) => {
                 if(!clues[index]) return null; //controllo che esista l'indizio corrispondente all'indice corrente

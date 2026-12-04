@@ -294,18 +294,8 @@ body {
     filter: drop-shadow(0 0 2px #f4efc688);
 
     path {
-        fill: none;
-        stroke: #f4efc7;
-        stroke-width: 4;
-        stroke-dasharray: 2 11;
-        stroke-linecap: round;
-        opacity: 0.9;
-    }
-
-    .board-connection {
         stroke-width: 8;
-        stroke-dasharray: none;
-        stroke-linecap: butt;
+        stroke-linecap: round;
     }
 }
 
@@ -546,6 +536,15 @@ body {
         outline: 2px solid #8f342e;
         outline-offset: 3px;
     }
+}
+
+.swiper-button-next, .swiper-button-prev{
+    width: 60px !important; height: 60px !important; background-color: var(--red); padding: 8px; border-radius: 50%;
+    svg{
+        width: 50% !important; height: 50% !important; display: flex; justify-content: center; align-items: center; transform: translateX(1px);
+        path{fill: var(--arcade-color) !important;}
+    } 
+    &.swiper-button-prev svg { transform: translateX(-1px) rotate(180deg) !important; }
 }
 
 .suspected-file {
