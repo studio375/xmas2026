@@ -1,5 +1,6 @@
 import type { ClueVariable } from "@/helpers/gameData";
 import { useLayoutEffect, useRef } from "react";
+import ArcadeText from "../arcadeText";
 
 export default function Clue({obj}: {obj: ClueVariable}){
     const paper = useRef<HTMLSpanElement>(null);
@@ -16,5 +17,5 @@ export default function Clue({obj}: {obj: ClueVariable}){
         observer.observe(container);
         return () => observer.disconnect();
     }, []);
-    return <span ref={paper} className="clue clue-paper"><span className="font-marker">{obj.text}</span></span>;
+    return <span ref={paper} className="clue clue-paper"><ArcadeText Tag="span">{obj.text}</ArcadeText></span>;
 }

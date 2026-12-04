@@ -4,6 +4,7 @@ import { GAME_DATA } from "@/helpers/gameData";
 import { useStore, type SuspectStatus } from "@/store/useStore";
 import Button from "./button";
 import ChooseGuiltyPopup from "./chooseGuiltyPopup";
+import ArcadeText from "./arcadeText";
 
 const statusLabels: Record<SuspectStatus, string> = {
     neutral: 'Da valutare',
@@ -55,15 +56,15 @@ export default function SuspectedSection({onClose}: {onClose: () => void}){
         >
             <div className="suspected-notebook">
                 <header className="suspected-heading">
-                    <span className="suspected-eyebrow font-press">Appunti di indagine</span>
-                    <h2 id="suspected-title" className="font-marker">Il taccuino dei sospettati</h2>
-                    <p id="suspected-instructions" className="font-fuzzy">Clicca una foto per cambiare annotazione. Le tue scelte restano salvate durante la partita.</p>
-                    <p className="suspected-legend font-fuzzy">
+                    <ArcadeText Tag={'span'} addClassName="suspected-eyebrow">Appunti di indagine</ArcadeText>
+                    <ArcadeText Tag={'h2'}>Il taccuino dei sospettati</ArcadeText>
+                    <ArcadeText Tag={'p'} addClassName="suspected-instructions">Clicca una foto per cambiare annotazione. Le tue scelte restano salvate durante la partita.</ArcadeText>
+                    <ArcadeText Tag={'p'} addClassName="suspected-legend">
                         <span>Da valutare</span><span aria-hidden="true">→</span>
                         <span className="legend-excluded">Escluso</span><span aria-hidden="true">→</span>
                         <span className="legend-suspected">Sospettato</span><span aria-hidden="true">→</span>
                         <span>Da valutare</span>
-                    </p>
+                    </ArcadeText>
                 </header>
                 <div className="suspected-photos">
                     {characters.map(character => {
@@ -90,9 +91,9 @@ export default function SuspectedSection({onClose}: {onClose: () => void}){
                                 <svg className="suspected-circle" viewBox="0 0 100 100" aria-hidden="true">
                                     <path d="M 75,12 C 40,-2 3,21 7,53 C 10,91 69,99 89,70 C 111,36 82,5 49,9" />
                                 </svg>
-                                <span className="suspected-name font-marker">{character.name}</span>
+                                <ArcadeText addClassName="suspected-name">{character.name}</ArcadeText>
                             </span>
-                            <span className="suspected-status font-fuzzy">{statusLabels[status]}</span>
+                            <ArcadeText addClassName="suspected-status">{statusLabels[status]}</ArcadeText>
                         </button>;
                     })}
                 </div>

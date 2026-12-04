@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import parse from "html-react-parser";
 import { gsap } from "@/helpers/gsap";
 import { useStore } from "@/store/useStore";
+import ArcadeText from "../arcadeText";
 interface BoardProps {
     clues: ClueVariable[];
     visibleCount: number;
@@ -69,7 +70,7 @@ export default function Board({clues, visibleCount, onSelect}: BoardProps){
                 const clue = clues[index];
                 const alreadyVisible = index < clueIndex; //il post it deve essere gia visibile solo se il suo index è minore del clueIndex attuale perchè vuol dire che è già stato rivelato
                 return <div onClick={() => onSelect(index)} className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0"}`} key={index} ref={(element:HTMLDivElement | null) => {if (element) postIt.current[index] = {elem: element, animated: alreadyVisible};}} >
-                    <span className="text-[15px]/[18px] font-marker">{clue?.text}</span>
+                    <ArcadeText addClassName="text-[15px]/[18px]" Tag="span">{clue?.text}</ArcadeText>
                 </div>
             })}
         </div>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import ClassicText from "../classicText";
 import { GAME_CONFIG } from "@/helpers/gameConfig";
 import { EventBus } from "@/game/EventBus";
 import { ASSET_PATHS } from "@/helpers/assets";
+import ArcadeText from "../arcadeText";
 
 export default function ClientLivesManager({manageRecovered=false}: { manageRecovered?: boolean }){
     const [lives, setLives] = useState<number>(GAME_CONFIG.initialLives);
@@ -26,7 +26,7 @@ export default function ClientLivesManager({manageRecovered=false}: { manageReco
     }, [])
 
     if(manageRecovered){
-        return <ClassicText Tag={'span'} addClassName="text-[32px]">{`Vite recuperabili: ${(GAME_CONFIG.maxRecoverableLives-recoveredLives)}`}</ClassicText>
+        return <ArcadeText Tag={'span'} addClassName="text-[32px]">{`Vite recuperabili: ${(GAME_CONFIG.maxRecoverableLives-recoveredLives)}`}</ArcadeText>
     }
 
     return <div role="status" aria-label={`Vite: ${lives}`} className="flex items-center gap-[5px]">
