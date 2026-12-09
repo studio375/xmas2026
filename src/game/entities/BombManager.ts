@@ -24,7 +24,7 @@ export class BombManager
             this.player.x + this.scene.cameras.main.worldView.width / 2,
             16,
             ASSET_KEYS.bomb
-        ).setScale(0.1);
+        ).setScale(GAME_CONFIG.defaultScale);
 
         const [minBounce, maxBounce] = GAME_CONFIG.bombBounceLimits;
         const [minVelX, maxVelX] = GAME_CONFIG.bombVelocityXLimits;

@@ -2,7 +2,7 @@ export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export const GAME_CONFIG = {
     playerSpeed: 300,
-    jumpVelocity: -600,
+    jumpVelocity: -700,
     playerGravityY: 600,
 
     bombVelocityXLimits: [-300, -100],
@@ -18,6 +18,8 @@ export const GAME_CONFIG = {
     hitInvulnerabilityMs: 2000,
 
     maxRecoverableLives:3,
+
+    defaultScale: 0.8,
 
     bombEveryX: {
         easy: 3,

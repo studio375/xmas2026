@@ -1,5 +1,6 @@
 import { ASSET_KEYS } from '@/helpers/assets';
 import Phaser from 'phaser';
+import { GAME_CONFIG } from '@/helpers/gameConfig';
 
 
 export class StarManager
@@ -28,6 +29,6 @@ export class StarManager
 
     spawnStarAt(x: number, y: number)
     {
-        this.stars.create(x, y, ASSET_KEYS.star).setScale(0.7);
+        this.stars.create(x, y, ASSET_KEYS.star).setScale(GAME_CONFIG.defaultScale);
     }
 }

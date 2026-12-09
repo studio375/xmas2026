@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { ASSET_KEYS } from '@/helpers/assets';
 import { GAME_POSITIONS } from '@/helpers/objectsPosition';
 import { CollectibleManager } from './CollectibleManager';
+import { GAME_CONFIG } from '@/helpers/gameConfig';
 
 export class CubeManager
 {
@@ -15,9 +16,9 @@ export class CubeManager
         this.cubes = this.scene.physics.add.staticGroup();
         GAME_POSITIONS.cubes.forEach(elem => {
             if(elem.hasProp)
-                this.cubes.create(elem.x,  floorStart - elem.y, ASSET_KEYS.cube).setOrigin(0,1).refreshBody().setData('has-prop', true);
+                this.cubes.create(elem.x,  floorStart - elem.y, ASSET_KEYS.cube).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody().setData('has-prop', true);
             else{
-                this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.emptyCube2).setOrigin(0,1).refreshBody();
+                this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.emptyCube2).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody();
             }
         })
     }

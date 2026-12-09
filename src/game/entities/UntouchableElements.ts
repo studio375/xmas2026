@@ -1,6 +1,7 @@
 import Phaser from "phaser"
 import { GAME_POSITIONS } from "@/helpers/objectsPosition";
 import { ASSET_KEYS } from "@/helpers/assets";
+import { GAME_CONFIG } from "@/helpers/gameConfig";
 export class UntouchableElements{
     elements:Phaser.GameObjects.Group;
     private cloudPositions: {x: number, y: number}[] = [];
@@ -48,6 +49,6 @@ export class UntouchableElements{
 
     private addElement(x:number, y:number, img:string){
         //l'origine non è la posizione rispetto al canvas, ma rispetto all'immagine stessa, quindi (0,1) significa che il punto di riferimento da cui iniziare a contare è in basso a sinistra dell'immagine
-        this.elements.add(this.scene.add.image(x, y, img).setOrigin(0,1).setDepth(-1));
+        this.elements.add(this.scene.add.image(x, y, img).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setDepth(-1));
     }
 }

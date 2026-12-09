@@ -83,11 +83,6 @@ export class Game extends Scene
 
         this.camera = this.cameras.main;
 
-        // bg
-        // this.add.image(0, 0, ASSET_KEYS.sky).setScale(15, 10);
-        
-
-
         //elementi di sfondo
         // this.untouchableElements = new UntouchableElements(this);
         // this.untouchableElements.create();

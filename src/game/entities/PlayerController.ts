@@ -26,7 +26,7 @@ export class PlayerController
         var startX = (this.isMainGame)?0:-200;
         this.sprite = this.scene.physics.add.sprite(startX, this.scene.registry.get('floor-start')-startJumpHeight, ASSET_KEYS.dude).setOrigin(0, 1);
         this.sprite.setCollideWorldBounds(true);
-        this.sprite.setScale(0.5);
+        this.sprite.setScale(GAME_CONFIG.defaultScale);
         this.sprite.setGravityY(GAME_CONFIG.playerGravityY);
         this.sprite.body?.updateFromGameObject();
 
@@ -59,7 +59,7 @@ export class PlayerController
             this.scene.anims.create({
                 key: 'left',
                 frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: 1, end: 4 }),
-                frameRate: 10,
+                frameRate: 7,
                 repeat: -1
             });
             this.scene.anims.create({
@@ -72,13 +72,13 @@ export class PlayerController
         this.scene.anims.create({
             key: 'turn',
             frames: [{ key: ASSET_KEYS.dude, frame: (this.isMainGame)?5:0 }],
-            frameRate: 20
+            frameRate: 7
         });
 
         this.scene.anims.create({
             key: 'right',
             frames: this.scene.anims.generateFrameNumbers(ASSET_KEYS.dude, { start: (this.isMainGame)?6:1, end: (this.isMainGame)?9:4 }),
-            frameRate: 10,
+            frameRate: 7,
             repeat: -1
         });
     }
@@ -104,7 +104,7 @@ export class PlayerController
             }
             else if ((this.cursors.down.isDown || this.keyS.isDown) && this.sprite.body && !this.sprite.body.blocked.down) {
                 this.sprite.setVelocityX(0);
-                this.sprite.setVelocityY(500);
+                this.sprite.setVelocityY(800);
                 this.sprite.anims.play('down', true);
             }
             else
