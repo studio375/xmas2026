@@ -22,7 +22,7 @@ const ROPE_HEIGHT = 8;
 
 export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
     const boardClues = useRef<HTMLDivElement>(null);
-    const postIt = useRef<{ elem: HTMLDivElement; animated: boolean }[]>([]);
+    const postIt = useRef<HTMLDivElement[]>([]);
     const [connections, setConnections] = useState<Connection[]>([]);
     const { clueIndex } = useStore();
 
@@ -36,10 +36,10 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
             const bounds = container.getBoundingClientRect();
             const result: Connection[] = [];
 
-            postIt.current.forEach((p, index) => {
+            postIt.current.forEach((element, index) => {
                 if (index === 0) return;
-                const rect = p.elem.getBoundingClientRect();
-                const prevRect = postIt.current[index - 1].elem.getBoundingClientRect();
+                const rect = element.getBoundingClientRect();
+                const prevRect = postIt.current[index - 1].getBoundingClientRect();
 
                 const x1 = prevRect.left + prevRect.width / 2 - bounds.left;
                 const y1 = prevRect.top + prevRect.height / 2 - bounds.top;
@@ -67,7 +67,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
         const container = boardClues.current;
         if (!container || connections.length === 0) return;
 
-        postIt.current.forEach((p, index) => {
+        postIt.current.forEach((element, index) => {
             if (shouldAnimateLast && index === clueIndex) {
                 const rope = container.querySelector<HTMLDivElement>(
                     `.connection[data-index="${index}"]`
@@ -78,8 +78,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 if (rope) {
                     tml.to(rope, { width: Number(rope.dataset.length), duration: 1, ease: "none" });
                 }
-                tml.to(p.elem, { opacity: 1, duration: 0.5 }, 0.5);
-                p.animated = true;
+                tml.to(element, { opacity: 1, duration: 0.5 }, 0.5);
             }
         });
     }, [visibleCount, connections.length]);
@@ -90,7 +89,6 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
 
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
                 {connections.map((c) => {
-                    const animated = postIt.current[c.index]?.animated;
                     return (
                         <div
                             key={c.index}
@@ -101,7 +99,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                                 left: c.x,
                                 top: c.y - ROPE_HEIGHT / 2,
                                 height: ROPE_HEIGHT,
-                                width: animated ? c.length : 0,
+                                width: c.index < clueIndex ? c.length : 0,
                                 backgroundSize: `auto ${ROPE_HEIGHT}px`,
                                 backgroundPosition: "0 0",
                                 transformOrigin: "0 50%",
@@ -123,7 +121,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                             className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0"}`}
                             key={index}
                             ref={(element: HTMLDivElement | null) => {
-                                if (element) postIt.current[index] = { elem: element, animated: alreadyVisible };
+                                if (element) postIt.current[index] = element;
                             }}
                         >
                             <ArcadeText addClassName="text-[15px]/[18px]" Tag="span">
