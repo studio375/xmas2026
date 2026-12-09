@@ -18,7 +18,7 @@ export class PlayerController
     lastSceneAction: 'sneaky' | 'stopped' | 'startRun' = 'sneaky';
     startMove: boolean = false;
 
-    constructor(private scene: Phaser.Scene, private character: Character, private game: Phaser.Game) {}
+    constructor(private scene: Phaser.Scene, private character: Character, private game: Phaser.Game, private gameOverFunc: () => void) {}
 
     create()
     {
@@ -117,6 +117,10 @@ export class PlayerController
             {
                 this.sprite.setVelocityY(GAME_CONFIG.jumpVelocity);
                 EventBus.emit('jump');
+            }
+
+            if(this.sprite.body && this.sprite.body?.position.y > this.scene.sys.scale.height) {
+                EventBus.emit('end-world');
             }
         }else{
             if(this.lastSceneAction === 'sneaky'){

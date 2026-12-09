@@ -35,11 +35,11 @@ export default function ChooseGuiltyPage() {
             });
     }
     return <div ref={ref} className="absolute top-0 left-0 w-full h-full ">
-        <div ref={firstSectionRef} className="flex flex-col items-center justify-between px-15 py-5 absolute top-0 left-0 w-full h-full z-10">
-            <ArcadeText>Chi è il colpevole?</ArcadeText>
+        <div ref={firstSectionRef} className="classic-window flex flex-col items-center justify-between px-15 py-5 absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] z-10">
+            <ArcadeText addClassName="text-black text-m">Chi è il colpevole?</ArcadeText>
             <div className="flex flex-wrap justify-center gap-x-15 gap-y-3">
                 {characters.map(character => (
-                    <div key={character.id} className={`w-[calc((100%-450px)/4)] flex items-center justify-center relative cursor-pointer`} onClick={() => handleClickCharacted(character)}>
+                    <div key={character.id} className={`w-[calc((100%-450px)/4)] flex items-center justify-center relative cursor-pointer shadow-[1px_1px_20px_0px_#00000021]`} onClick={() => handleClickCharacted(character)}>
                         <img src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} alt={character.name} className="w-full h-full object-cover" />
                         <ArcadeText addClassName="absolute bottom-1 text-black" Tag="span">{character.name}</ArcadeText>
                         {selectedGuilty?.id === character.id && <Image src="/assets/overlay-elements/wanted.png" width={32} height={32} alt="Selected" className="absolute w-6 h-auto top-0 -right-0" />}
@@ -48,9 +48,9 @@ export default function ChooseGuiltyPage() {
             </div>
             <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>Conferma</Button>
         </div>
-        <div ref={secondSectionRef} className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center gap-5 opacity-0">
-            <ArcadeText addClassName="text-[50px]">La verità sorge a galla</ArcadeText>
-            <ArcadeText ref={fadeText} addClassName="text-[50px] opacity-0">Ecco come è andata realmente...</ArcadeText>
+        <div ref={secondSectionRef} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] p-10 flex flex-col items-center justify-center gap-5 opacity-0">
+            <ArcadeText addClassName="text-[50px] text-black text-center">La verità sorge a galla</ArcadeText>
+            <ArcadeText ref={fadeText} addClassName="text-[50px] text-black text-center opacity-0">Ecco come è andata realmente...</ArcadeText>
         </div>
     </div>
 }

@@ -24,11 +24,11 @@ export default function ClueBoard({handleClickButton, handleGoToSuspects, opened
         setExpandedIndex(null);
     };
     
-    return <div role="dialog" aria-modal="true" aria-label="Lavagna degli indizi" className="clue-board-screen fixed inset-0 bg-[#000000aa] z-12">
+    return <div role="dialog" aria-modal="true" className="clue-board-screen fixed inset-0 bg-[#000000aa] z-12">
         <Board clues={clues} visibleCount={clueIndex + ((hasNewClue && attached) ? 1 : 0)} onSelect={setExpandedIndex} />
         {shouldChooseGuilty && <ChooseGuiltyPopup />}
         {expandedIndex !== null && <CluePreview obj={clues[expandedIndex]} index={expandedIndex} isNew={hasNewClue && !attached} onReturn={returnToBoard} />}
-        {openedByMenu && <button type="button" autoFocus={expandedIndex === null} tabIndex={expandedIndex === null ? 0 : -1} aria-label="Chiudi lavagna" onClick={handleClickButton} className="board-close cursor-pointer"><Image src={'/assets/close.svg'} width={40} height={40} alt="" /></button>}
+        {openedByMenu && <Button type="button" autoFocus={expandedIndex === null} tabIndex={expandedIndex === null ? 0 : -1} aria-label="Chiudi lavagna" onClick={handleClickButton} className="board-close cursor-pointer">x</Button>}
         {!shouldChooseGuilty && <Button onClick={handleGoToSuspects} className="absolute bottom-[5dvh] left-1/2 -translate-x-1/2">Vai ai sospettati</Button>}
     </div>
 }

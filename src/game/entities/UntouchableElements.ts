@@ -35,6 +35,9 @@ export class UntouchableElements{
             var y = this.scene.registry.get('floor-start')-elem.y;
             this.addElement(elem.x, y, ASSET_KEYS[elem.key]);
         });
+
+        //add end world element
+        this.addElement(totalWidth-100,this.scene.registry.get('floor-start'), ASSET_KEYS.endWorld);
     }
 
     private checkOverlap(x:number, y:number): boolean{

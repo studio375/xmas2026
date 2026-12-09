@@ -123,7 +123,6 @@ function App()
     }
     return (
         <div id="app">
-            <Background />
             {/* ENTRY PAGE */}
             {gameStep === 'intro' && <><EntryPage /><Tutorial /><Intro /><ChoosePlayer /></> }
             

@@ -143,12 +143,12 @@ export const GAME_DATA:GameData = {
 
     gameResultText:{
         win: {
-            title: 'Complimenti, hai vinto!',
-            paragraph: 'Complimenti! Sei riuscito a risolvere il mistero.'
+            title: 'Hai vinto!',
+            paragraph: 'Complimenti! Il mistero è risolto!'
         },
         lose: {
-            title: 'Ci dispiace, hai perso!',
-            paragraph: 'Mi dispiace! Non sei riuscito a risolvere il mistero.'
+            title: 'Hai perso!',
+            paragraph: 'Ci dispiace! Il colpevole l\'ha fatta franca.'
         }
     },
 

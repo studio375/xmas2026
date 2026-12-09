@@ -5,6 +5,8 @@
     --arcade-color:#facc15;
     --red: #14532d;
     --black-overlay: #171411b8;
+    --rounded-normal: 30px;
+    --rounded-big: 50px;
 }
 
 @theme inline {
@@ -46,6 +48,10 @@
 }
 .text-s {
     font-size: var(--text-s);
+}
+
+.classic-window{
+    background-color: var(--beige); border-radius: var(--rounded-big); border: 5px solid black;
 }
 
 body {
@@ -221,24 +227,15 @@ body {
 
 .post-it-texture{
     background:#ffa; overflow:hidden; padding:20px; border-radius:0 0 0 30px/45px; position: relative;
-    box-shadow: inset 0 -40px 40px rgba(0,0,0,0.2), inset 0 25px 10px rgba(0,0,0,0.2), 0 5px 6px 5px rgba(0,0,0,0.2);
-    -webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC);
+    box-shadow: inset 0 -40px 40px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.15);
     &::before{content:""; display:block; position:absolute; width:20px; height:25px; background:#ffa; left:0; bottom:0; z-index:2; transform:skewX(25deg); box-shadow: 3px -2px 10px rgba(0,0,0,0.2),inset 15px -15px 15px rgba(0,0,0,0.3);}
-    &::after{content:""; display:block; position:absolute; width:75%; height:20px;  border-top:3px solid #130d6b; border-radius: 50% ; bottom:0px; left:10%;}
-    span{color:#130d6b;}
+    span{color:#000;}
 }
 
 .board{
-    font-size: 40px;
-    color: #E8E8E8;
-    font-family: "Walter Turncoat", cursive;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: clamp(12px, 3dvh, 28px);
     width: 100%;
     height: 100%;
     min-height: 0;
-    background-color: #000;
     padding: clamp(12px, 2vw, 30px);
     box-shadow: -1px 2px 2px 0px #555, inset 0 0 10px 0 #555;
     -webkit-border-radius: 10px;
@@ -342,8 +339,6 @@ body {
     top: calc(5dvh + 14px);
     right: calc(4vw + 14px);
     z-index: 3;
-    width: 32px;
-    height: 32px;
 }
 
 .clue-preview {

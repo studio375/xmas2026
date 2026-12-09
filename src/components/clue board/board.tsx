@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/helpers/gsap";
 import { useStore } from "@/store/useStore";
 import ArcadeText from "../arcadeText";
+import Image from "next/image";
 
 interface BoardProps {
     clues: ClueVariable[];
@@ -42,9 +43,9 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 const prevRect = postIt.current[index - 1].getBoundingClientRect();
 
                 const x1 = prevRect.left + prevRect.width / 2 - bounds.left;
-                const y1 = prevRect.top + prevRect.height / 2 - bounds.top;
+                const y1 = prevRect.top + 20 - bounds.top;
                 const x2 = rect.left + rect.width / 2 - bounds.left;
-                const y2 = rect.top + rect.height / 2 - bounds.top;
+                const y2 = rect.top + 20 - bounds.top;
 
                 result.push({
                     index,
@@ -78,15 +79,15 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 if (rope) {
                     tml.to(rope, { width: Number(rope.dataset.length), duration: 1, ease: "none" });
                 }
-                tml.to(element, { opacity: 1, duration: 0.5 }, 0.5);
+                const img = element.querySelector<HTMLImageElement>("img");
+                tml.to(img, {opacity: 1, duration: 0.5}, 0.5)
+                   .to(element, { opacity: 1, duration: 0.5 }, '<').then(() => {element.style.pointerEvents = "auto";});
             }
         });
     }, [visibleCount, connections.length]);
 
     return (
         <div className="board" ref={boardClues}>
-            <h2>Lavagna degli indizi</h2>
-
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
                 {connections.map((c) => {
                     return (
@@ -110,20 +111,14 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 })}
             </div>
 
-            <div className="flex justify-start items-start flex-wrap relative content-start pt-5 gap-x-15 gap-y-7">
+            <div className="flex justify-start h-full w-full items-start flex-wrap relative content-start pt-5 gap-x-15 gap-y-7">
                 {Array.from({ length: 8 }, (_, index) => {
                     if (!clues[index]) return null;
                     const clue = clues[index];
                     const alreadyVisible = index < clueIndex;
                     return (
-                        <div
-                            onClick={() => onSelect(index)}
-                            className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0"}`}
-                            key={index}
-                            ref={(element: HTMLDivElement | null) => {
-                                if (element) postIt.current[index] = element;
-                            }}
-                        >
+                        <div onClick={() => onSelect(index)} className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] !pt-5 cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`} key={index} ref={(element: HTMLDivElement | null) => { if (element) postIt.current[index] = element; }} >
+                            <Image src="/assets/pin.png" className={`absolute ${alreadyVisible ? "opacity-100" : "opacity-0"} top-0 left-1/2 -translate-x-1/2 w-4 h-auto`} alt="pin" width={24} height={24} />
                             <ArcadeText addClassName="text-[15px]/[18px]" Tag="span">
                                 {clue?.text}
                             </ArcadeText>

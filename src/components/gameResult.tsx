@@ -18,7 +18,7 @@ export default function GameResult() {
         if(!ref.current) return;
         var tml = gsap.timeline();
         tml.to(ref.current, { opacity: 1, duration: 1 })
-           .to(refPopup.current, { opacity: 1, duration: 1 });
+           .to(refPopup.current, { opacity: 1, duration: 1, delay: 1 });
     }, []);
     const handleButtonClick = () => {
         gsap.to(ref.current, { opacity: 0, duration: 1 }).then(() => {
@@ -28,9 +28,9 @@ export default function GameResult() {
     return (
         <div ref={ref} className="absolute w-full h-full opacity-0 left-0 top-0 flex justify-center items-center">
             <Image ref={refImage} className="absolute w-full h-full object-cover" src={`/assets/characters/${selectedGuilty?.name}/${selectedGuilty?.name.toLocaleLowerCase()}-${isWin ? "win" : "lose"}.png`} width={1920} height={1080} alt="" />
-            <div ref={refPopup} className="absolute top-1/2 left-1/2 -translate-1/2 w-[50vw] p-3 bg-[#ffffffd6] rounded-[20px] flex flex-col items-center gap-2 opacity-0">
-                <ArcadeText addClassName="text-black text-[50px]" Tag="span">{popupText.title}</ArcadeText>
-                <ArcadeText addClassName="text-black text-[30px]" Tag="span">{popupText.paragraph}</ArcadeText>
+            <div ref={refPopup} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 w-[50vw] p-3 flex flex-col items-center gap-2 opacity-0">
+                <ArcadeText addClassName="text-black text-[50px] text-center" Tag="span">{popupText.title}</ArcadeText>
+                <ArcadeText addClassName="text-black text-[30px] text-center" Tag="span">{popupText.paragraph}</ArcadeText>
                 <Button onClick={handleButtonClick}>Avanti</Button>
             </div>
         </div>

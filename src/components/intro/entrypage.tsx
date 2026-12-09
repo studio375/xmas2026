@@ -28,7 +28,7 @@ export default function EntryPage() {
     return (
         <div ref={ref} className="classic-bg w-screen h-screen flex flex-col items-center justify-center absolute z-101 gap-4">
             <Background />  
-            <div className="opacity-0 h-auto w-auto p-4 flex flex-col items-start bg-[var(--beige)] relative rounded-[50px] border-[8px] border-black" ref={titleRef}>
+            <div className="opacity-0 h-auto w-auto p-4 flex flex-col items-start bg-[var(--beige)] relative rounded-[var(--rounded-big)] border-[8px] border-black" ref={titleRef}>
                 <ArcadeText Tag="span" addClassName="text-start opacity-100 uppercase [&>.single-char]:opacity-0 absolute left-4 top-[48px]">
                     <span className="text-black block text-border text-[48px] tracking-[-2px]">Chi ha rapito</span>
                     <span className=" block text-border text-[100px]/[110px] text-black">Babbo<br />Natale</span>

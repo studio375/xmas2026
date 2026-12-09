@@ -91,7 +91,7 @@ export class Game extends Scene
         this.floorAndPlatforms = new FloorAndPlatforms(this);
         this.floorAndPlatforms.create();
         const worldWidth = this.floorAndPlatforms.getTotalWidth(this.floorAndPlatforms.floor);
-        this.physics.world.setBounds(0, -this.sys.scale.height, worldWidth, this.sys.scale.height * 2);
+        this.physics.world.setBounds(0, -this.sys.scale.height+300, worldWidth+200, this.sys.scale.height * 2);
         this.registry.set('world-width', worldWidth);
 
         //elementi di sfondo
@@ -99,12 +99,12 @@ export class Game extends Scene
         this.untouchableElements.create();
         
         // omino
-        this.playerController = new PlayerController(this, this.selectedPlayerObject, this.game);
+        this.playerController = new PlayerController(this, this.selectedPlayerObject, this.game, this.gameOverFunc);
         this.playerController.create();
 
         // camera
         if(this.isMainGame){
-            this.camera.setBounds(0, -this.sys.scale.height, worldWidth, this.sys.scale.height*2, true);
+            this.camera.setBounds(0, -this.sys.scale.height, worldWidth+200, this.sys.scale.height*2, true);
             this.camera.startFollow(this.playerController.sprite, true, 1, 0.05);
         }
 
@@ -225,6 +225,9 @@ export class Game extends Scene
         EventBus.on('close-keys-tutorial', () => {
             this.bombManager.addBomb(true);
             this.playerController.startMove = true;
+        });
+        EventBus.on('end-world', () => {
+            this.gameOverFunc();
         });
     }
 
