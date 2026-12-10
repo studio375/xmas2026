@@ -4,9 +4,10 @@ interface PositionedElement {
     x: number;
     y: number;
     key: AssetKey;
+    depth?: number;
 }
 
-const CUBE_SIZE = 71.2;
+const CUBE_SIZE = 70;
 
 //x=0 -> sx
 //y=0 -> in linea col pavimento
@@ -91,7 +92,9 @@ export const GAME_POSITIONS = {
     ],
 
     untouchableElements: [
-        {x:0, y:0, key: 'christmas_tree'},
+        // {x:0, y:0, key: 'ufficioBack'},
+        // {x:0, y:0, key: 'ufficioFront', depth: 1},
+        {x:3000, y:0, key: 'gingerHouse', depth: -1},
         {x:4840, y:0, key: 'igloo'},
         {x:9060, y:0, key: 'christmas_tree'},
         {x:11070, y:0, key: 'igloo'},

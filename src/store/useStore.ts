@@ -61,7 +61,7 @@ export const useStore = create<GameState>()(persist((set) => ({
    setEffectsEnabled: (effectsEnabled) => set({effectsEnabled}),
    cycleSuspect: (characterId) => set(state => { //state è la variabile di set che sta è a disposizione per leggere lo stato corrente della variabile suspectStatuses
       const current = state.suspectStatuses[characterId] ?? 'neutral';
-      const next: SuspectStatus = current === 'neutral' ? 'excluded' : current === 'excluded' ? 'suspected' : 'neutral';
+      const next: SuspectStatus = current === 'neutral' ? 'suspected' : current === 'suspected' ? 'excluded' : 'neutral';
       return {suspectStatuses: {...state.suspectStatuses, [characterId]: next}};
    }),
    setMenuOpen: (menuOpen) => set({menuOpen}),

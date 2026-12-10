@@ -2,19 +2,35 @@ import { Character } from "@/helpers/gameData";
 import Image from "next/image";
 import parse from "html-react-parser";
 import ArcadeText from "../arcadeText";
+import type { SuspectStatus } from "@/store/useStore";
 
-interface FileProps{
+interface FileProps {
     character: Character;
+    status: SuspectStatus;
+    onStatusChange: () => void;
 }
 
-export default function SingleFile({ character }: FileProps) {
+export const SUSPECT_STATUS_LABELS: Record<SuspectStatus, string> = {
+    neutral: "Neutro",
+    suspected: "Sospettato",
+    excluded: "Escluso",
+};
+
+
+export default function SingleFile({ character, status, onStatusChange }: FileProps) {
     return <article className="suspected-file relative flex max-xl:min-h-45 xl:min-h-[45vh] w-full mt-2 mb-1 rounded-[5px]">
-        <div className="suspected-file-identity w-1/2 flex flex-col items-center justify-center gap-[25px]">
-            <div className="polaroid relative w-22">
+        <div className="suspected-file-identity w-1/2 flex flex-col items-center justify-center gap-[25px] relative overflow-hidden">
+            <button className={`polaroid cursor-pointer relative w-22 is-${status}`} onClick={onStatusChange}>
                 <Image src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} width={355} height={413} alt={`Foto segnaletica di ${character.name}`} draggable={false} />
-            </div>
+                <svg className="suspected-circle" viewBox="0 0 100 100" aria-hidden="true">
+                    <path d="M 75,12 C 40,-2 3,21 7,53 C 10,91 69,99 89,70 C 111,36 82,5 49,9" />
+                </svg>
+            </button>
             <div className="suspected-file-name border-b-1 border-b-solid border-b-[#795b3b99] text-center pb-[5px] w-25">
                 <ArcadeText Tag="h3" addClassName="text-m">{character.name}</ArcadeText>
+            </div>
+            <div className={`suspected-label is-${status} absolute top-4 -left-5 w-20 h-3 bg-black -rotate-45 flex items-center justify-center`}>
+                <ArcadeText Tag="span" addClassName="text-xs">{SUSPECT_STATUS_LABELS[status]}</ArcadeText>
             </div>
         </div>
         <div className="suspected-file-paper w-1/2 py-[35px] px-[30px]">

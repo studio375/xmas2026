@@ -69,19 +69,19 @@ test('suspect annotations cycle independently and survive closing the notebook',
     useStore.getState().startGame(player, guilty, clues);
     useStore.getState().setShowComponents(['suspected']);
     useStore.getState().cycleSuspect(guilty.id);
-    assert.equal(useStore.getState().suspectStatuses[guilty.id], 'excluded');
+    assert.equal(useStore.getState().suspectStatuses[guilty.id], 'suspected');
     const previous = useStore.getState().suspectStatuses;
     useStore.getState().cycleSuspect(3);
     assert.equal(previous[3], undefined);
-    assert.equal(useStore.getState().suspectStatuses[3], 'excluded');
+    assert.equal(useStore.getState().suspectStatuses[3], 'suspected');
     useStore.getState().setShowComponents([]);
     useStore.getState().setShowComponents(['suspected']);
-    assert.equal(useStore.getState().suspectStatuses[guilty.id], 'excluded');
-    useStore.getState().cycleSuspect(guilty.id);
     assert.equal(useStore.getState().suspectStatuses[guilty.id], 'suspected');
     useStore.getState().cycleSuspect(guilty.id);
+    assert.equal(useStore.getState().suspectStatuses[guilty.id], 'excluded');
+    useStore.getState().cycleSuspect(guilty.id);
     assert.equal(useStore.getState().suspectStatuses[guilty.id], 'neutral');
-    assert.equal(useStore.getState().suspectStatuses[3], 'excluded');
+    assert.equal(useStore.getState().suspectStatuses[3], 'suspected');
 });
 
 test('new games and restart clear suspect annotations', () => {

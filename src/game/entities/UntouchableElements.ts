@@ -23,7 +23,7 @@ export class UntouchableElements{
             //controllo se la nuvola si sovrappone ad altre nuvole
             const overlap = this.checkOverlap(x, cloudY);
             if (!overlap) {
-                this.addElement(x, cloudY, cloudKey);
+                this.addElement(x, cloudY, cloudKey, -1);
                 this.cloudPositions.push({x, y: cloudY});
             }else{
                 index--; // riprovo con un nuovo posizionamento della nuvola
@@ -33,11 +33,11 @@ export class UntouchableElements{
 
         GAME_POSITIONS.untouchableElements.forEach(elem => {
             var y = this.scene.registry.get('floor-start')-elem.y;
-            this.addElement(elem.x, y, ASSET_KEYS[elem.key]);
+            this.addElement(elem.x, y, ASSET_KEYS[elem.key], elem.depth ?? -1);
         });
 
         //add end world element
-        this.addElement(totalWidth-100,this.scene.registry.get('floor-start'), ASSET_KEYS.endWorld);
+        this.addElement(totalWidth-100,this.scene.registry.get('floor-start'), ASSET_KEYS.endWorld, -1);
     }
 
     private checkOverlap(x:number, y:number): boolean{
@@ -50,8 +50,8 @@ export class UntouchableElements{
         return false;
     }
 
-    private addElement(x:number, y:number, img:string){
+    private addElement(x:number, y:number, img:string, depth?: number){
         //l'origine non è la posizione rispetto al canvas, ma rispetto all'immagine stessa, quindi (0,1) significa che il punto di riferimento da cui iniziare a contare è in basso a sinistra dell'immagine
-        this.elements.add(this.scene.add.image(x, y, img).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setDepth(-1));
+        this.elements.add(this.scene.add.image(x, y, img).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setDepth(depth ?? -1));
     }
 }

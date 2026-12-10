@@ -20,6 +20,9 @@ export const ASSET_KEYS = {
     cloud2: 'cloud-2',
     cloud3: 'cloud-3',
     endWorld: 'end-world',
+    ufficioFront: 'ufficio-front',
+    ufficioBack: 'ufficio-back',
+    gingerHouse: 'ginger-house',
 } as const;
 
 export type AssetKey = keyof typeof ASSET_KEYS;
@@ -46,4 +49,7 @@ export const ASSET_PATHS = {
     cloud2: '/bg-elements/cloud-2.png',
     cloud3: '/bg-elements/cloud-3.png',
     endWorld: '/bg-elements/fine-mondo.png',
+    ufficioFront: '/bg-elements/ufficio-front.png',
+    ufficioBack: '/bg-elements/ufficio-back.png',
+    gingerHouse: '/bg-elements/ginger-house.png',
 } as const satisfies Record<Exclude<AssetKey, 'dude'> | 'hamburger_menu', string>;

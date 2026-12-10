@@ -1,11 +1,10 @@
-import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { GAME_DATA } from "@/helpers/gameData";
-import { useStore, type SuspectStatus } from "@/store/useStore";
+import { useStore } from "@/store/useStore";
 import Button from "../button";
 import ChooseGuiltyPopup from "../chooseGuiltyPopup";
 import ArcadeText from "../arcadeText";
-import SingleFile from "./singleFile";
+import SingleFile, { SUSPECT_STATUS_LABELS } from "./singleFile";
 import { Swiper, SwiperSlide } from "swiper/react"
 import EffectCarousel from '@/addons/effect-carousel/effect-carousel.esm';
 import { A11y, Navigation, Pagination } from "swiper/modules";
@@ -14,40 +13,31 @@ import "swiper/css";
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-const statusLabels: Record<SuspectStatus, string> = {
-	neutral: "Da valutare",
-	excluded: "Escluso",
-	suspected: "Sospettato",
-};
-
-const nextLabels: Record<SuspectStatus, string> = {
-	neutral: "escludi",
-	excluded: "segna come sospettato",
-	suspected: "rimuovi annotazione",
-};
-
 export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 	const selectedPlayer = useStore(state => state.selectedPlayer);
 	const statuses = useStore(state => state.suspectStatuses);
 	const cycleSuspect = useStore(state => state.cycleSuspect);
-	const section = useRef<HTMLDivElement>(null);
-	const cards = useRef<Array<HTMLElement | null>>([]);
-	const [activeIndex, setActiveIndex] = useState(0);
 	const [announcement, setAnnouncement] = useState("");
 	const [popUpOpen, setPopUpOpen] = useState(false);
 	const characters = GAME_DATA.characters.filter(character => character.id !== selectedPlayer?.id);
 
-	const scrollToCard = (index: number) => {
-		cards.current[index]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-	};
-
 	return <>
-		<div ref={section} className="bg-[var(--black-overlay)] fixed w-screen h-screen flex items-center justify-center z-12" >
+		<div className="bg-[var(--black-overlay)] fixed w-screen h-screen flex items-center justify-center z-12" >
 			<div className="classic-window relative flex flex-col items-center w-[90%] h-[90%] overflow-y-auto py-4">
 				
                 <header className="suspected-heading px-4 mb-auto">
 					<ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText>
 					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
+					<div className="flex flex-col mt-2">
+						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca una foto per cambiare annotazione. Le tue scelte restano salvate durante la partita.</ArcadeText>
+						<ArcadeText Tag="span" addClassName="flex block flex-wrap justify-center items-center gap-x-[12px] gap-y-[4px] mt-[6px] text-xs text-black">
+							<span>Da valutare</span><span>→</span>
+							<span className="text-[#777] line-through">Escluso</span><span>→</span>
+							<span className="text-[var(--red)] border-[2px] border-solid border-[var(--red)] rounded-[50%] p-[8px] rotate-[-4deg]">Sospettato</span><span>→</span>
+							<span>Da valutare</span>
+						</ArcadeText>
+					</div>
+					
 				</header>
 
 				<div className="w-full px-0">
@@ -60,9 +50,17 @@ export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 						slidesPerView={1.3}
 						navigation={true}
 					>
-						{characters.map((character, index) => (
+						{characters.map(character => (
 							<SwiperSlide key={character.id} className="px-[5%] [&:not(.swiper-slide-active)]:!opacity-100">
-								<SingleFile character={character} />
+								<SingleFile 
+									character={character} 
+									status={statuses[character.id] ?? "neutral"}
+									onStatusChange={() => {
+										cycleSuspect(character.id);
+										const nextStatus = useStore.getState().suspectStatuses[character.id] ?? "neutral";
+										setAnnouncement(`${character.name}: ${SUSPECT_STATUS_LABELS[nextStatus]}`);
+									}}
+								/>
 							</SwiperSlide>
 						))}
 					</Swiper>
