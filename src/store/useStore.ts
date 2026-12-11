@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 
 export type SuspectStatus = 'neutral' | 'excluded' | 'suspected';
 type GameOverlay = 'clues' | 'suspected';
-type GameStep = 'welcomePage' | 'intro' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
+type GameStep = 'welcomePage' | 'tutorial' | 'intro' | 'choosePlayer' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
 
 interface GameSession {
    gameStep: GameStep;

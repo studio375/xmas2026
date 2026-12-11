@@ -29,7 +29,7 @@ test('resetting clears the investigation, progress and open overlays', () => {
     useStore.getState().resetGame();
 
     const state = useStore.getState();
-    assert.equal(state.gameStep, 'intro');
+    assert.equal(state.gameStep, 'welcomePage');
     assert.equal(state.selectedPlayer, null);
     assert.equal(state.guilty, null);
     assert.equal(state.menuOpen, false);

@@ -2,7 +2,7 @@ import { useStore } from "@/store/useStore";
 import { Character, ClueVariable, GAME_DATA } from "@/helpers/gameData";
 import ArcadeText from "../arcadeText";
 import Button from "../button";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PlayersGallery from "./playersGallery";
 import PlayerDescription from "./playerDescription";
 import SetDifficulty from "./setDifficulty";
@@ -54,7 +54,12 @@ export default function ChoosePlayer(){
            });
     };
 
-    return <section ref={ref} className={`classic-bg w-screen max-h-dvh overflow-y-auto relative`}>
+    useEffect(() => {
+        gsap.to(ref.current, { opacity: 1, duration: 1, delay: 0.2 });
+    }, []);
+
+
+    return <section ref={ref} className={`classic-bg w-screen max-h-dvh overflow-y-auto relative opacity-0`}>
         <div ref={innerRef} className={`classic-window flex flex-col items-center w-[70%] mx-auto p-4 gap-5`}>
             <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Scegli la difficoltà'}</ArcadeText>
             {

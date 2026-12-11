@@ -41,6 +41,8 @@ export const GAME_POSITIONS = {
         {x: 550, y: CUBE_SIZE * 2 + 200, hasProp: false, alpha: 0},
         {x: 550, y: CUBE_SIZE * 3 + 200, hasProp: false, alpha: 0},
         {x: 550, y: CUBE_SIZE * 4 + 200, hasProp: false, alpha: 0},
+        {x: 550, y: CUBE_SIZE * 5 + 200, hasProp: false, alpha: 0},
+        {x: 550, y: CUBE_SIZE * 6 + 200, hasProp: false, alpha: 0},
         
         { x: minX + 150, y: 200, hasProp: false },
         { x: minX + 150 + CUBE_SIZE, y: 200, hasProp: true },

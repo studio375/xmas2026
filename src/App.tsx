@@ -70,7 +70,7 @@ function App()
     }, [clueIndex, clues, paused])
 
     useEffect(() => useStore.subscribe((state, previousState) => {
-        if (state.gameStep === 'intro' && state.gameStep !== previousState.gameStep) {
+        if (state.gameStep === 'welcomePage' && state.gameStep !== previousState.gameStep) {
             setShowClue(false);
             setCountdown(0);
         }
@@ -125,11 +125,13 @@ function App()
         <div id="app">
             {/* ENTRY PAGE */}
             {gameStep === 'welcomePage' && <EntryPage />}
-            {gameStep === 'intro' && <><Tutorial /><Intro /><ChoosePlayer /></> }
+            {gameStep === 'tutorial' && <Tutorial />}
+            {gameStep === 'intro' && <Intro />}
+            {gameStep === 'choosePlayer' && <ChoosePlayer />}
             
             {/* SUSPECTED SECTION AND CLUE BOARD */}
-            {(gameStep !== 'intro') && suspectedOpened && <SuspectedSection onClose={() => handleCloseSuspects(false)} handleOpenClueBoard={() => handleCloseSuspects(true)} />}
-            {(gameStep !== 'intro') && (showClue || boardOpenedByMenu) && (
+            {gameStep !== 'tutorial' && gameStep !== 'intro' && gameStep !== 'choosePlayer' && suspectedOpened && <SuspectedSection onClose={() => handleCloseSuspects(false)} handleOpenClueBoard={() => handleCloseSuspects(true)} />}
+            {gameStep !== 'tutorial' && gameStep !== 'intro' && gameStep !== 'choosePlayer' && (showClue || boardOpenedByMenu) && (
                 <ClueBoard
                     handleClickButton={() => handleCloseBoard(false)}
                     handleGoToSuspects={() => handleCloseBoard(true)}

@@ -27,7 +27,7 @@ export default function EntryPage() {
         gsap.set(bgRef.current, { display: "block" });
         gsap.to(bgRef.current, { opacity: 1, duration: 1, onComplete: () => {
             gsap.set(ref.current, { display: "none" });
-            setGameStep('intro');
+            setGameStep('tutorial');
         } });
     }
     return (

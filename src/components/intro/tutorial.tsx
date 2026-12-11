@@ -4,14 +4,16 @@ import { GAME_DATA } from "@/helpers/gameData";
 import Button from "../button";
 import { gsap } from "@/helpers/gsap";
 import ArcadeText from "../arcadeText";
+import { useStore } from "@/store/useStore";
 
 export default function Tutorial() {
     const tutorialText = GAME_DATA.tutorialText;
+    const setGameStep = useStore(state => state.setGameStep);
     const containerRef = useRef(null);
     const ref = useRef(null);
     const handleClick = () => {
         gsap.to(containerRef.current, { opacity: 0, duration: 0.5, onComplete: () => {
-            gsap.set(containerRef.current, { display: "none" });
+            setGameStep('intro');
         } });
     };
     useEffect(() => {
@@ -20,10 +22,10 @@ export default function Tutorial() {
     return (
         <div ref={containerRef} className="w-screen h-screen absolute bg-black z-100">
             <Background />
-            <div ref={ref} className="classic-window flex flex-col items-center justify-center gap-4 [&_*]:text-black absolute top-1/2 left-1/2 -translate-1/2 px-8 py-6 w-[70%] max-xl:w-[90%] opacity-0">
-                <ArcadeText addClassName="text-xl">{tutorialText.title}</ArcadeText>
-                <ArcadeText addClassName="text-l text-start">{tutorialText.subtitle}</ArcadeText>
-                <ArcadeText addClassName="text-m [&_li]:text-start [&_li:not(:last-child)]:mb-2">{tutorialText.text}</ArcadeText>
+            <div ref={ref} className="classic-window flex flex-col items-center justify-center gap-4 [&_*]:text-black absolute top-1/2 left-1/2 -translate-1/2 px-7 py-8 w-auto opacity-0">
+                <ArcadeText addClassName="text-xl uppercase">{tutorialText.title}</ArcadeText>
+                <ArcadeText addClassName="text-m text-start underline s:whitespace-nowrap">{tutorialText.subtitle}</ArcadeText>
+                <ArcadeText addClassName="text-s mt-3 [&_strong]:text-[#D3121B] [&_li]:text-start [&_li:not(:last-child)]:mb-2">{tutorialText.text}</ArcadeText>
                 <Button onClick={handleClick}>Inizia</Button>
             </div>
         </div>
