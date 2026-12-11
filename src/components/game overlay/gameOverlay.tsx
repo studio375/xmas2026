@@ -7,11 +7,13 @@ import { useStore } from '../../store/useStore';
 import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useRef } from "react";
 import { gsap } from "@/helpers/gsap";
+import Image from "next/image";
 
 export default function GameOverlay(){
     const {gameStep} = useStore(useShallow(state => ({
         gameStep: state.gameStep
     })));   
+    const {setShowComponents} = useStore();
     const ref = useRef<HTMLDivElement | null>(null);
     useEffect(() => {
         if (ref.current) {
@@ -29,6 +31,7 @@ export default function GameOverlay(){
                 <Menu />
             </div>
         </div>
+        <Image onClick={() => setShowComponents(['clues'])} src="/assets/overlay-elements/taccuino.png" className="absolute bottom-4 right-4 w-12 h-auto cursor-pointer box-shadow-[0_0_10px_#5c5c5c54]" width={120} height={80} alt="Taccuino" />
         <GameOver />
     </>
 }

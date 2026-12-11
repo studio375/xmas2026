@@ -113,8 +113,8 @@ function App()
         setShowComponents(openSuspects ? ['suspected'] : []);
         setClueIndex(newIndex)
     }
-    const handleCloseSuspects = () => {
-        setShowComponents(showComponents.filter(component => component !== 'suspected'));
+    const handleCloseSuspects = (openClueBoard = false) => {
+        setShowComponents(openClueBoard ? ['clues'] : showComponents.filter(component => component !== 'suspected'));
     }
 
     const handleCloseKeysTutorial = () => {
@@ -127,7 +127,7 @@ function App()
             {gameStep === 'intro' && <><EntryPage /><Tutorial /><Intro /><ChoosePlayer /></> }
             
             {/* SUSPECTED SECTION AND CLUE BOARD */}
-            {(gameStep !== 'intro') && suspectedOpened && <SuspectedSection onClose={handleCloseSuspects} />}
+            {(gameStep !== 'intro') && suspectedOpened && <SuspectedSection onClose={() => handleCloseSuspects(false)} handleOpenClueBoard={() => handleCloseSuspects(true)} />}
             {(gameStep !== 'intro') && (showClue || boardOpenedByMenu) && (
                 <ClueBoard
                     handleClickButton={() => handleCloseBoard(false)}

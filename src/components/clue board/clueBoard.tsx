@@ -28,7 +28,9 @@ export default function ClueBoard({handleClickButton, handleGoToSuspects, opened
         <Board clues={clues} visibleCount={clueIndex + ((hasNewClue && attached) ? 1 : 0)} onSelect={setExpandedIndex} />
         {shouldChooseGuilty && <ChooseGuiltyPopup />}
         {expandedIndex !== null && <CluePreview obj={clues[expandedIndex]} index={expandedIndex} isNew={hasNewClue && !attached} onReturn={returnToBoard} />}
-        {openedByMenu && <Button type="button" autoFocus={expandedIndex === null} tabIndex={expandedIndex === null ? 0 : -1} aria-label="Chiudi lavagna" onClick={handleClickButton} className="board-close cursor-pointer">x</Button>}
-        {!shouldChooseGuilty && <Button onClick={handleGoToSuspects} className="absolute bottom-[5dvh] left-1/2 -translate-x-1/2">Vai ai sospettati</Button>}
+        <div className="absolute bottom-[8dvh] left-1/2 -translate-x-1/2 flex items-center justify-center w-full gap-3">
+            {openedByMenu && <Button type="button" autoFocus={expandedIndex === null} tabIndex={expandedIndex === null ? 0 : -1} onClick={handleClickButton} className="cursor-pointer">Continua la ricerca</Button>}
+            {!shouldChooseGuilty && <Button onClick={handleGoToSuspects}>Vai ai sospettati</Button>}
+        </div>
     </div>
 }

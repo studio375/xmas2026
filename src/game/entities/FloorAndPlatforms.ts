@@ -37,7 +37,7 @@ export class FloorAndPlatforms
     {
         this.platforms = this.scene.physics.add.staticGroup();
         GAME_POSITIONS.platforms.forEach(element => {
-            this.platforms.create(element.x, this.scene.registry.get('floor-start')-element.y, ASSET_KEYS[element.key]).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody();
+            this.platforms.create(element.x, this.scene.registry.get('floor-start')-element.y, ASSET_KEYS[element.key]).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setAlpha(element.alpha ?? 1).refreshBody();
         });
     }
 

@@ -20,8 +20,9 @@ export class BombManager
 
     addBomb(isFirst: boolean = false)
     {
+        const xStart = this.player.x + this.scene.cameras.main.worldView.width / (isFirst ? 1 : 2);
         const bomb = this.bombs.create(
-            this.player.x + this.scene.cameras.main.worldView.width / 2,
+            xStart,
             16,
             ASSET_KEYS.bomb
         ).setScale(GAME_CONFIG.defaultScale);

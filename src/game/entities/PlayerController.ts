@@ -23,7 +23,7 @@ export class PlayerController
     create()
     {
         var startJumpHeight = (this.isMainGame)?100:0;
-        var startX = (this.isMainGame)?0:-200;
+        var startX = (this.isMainGame)?20:-200;
         this.sprite = this.scene.physics.add.sprite(startX, this.scene.registry.get('floor-start')-startJumpHeight, ASSET_KEYS.dude).setOrigin(0, 1);
         this.sprite.setCollideWorldBounds(true);
         this.sprite.setScale(GAME_CONFIG.defaultScale);

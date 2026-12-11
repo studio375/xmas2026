@@ -18,7 +18,7 @@ export class CubeManager
             if(elem.hasProp)
                 this.cubes.create(elem.x,  floorStart - elem.y, ASSET_KEYS.cube).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody().setData('has-prop', true);
             else{
-                this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.emptyCube2).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody();
+                this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.emptyCube2).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setAlpha(elem.alpha ?? 1).refreshBody();
             }
         })
     }

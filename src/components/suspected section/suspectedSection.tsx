@@ -13,7 +13,7 @@ import "swiper/css";
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
-export default function SuspectedSection({ onClose }: { onClose: () => void }) {
+export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onClose: () => void, handleOpenClueBoard: () => void }) {
 	const selectedPlayer = useStore(state => state.selectedPlayer);
 	const statuses = useStore(state => state.suspectStatuses);
 	const cycleSuspect = useStore(state => state.cycleSuspect);
@@ -64,8 +64,11 @@ export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 						))}
 					</Swiper>
 				</div>
-				<Button className="mt-auto" onClick={() => setPopUpOpen(true)}>Ho capito chi è stato!</Button>
-				<Button type="button" autoFocus aria-label="Chiudi fascicoli" onClick={onClose} className="suspected-close">x</Button>
+				<div className="flex items-center gap-3 w-full justify-center mt-auto">
+					<Button type="button" onClick={handleOpenClueBoard}>Bacheca indizi</Button>
+					<Button onClick={() => setPopUpOpen(true)}>Ho capito chi è stato!</Button>
+					<Button type="button" onClick={onClose}>Continua la ricerca</Button>
+				</div>
 				<span className="sr-only" role="status">{announcement}</span>
 			</div>
 		</div>
