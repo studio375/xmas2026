@@ -26,15 +26,14 @@ export default function SuspectedSection({ onClose }: { onClose: () => void }) {
 			<div className="classic-window relative flex flex-col items-center w-[90%] h-[90%] overflow-y-auto py-4">
 				
                 <header className="suspected-heading px-4 mb-auto">
-					<ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText>
+					{/* <ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText> */}
 					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
 					<div className="flex flex-col mt-2">
-						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca una foto per cambiare annotazione. Le tue scelte restano salvate durante la partita.</ArcadeText>
+						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca una foto per cambiare annotazione.</ArcadeText>
 						<ArcadeText Tag="span" addClassName="flex block flex-wrap justify-center items-center gap-x-[12px] gap-y-[4px] mt-[6px] text-xs text-black">
 							<span>Da valutare</span><span>→</span>
 							<span className="text-[#777] line-through">Escluso</span><span>→</span>
-							<span className="text-[var(--red)] border-[2px] border-solid border-[var(--red)] rounded-[50%] p-[8px] rotate-[-4deg]">Sospettato</span><span>→</span>
-							<span>Da valutare</span>
+							<span className="text-[var(--red)] border-[2px] border-solid border-[var(--red)] rounded-[50%] p-[8px] rotate-[-4deg]">Sospettato</span>
 						</ArcadeText>
 					</div>
 					

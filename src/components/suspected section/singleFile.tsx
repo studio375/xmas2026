@@ -33,9 +33,10 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
                 <ArcadeText Tag="span" addClassName="text-xs">{SUSPECT_STATUS_LABELS[status]}</ArcadeText>
             </div>
         </div>
-        <div className="suspected-file-paper w-1/2 py-[35px] px-[30px]">
+        <div className="suspected-file-paper w-1/2 py-[35px] pt-[3px] px-[30px]">
             <div className="suspected-notes">
-                <div className="suspected-description" tabIndex={0} role="region" aria-label={`Appunti su ${character.name}`}>{character.description ? parse(character.description) : "Nessuna nota disponibile."}</div>
+                <span className="absolute top-[15px] w-full text-center left-1/2 -translate-x-1/2 block"><strong>{character.role}</strong></span>
+                <div className="suspected-description" tabIndex={0}>{character.description ? parse(character.description) : "Nessuna nota disponibile."}</div>
             </div>
         </div>
     </article>

@@ -26,7 +26,6 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
     const postIt = useRef<HTMLDivElement[]>([]);
     const [connections, setConnections] = useState<Connection[]>([]);
     const { clueIndex } = useStore();
-
     const shouldAnimateLast = visibleCount > clueIndex;
 
     useLayoutEffect(() => {
@@ -119,7 +118,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                     return (
                         <div onClick={() => onSelect(index)} className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] !pt-5 cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`} key={index} ref={(element: HTMLDivElement | null) => { if (element) postIt.current[index] = element; }} >
                             <Image src="/assets/pin.png" className={`absolute ${alreadyVisible ? "opacity-100" : "opacity-0"} top-0 left-1/2 -translate-x-1/2 w-4 h-auto`} alt="pin" width={24} height={24} />
-                            <ArcadeText addClassName="text-[15px]/[18px]" Tag="span">
+                            <ArcadeText addClassName="text-[12px]/[15px]" Tag="span">
                                 {clue?.text}
                             </ArcadeText>
                         </div>

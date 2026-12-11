@@ -48,72 +48,134 @@ export const GAME_DATA:GameData = {
         {
             id: 1,
             name: 'Rams',
-            role: 'Non so cosa faccia',
-            description: 'Il suo hobby è andare in presenza dai clienti, nessuno lo ha mai visto programmare, eppure lavora sempre e conosce tutto, di ogni progetto.<br>Ama tenersi allenato: palestra, corsa e cibo sano, o almeno così ci racconta.<br>Quando si mangia qualcosa di dolce dategli tutto, ma non la crema. Se salite in macchina con lui allacciate bene le cinture.',
+            role: 'Il trasfertista',
+            description:`<strong>Ruolo:</strong> Web developer<br/>
+                            <strong>Orari:</strong> Imprevedibili, molte volte rimane fino a tardi. Spesso dai clienti.<br/>
+                            <strong>Cibo:</strong> Alimentazione sana, accompagnata da una buona dose di caffè.<br/>
+                            <strong>Hobby:</strong> Palestra, corsa e calcio.<br/>
+                            <strong>Animali:</strong> Nessuno<br/>
+                            <strong>Segni particolari:</strong> Co-fondatore dello studio. Sa tutto di ogni progetto e sembra immune alle basse temperature<br/>
+                            <strong>Pausa mattutina:</strong> Caffè o tisana e brioche alla marmellata. La crema è bandita.<br/>
+                        `,
             frameWidth:97,
             frameHeight: 199,
         },
         {
             id: 2,
             name: 'Sbobby',
-            role: 'Programmatore software',
-            description: 'Sempre il primo ad arrivare in ufficio, non ha mai freddo e rinnega tutto ciò che fa parte della frutta e la verdura.<br>Adora i videogiochi, il mondo del tech e i suoi gatti.<br>Conosce tutto del mondo metal, ama cucinare la pizza e nessuno lo ha mai visto arrabbiato.<br>O meglio, nessuno, forse esclusa Anita.',
+            role: 'Il Metallaro Mattiniero',
+            description: `<strong>Ruolo:</strong> Programmatore software<br/>
+                        <strong>Orari:</strong> Il primo ad arrivare in ufficio. Alle 18, salvo imprevisti, la giornata finisce<br/>
+                        <strong>Cibo:</strong> Frutta e verdura non pervenute. La pizza fatta in casa, invece, è sempre ben accetta<br/>
+                        <strong>Hobby:</strong> Videogiochi, tecnologia, musica metal e cinema<br/>
+                        <strong>Animali:</strong> Gatti<br/>
+                        <strong>Segni particolari:</strong> Non sembra conoscere il significato della parola freddo. Generalmente tranquillo, ma c'è qualcuno che riesce a fargli perdere la pazienza: Granita.<br/>
+                        <strong>Pausa mattutina:</strong> Caffè e brioche alla crema o al cioccolato.<br/>
+                        `,
             frameWidth:108.8,
             frameHeight: 198,
         },
         {
             id: 3,
             name: 'Danny',
-            role: 'UX UI developer',
-            description: 'La persona più memata del gruppo, però quando è in studio per lui non ci sono orari. Dicono che all\'ora del caffè gli piaccia togliersi gli occhiali per perdere di vista il bicchierino.<br>Quando manca qualcosa in ufficio è sempre colpa sua. Ultimamente sta prendendo la strada da fit influencer, sempre attento agli zuccheri, alle proteine e favorendo sempre l\'integrale al classico.',
+            role: 'Il Fit Influencer',
+            description: `<strong>Ruolo:</strong> Creative developer<br/>
+                        <strong>Orari:</strong> Nessun orario particolarmente definito. Spesso si trattiene fino a tardi.<br/>
+                        <strong>Cibo:</strong> Alimentazione fit, proteine e attenzione a quello che mangia.<br/>
+                        <strong>Hobby:</strong> Fitness, palestra, videogiochi, escursioni e calcio.<br/>
+                        <strong>Animali:</strong> Nessuno.<br/>
+                        <strong>Segni particolari:</strong> Spesso perde i suoi occhiali da vista durante la pausa caffè. Da quando è in società ha intensificato il rapporto diretto con i clienti.<br/>
+                        <strong>Pausa mattutina:</strong> Caffè e brioche integrale alla marmellata.<br/>
+                        `,
             frameWidth:97.2,
             frameHeight:197
         },
         {
             id: 4,
             name: 'Cosmic',
-            role: 'Web developer',
-            description: 'Passano gli anni, cambiano i colleghi, ma lui rimane sempre il più piccolo del gruppo.<br>Potrebbe chiederti se il blu che ha scelto si avvicina al viola che ti immaginavi.<br>Gli piace il pistacchio, ma ultimamente la marmellata ai frutti di bosco vince su tutto.<br>Ama il suo cane tanto da dedicargli un tatuaggio, gioca a tennis e la leggenda narra che nessuno lo abbia mai visto con gli occhiali da vista al di fuori dell\'ufficio.',
+            role: 'Il Baby Dev',
+            description: `<strong>Ruolo:</strong> Web developer<br/>
+                        <strong>Orari:</strong> Generalmente fino alle 18.<br/>
+                        <strong>Cibo:</strong> Nessuna preferenza particolare segnalata.<br/>
+                        <strong>Hobby:</strong> Tennis, videogiochi, viaggi e calcio.<br/>
+                        <strong>Animali:</strong> Un cane.<br/>
+                        <strong>Segni particolari:</strong> Il più giovane dello studio. Utilizza gli occhiali da vista prevalentemente in ufficio e ogni tanto ha qualche difficoltà con i colori.<br/>
+                        `,
             frameWidth:99,
             frameHeight:198
         },
         {
             id: 5,
             name: 'Granita',
-            role: 'Grafica',
-            description: 'L\'anima della festa:<br>nel giro di un secondo potrebbe passare dal farti morire dal ridere al cancellare per sbaglio un\'intera cartella del server aziendale.<br>Adora il cibo, i suoi animali, la marmellata e le polpette.<br>Disegnare è la sua grande passione, con i suoi occhiali e la sua tavoletta grafica può fare grandi cose. La sua giornata lavorativa finisce alle 17.30 andando successivamente in palestra, o almeno così dichiara.',
+            role: 'La Cancellatrice Seriale',
+            description: `<strong>Ruolo:</strong> Grafica<br/>
+                        <strong>Orari:</strong> Esce alle 17:30. Poi palestra (dice).<br/>
+                        <strong>Cibo:</strong> Ama mangiare, con un debole particolare per le polpette.<br/>
+                        <strong>Hobby:</strong> Disegno, palestra e cinema.<br/>
+                        <strong>Animali:</strong> Un cane e un gatto.<br/>
+                        <strong>Segni particolari:</strong> Anima della festa. Rapporto discutibile con le cartelle del server, che ogni tanto scompaiono misteriosamente. Ogni tanto indossa occhiali da riposo.<br/>
+                        <strong>Pausa mattutina:</strong> Caffè e brioche alla marmellata.<br/>
+                        `,
             frameWidth:89.3,
             frameHeight: 196,
         },
         {
             id: 6,
             name: 'Mela',
-            role: 'Grafica seria',
-            description: 'Sangue argentino, il suo idolo è Maradona (o così ci piace pensare), nei giorni in cui lavora in presenza, fino alle 17.30, trasmette a tutti la sua tranquillità e il suo ordine.<br>Da poco ha iniziato un percorso gluten free, per sua fortuna l\'asado lo può mangiare. Adora visitare città e le camminate in montagna. <br>Sa fare dei buonissimi biscotti con il dulce de leche e siamo tutti in attesa della versione senza glutine!',
+            role: 'La Calma Argentina',
+            description: `<strong>Ruolo:</strong> Grafica<br/>
+                        <strong>Orari:</strong> Generalmente termina la giornata alle 17:30.<br/>
+                        <strong>Cibo:</strong> Alimentazione gluten free. Adora l'asado e i biscotti al dulce de leche.<br/>
+                        <strong>Hobby:</strong> Viaggi in città e camminate in montagna.<br/>
+                        <strong>Animali:</strong> Un cane.<br/>
+                        <strong>Segni particolari:</strong> Argentina DOC, grande fan di Maradona. Calma, tranquilla e ordinata, difficilmente si lascia trascinare dal caos.<br/>
+                        <strong>Pausa mattutina:</strong> Tisana e dolce senza glutine, quando disponibile.<br/>
+                        `,
             frameWidth:95,
             frameHeight:197,
         },
         {
             id: 7,
             name: 'Ale',
-            role: 'Big boss',
-            description: 'Il baskettaro classe 80: Probabilmente dirà in giro che se non fosse stato per quell\'infortunio ad oggi sarebbe in NBA.<br>Arriva in ufficio già in chiamata con dei clienti, assieme al suo cagnolino e indossando i suoi rayban, che non toglie neanche quando piove. Non mangia nessun dolce che non contenga cioccolato, berrebbe 10 caffè al giorno e i suoi orari in ufficio sono sempre un\'incognita.',
+            role: 'Il Jordan de Noartri',
+            description: `<strong>Ruolo:</strong> Grafico<br/>
+                        <strong>Orari:</strong> Imprevedibili. Le sue giornate sono scandite da numerose telefonate e appuntamenti.<br/>
+                        <strong>Cibo:</strong> Frutta e verdura non sono tra le sue priorità. Il caffè, invece, scorre a fiumi: circa dieci al giorno.<br/>
+                        <strong>Hobby:</strong> Basket, barbecue e cinema.<br/>
+                        <strong>Animali:</strong> Un cane.<br/>
+                        <strong>Segni particolari:</strong> Co-fondatore dello studio. Spesso in call e i suoi Ray-Ban sono praticamente un'estensione del suo corpo..<br/>
+                        <strong>Pausa mattutina:</strong> Caffè e brioche al cioccolato.<br/>
+                        `,
             frameWidth:103.42,
             frameHeight:202
         },
         {
             id: 8,
             name: 'Elena',
-            role: 'Colei che sceglierà le musiche di questo gioco',
-            description: 'Lavora con lo studio da più anni di tutti, eppure nessuno è ancora riuscito a darle un soprannome.<br>Quando in un sito non ci sono bug, lei li crea.<br>Ama il trekking in montagna, esplorare il mondo, e il suo gattone. Ha lo spirito da influencer, mangia sano, si allena a fa yoga il sabato mattina. Nell\'ultimo periodo, solo quando è in presenza, si fa chiamare da tutti "prof", esigendo che le venga dato del lei. Figura autoritaria, ma pur sempre buona e disponibile.',
+            role: 'La Prof',
+            description: `<strong>Ruolo:</strong> Social media manager<br/>
+                        <strong>Orari:</strong> Variabili.<br/>
+                        <strong>Cibo:</strong> Alimentazione sana. Come carne, mangia esclusivamente pollo.<br/>
+                        <strong>Hobby:</strong> Trekking, viaggi, palestra e yoga il sabato mattina.<br/>
+                        <strong>Animali:</strong> Un gatto.<br/>
+                        <strong>Segni particolari:</strong> In presenza si fa chiamare "Prof" e pretende il lei. È in studio da tanti anni. Talvolta impegnata in call con i clienti.<br/>
+                        <strong>Pausa mattutina:</strong> Tisana e brioche al cioccolato.<br/>
+                        `,
             frameWidth:91.66,
             frameHeight:197
         },
         {
             id: 9,
             name: 'Cri',
-            role: 'Colei che paga',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce at euismod ligula. Nunc egestas tristique augue a aliquet. Praesent congue mauris metus, sit amet scelerisque dolor suscipit sit amet. Curabitur tempor in odio et facilisis. Nunc commodo porttitor ligula, vitae ultrices massa lacinia sit amet. Praesent et turpis eros. Nunc gravida sem at arcu rhoncus cursus.',
+            role: 'La Tesoriera',
+            description: `<strong>Ruolo:</strong> Amministrazione<br/>
+                        <strong>Orari:</strong> Generalmente fino alle 17.30.<br/>
+                        <strong>Cibo:</strong> Alimentazione sana.<br/>
+                        <strong>Hobby:</strong> Creazione di gioielli fatti a mano con perline, viaggi e cinema.<br/>
+                        <strong>Animali:</strong> Un cane.<br/>
+                        <strong>Segni particolari:</strong> Scrupolosa, precisa, ordinata e molto calma. È in studio da tanti anni.<br/>
+                        <strong>Pausa mattutina:</strong> Caffè o tisana. Non mangia nulla.<br/>
+                        `,
             frameWidth:90.7,
             frameHeight:196
         },

@@ -10,32 +10,18 @@ export default function InnerMenu(){
         setMenuOpen(false);
     }
     
-    return <div role="dialog" aria-modal="true" aria-label="Menu di gioco" className="game-menu fixed inset-0 z-10 bg-[#000000c9] py-10 overflow-y-auto pointer-events-auto">
-        <div className="flex flex-col items-center gap-3">
-            <ArcadeText addClassName="text-[35px]">Menu</ArcadeText>
+    return <div role="dialog" aria-modal="true" aria-label="Menu di gioco" className=" fixed inset-0 z-10 bg-[#000000c9] py-10 overflow-y-auto pointer-events-auto flex items-center justify-center">
+        <div className="flex flex-col items-center justify-start gap-3 classic-window w-auto px-10 py-7">
+            <ArcadeText addClassName="text-[35px] text-black">Menu</ArcadeText>
             <Button onClick={handleOnClickClues}>Indizi</Button>
             <Button onClick={() => {
                 setShowComponents(['suspected']);
                 setMenuOpen(false);
             }}>Sospettati</Button>
+            <Button className={musicEnabled ? '' : 'opacity-50'} onClick={() => setMusicEnabled(!musicEnabled)}>Musica: {musicEnabled ? 'On' : 'Off'}</Button>
+            <Button className={effectsEnabled ? '' : 'opacity-50'} onClick={() => setEffectsEnabled(!effectsEnabled)} >Effetti: {effectsEnabled ? 'On' : 'Off'}</Button>
             <Button onClick={resetGame}>Ricomincia</Button>
-            <Button autoFocus onClick={() => setMenuOpen(false)}>Indietro</Button>
-            <div className="flex flex-col items-end justify-start gap-3 absolute top-5 right-5">
-                <Button
-                    aria-pressed={musicEnabled}
-                    className={musicEnabled ? '' : 'opacity-50'}
-                    onClick={() => setMusicEnabled(!musicEnabled)}
-                >
-                    Musica: {musicEnabled ? 'On' : 'Off'}
-                </Button>
-                <Button
-                    aria-pressed={effectsEnabled}
-                    className={effectsEnabled ? '' : 'opacity-50'}
-                    onClick={() => setEffectsEnabled(!effectsEnabled)}
-                >
-                    Effetti: {effectsEnabled ? 'On' : 'Off'}
-                </Button>
-            </div>
+            <Button autoFocus onClick={() => setMenuOpen(false)}>Chiudi</Button>
         </div>
     </div>
 }
