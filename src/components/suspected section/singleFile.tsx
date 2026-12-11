@@ -35,8 +35,8 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
         </div>
         <div className="suspected-file-paper w-1/2 py-[35px] pt-[3px] px-[30px]">
             <div className="suspected-notes">
-                <span className="absolute top-[15px] w-full text-center left-1/2 -translate-x-1/2 block"><strong>{character.role}</strong></span>
-                <div className="suspected-description" tabIndex={0}>{character.description ? parse(character.description) : "Nessuna nota disponibile."}</div>
+                <ArcadeText Tag="span" addClassName="absolute text-xs top-[15px] w-full text-center left-1/2 -translate-x-1/2 block"><strong>{character.role}</strong></ArcadeText>
+                <ArcadeText Tag="div" addClassName="suspected-description text-xs">{character.description ? parse(character.description) : "Nessuna nota disponibile."}</ArcadeText>
             </div>
         </div>
     </article>

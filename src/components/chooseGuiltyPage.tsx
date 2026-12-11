@@ -5,6 +5,7 @@ import { gsap } from "@/helpers/gsap";
 import { Character, GAME_DATA, } from "@/helpers/gameData";
 import Button from "./button";
 import Image from "next/image";
+import Background from "./background";
 
 
 export default function ChooseGuiltyPage() {

@@ -124,7 +124,8 @@ function App()
     return (
         <div id="app">
             {/* ENTRY PAGE */}
-            {gameStep === 'intro' && <><EntryPage /><Tutorial /><Intro /><ChoosePlayer /></> }
+            {gameStep === 'welcomePage' && <EntryPage />}
+            {gameStep === 'intro' && <><Tutorial /><Intro /><ChoosePlayer /></> }
             
             {/* SUSPECTED SECTION AND CLUE BOARD */}
             {(gameStep !== 'intro') && suspectedOpened && <SuspectedSection onClose={() => handleCloseSuspects(false)} handleOpenClueBoard={() => handleCloseSuspects(true)} />}
@@ -137,7 +138,10 @@ function App()
             )}
             
             {/* PHASER GAME SECTION */}
-            {(gameStep === 'start' || gameStep === 'revealGuilty') && <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>{keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} /> }<PhaserGame ref={phaserRef} paused={paused} /></div>}
+            {(gameStep === 'start' || gameStep === 'revealGuilty') && <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>
+                {keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} /> }
+                <PhaserGame ref={phaserRef} paused={paused} />
+            </div>}
             {gameStep === 'start' && countdown !== 0 && (
                 <CountDown count={countdown} setCount={setCountdown} />
             )}

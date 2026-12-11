@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 
 export type SuspectStatus = 'neutral' | 'excluded' | 'suspected';
 type GameOverlay = 'clues' | 'suspected';
-type GameStep = 'intro' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
+type GameStep = 'welcomePage' | 'intro' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
 
 interface GameSession {
    gameStep: GameStep;
@@ -38,7 +38,7 @@ interface GameState extends GameSession {
 }
 
 const initialState: GameSession = {
-   gameStep: 'intro',
+   gameStep: 'welcomePage',
    showComponents: [],
    suspectStatuses: {},
    menuOpen: false,

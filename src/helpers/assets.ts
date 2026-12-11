@@ -44,7 +44,6 @@ export const ASSET_PATHS = {
     collectible3: '/game-components/props/prop-3.png',
     christmas_tree:'/bg-elements/christmas-tree.png',
     igloo: '/bg-elements/igloo.png',
-    hamburger_menu:'/assets/overlay-elements/hamburger-menu.svg',
     cloud: '/bg-elements/cloud.png',
     cloud2: '/bg-elements/cloud-2.png',
     cloud3: '/bg-elements/cloud-3.png',
@@ -52,4 +51,4 @@ export const ASSET_PATHS = {
     ufficioFront: '/bg-elements/ufficio-front.png',
     ufficioBack: '/bg-elements/ufficio-back.png',
     gingerHouse: '/bg-elements/ginger-house.png',
-} as const satisfies Record<Exclude<AssetKey, 'dude'> | 'hamburger_menu', string>;
+} as const satisfies Record<Exclude<AssetKey, 'dude'>, string>;
