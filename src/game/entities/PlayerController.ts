@@ -40,7 +40,6 @@ export class PlayerController
         this.keyD = keyboard.addKey(Input.Keyboard.KeyCodes.D);
         this.keyW = keyboard.addKey(Input.Keyboard.KeyCodes.W);
 
-
         if(!this.isMainGame){
             setTimeout(() => {
                 this.lastSceneAction = 'stopped';

@@ -12,7 +12,7 @@ export interface IRefPhaserGame
 }
 
 
-export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean }>(function PhaserGame({ paused }, ref)
+export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneReady: (ready: boolean) => void }>(function PhaserGame({ paused, onSceneReady }, ref)
 {
     const game = useRef<Phaser.Game | null>(null);
     const [currentScene, setCurrentScene] = useState<Phaser.Scene | null>(null);
@@ -50,7 +50,10 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean }>(functi
 
 
     useLayoutEffect(() => {
-        const handleSceneReady = (scene: Phaser.Scene) => setCurrentScene(scene);
+        const handleSceneReady = (scene: Phaser.Scene) => {
+            setCurrentScene(scene);
+            onSceneReady(true);
+        };
         EventBus.on('current-scene-ready', handleSceneReady);
         //al primo caricamento game.current prende il valore dell'istanza del gioco con tutte le impostazioni
         if (game.current === null && selectedPlayer) {
@@ -64,7 +67,7 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean }>(functi
             game.current?.destroy(true);
             game.current = null;
         }
-    }, [selectedPlayer]);
+    }, [selectedPlayer, onSceneReady]);
 
     useEffect(() => {
         if (!game.current || !currentScene) return;

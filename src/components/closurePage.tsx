@@ -16,7 +16,7 @@ export default function ClosurePage(){
         window.location.reload();
     }
     return <div ref={ref} className="absolute top-0 left-0 w-full h-full flex justify-center items-center opacity-0">
-        <div className="bg-[var(--beige)] w-2/3 py-7 px-3 flex flex-col items-center justify-center gap-2 [&_*]:text-center rounded-[var(--rounded-big)]">
+        <div className="classic-window w-2/3 py-7 px-3 flex flex-col items-center justify-center gap-2 [&_*]:text-center rounded-[var(--rounded-big)]">
             <ArcadeText addClassName="text-xl text-black" Tag="h2">{text.title}</ArcadeText>
             <ArcadeText Tag="span" addClassName="text-m text-black">{text.paragraph}</ArcadeText>
             <div className="flex items-center justify-center gap-2">

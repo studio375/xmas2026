@@ -147,7 +147,7 @@ export class Game extends Scene
         // cubo
         if(this.isMainGame){
             this.cubeManager = new CubeManager(this, this.collectibleManager);
-            this.cubeManager.create();
+            this.cubeManager.create(this.playerController.sprite);
         }
 
         // colliders
@@ -155,13 +155,7 @@ export class Game extends Scene
             this.physics.add.collider(this.bombManager.bombs, this.floorAndPlatforms.platforms); // bomba - piattaforma
             this.physics.add.collider(this.bombManager.bombs, this.floorAndPlatforms.floor); // bomba - pavimento
             this.physics.add.collider(this.bombManager.bombs, this.cubeManager.cubes); // bomba - cubo
-            this.physics.add.collider(
-                this.cubeManager.cubes,
-                this.playerController.sprite,
-                (a, b) => this.cubeManager.hit(a, b, this.playerController.sprite),
-                undefined,
-                this
-            ); // cubo - player
+            this.physics.add.collider(this.cubeManager.cubes, this.playerController.sprite); // cubo - player
             this.physics.add.collider(this.starManager.stars, this.floorAndPlatforms.platforms); // stella - piattaforma
             this.physics.add.collider(this.starManager.stars, this.floorAndPlatforms.floor); // stella - pavimento
             this.physics.add.collider(this.starManager.stars, this.cubeManager.cubes); // stella - cubo
@@ -221,14 +215,20 @@ export class Game extends Scene
         //END HELPER
 
         this.dynamicBg();
-        EventBus.emit('current-scene-ready', this);
-        EventBus.on('close-keys-tutorial', () => {
+        const handleCloseKeysTutorial = () => {
             this.bombManager.addBomb(true);
             this.playerController.startMove = true;
-        });
-        EventBus.on('end-world', () => {
+        };
+        const handleEndWorld = () => {
             this.gameOverFunc();
+        };
+        if (this.isMainGame) EventBus.once('close-keys-tutorial', handleCloseKeysTutorial);
+        EventBus.on('end-world', handleEndWorld);
+        this.events.once('shutdown', () => {
+            EventBus.removeListener('close-keys-tutorial', handleCloseKeysTutorial);
+            EventBus.removeListener('end-world', handleEndWorld);
         });
+        EventBus.emit('current-scene-ready', this);
     }
 
     update()

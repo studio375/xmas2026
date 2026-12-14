@@ -43,14 +43,15 @@ function App()
     const previousSectionOpen = useRef(sectionOpen);
     const phaserContainerRef = useRef<HTMLDivElement | null>(null);
     const [keysTutorial, setKeysTutorial] = useState<boolean>(true);
+    const [sceneReady, setSceneReady] = useState(false);
     const paused = (sectionOpen || countdown !== 0) && gameStep !== 'revealGuilty';
-
+    console.log(paused);
     useLayoutEffect(() => {
-        if (previousSectionOpen.current && !sectionOpen) {
+        if (previousSectionOpen.current && !sectionOpen && gameStep === 'start') {
             setCountdown(3);
         }
         previousSectionOpen.current = sectionOpen;
-    }, [sectionOpen]);
+    }, [sectionOpen, gameStep]);
 
     useEffect(() => {
         const handleShowClue = () => {
@@ -73,6 +74,8 @@ function App()
         if (state.gameStep === 'welcomePage' && state.gameStep !== previousState.gameStep) {
             setShowClue(false);
             setCountdown(0);
+            setKeysTutorial(true);
+            setSceneReady(false);
         }
     }), []);
 
@@ -190,8 +193,8 @@ function App()
             
             {/* PHASER GAME SECTION */}
             {(gameStep === 'start' || gameStep === 'revealGuilty') && <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>
-                {keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} /> }
-                <PhaserGame ref={phaserRef} paused={paused} />
+                {keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} ready={sceneReady} /> }
+                <PhaserGame ref={phaserRef} paused={paused} onSceneReady={setSceneReady} />
             </div>}
             {gameStep === 'start' && countdown !== 0 && (
                 <CountDown count={countdown} setCount={setCountdown} />
