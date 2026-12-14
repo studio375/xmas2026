@@ -22,7 +22,7 @@ export default function ChooseGuiltyPopup({fromSuspected=false, onClickClose = (
 
     return <div ref={ref} className={`absolute left-0 top-0 w-full h-full bg-[#00000080] flex justify-center items-center z-13 ${!fromSuspected ? 'opacity-0' : ''}`}>
         <div className="classic-window flex flex-col items-center justify-between py-7 px-5 gap-3 !rounded-[var(--rounded-normal)] w-60 relative">
-            {fromSuspected && <Button onClick={onClickClose} className="!absolute right-[5px] top-[5px] cursor-pointer">x</Button>}
+            {fromSuspected && <Button onClick={onClickClose} className="!absolute right-[5px] top-[5px] cursor-pointer !min-w-[unset]">x</Button>}
             <ArcadeText Tag="h2" addClassName="text-[#000] text-center text-[30px] max-xl:text-m">
                 {
                     fromSuspected ? "Sei sicuro di chi sia il colpevole?":"Hai ottenuto tutti gli indizi! È il momento di scegliere il colpevole."

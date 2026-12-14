@@ -48,7 +48,7 @@ export class PlayerController
                 setTimeout(() => {
                     this.lastSceneAction = 'startRun';
                 }, 1000);
-            }, 2000);
+            }, 3200);
         }
     }
 

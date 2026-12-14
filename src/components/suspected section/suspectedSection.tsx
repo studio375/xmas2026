@@ -51,7 +51,7 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 						navigation={true}
 					>
 						{characters.map(character => (
-							<SwiperSlide key={character.id} className="px-[5%] max-m:px-[7%] [&:not(.swiper-slide-active)]:!opacity-100">
+							<SwiperSlide key={character.id} className="px-[5%] max-m:px-[7%] [&:not(.swiper-slide-active):not(.swiper-slide-next):not(.swiper-slide-prev)]:!opacity-0 [&.swiper-slide-next]:!opacity-50 [&.swiper-slide-prev]:!opacity-50">
 								<SingleFile 
 									character={character} 
 									status={statuses[character.id] ?? "neutral"}

@@ -87,7 +87,7 @@ export const GAME_DATA:GameData = {
                         <strong>Segni particolari:</strong> Spesso perde i suoi occhiali da vista durante la pausa caffè. Da quando è in società ha intensificato il rapporto diretto con i clienti.<br/>
                         <strong>Pausa mattutina:</strong> Caffè e brioche integrale alla marmellata.<br/>
                         `,
-            frameWidth:97.2,
+            frameWidth:98,
             frameHeight:197
         },
         {

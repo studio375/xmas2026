@@ -91,13 +91,57 @@ body {
 }
 
 .button-style {
-    display: inline-block; padding: 12px 28px; border: 3px solid var(--red); border-radius: 10px; background: repeating-linear-gradient(-45deg, #dc2626 0 12px, #c81e1e 12px 24px); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 2px 0 var(--red); cursor: pointer; box-shadow: 0 6px 0 var(--red), inset 0 0 0 2px #facc15; transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease; position: relative;
-    &::after {content: "❄"; position: absolute; top: -.45em; right: .1em; font-size: .8em; line-height: 1; color: #fff; text-shadow: 0 0 2px var(--red); pointer-events: none;}
-    &:hover {filter: brightness(1.12);}
-    &:active {transform: translateY(5px); box-shadow: 0 1px 0 var(--red), inset 0 0 0 2px #facc15; }
-    &:focus-visible {outline: 2px solid #facc15; outline-offset: 3px; }
-    &.disabled, &:disabled {opacity: 0.3; pointer-events: none; }
+  position: relative; min-width: 144px; min-height: 50px; padding: 0 28px; border: 0; background: #000; color: #fff; white-space: nowrap; cursor: pointer;
+  isolation: isolate;          /* tiene il ::before dietro al testo */
+
+  /* sagoma esterna (nero), speculare sopra e sotto */
+  clip-path: polygon(
+    12px 0, calc(100% - 12px) 0,
+    calc(100% - 12px) 3px, calc(100% - 9px) 3px,
+    calc(100% - 9px) 6px, calc(100% - 6px) 6px,
+    calc(100% - 6px) 9px, calc(100% - 3px) 9px,
+    calc(100% - 3px) 12px, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 3px) calc(100% - 12px),
+    calc(100% - 3px) calc(100% - 9px), calc(100% - 6px) calc(100% - 9px),
+    calc(100% - 6px) calc(100% - 6px), calc(100% - 9px) calc(100% - 6px),
+    calc(100% - 9px) calc(100% - 3px), calc(100% - 12px) calc(100% - 3px),
+    calc(100% - 12px) 100%, 12px 100%,
+    12px calc(100% - 3px), 9px calc(100% - 3px),
+    9px calc(100% - 6px), 6px calc(100% - 6px),
+    6px calc(100% - 9px), 3px calc(100% - 9px),
+    3px calc(100% - 12px), 0 calc(100% - 12px),
+    0 12px, 3px 12px,
+    3px 9px, 6px 9px,
+    6px 6px, 9px 6px,
+    9px 3px, 12px 3px
+  );
 }
+
+/* riempimento rosso, rientrato di 3px su tutti i lati */
+.button-style::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: #D3121B;
+  clip-path: polygon(
+    12px 3px, calc(100% - 12px) 3px,
+    calc(100% - 12px) 6px, calc(100% - 9px) 6px,
+    calc(100% - 9px) 9px, calc(100% - 6px) 9px,
+    calc(100% - 6px) 12px, calc(100% - 3px) 12px,
+    calc(100% - 3px) calc(100% - 12px), calc(100% - 6px) calc(100% - 12px),
+    calc(100% - 6px) calc(100% - 9px), calc(100% - 9px) calc(100% - 9px),
+    calc(100% - 9px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px),
+    calc(100% - 12px) calc(100% - 3px), 12px calc(100% - 3px),
+    12px calc(100% - 6px), 9px calc(100% - 6px),
+    9px calc(100% - 9px), 6px calc(100% - 9px),
+    6px calc(100% - 12px), 3px calc(100% - 12px),
+    3px 12px, 6px 12px,
+    6px 9px, 9px 9px,
+    9px 6px, 12px 6px
+  );
+}
+
+/* stati opzionali */
+.button-style:hover::before  { background: #e8222b; }
+.button-style:active::before { background: #a80d15; }
+.button-style:active { transform: translateY(2px); }
 
 #app {
     width: 100%;
@@ -402,12 +446,14 @@ body {
 }
 
 .swiper-button-next, .swiper-button-prev{
-    width: 60px !important; height: 60px !important; background-color: var(--red); padding: 8px; border-radius: 50%;
+    width: 60px !important; height: 60px !important;
     svg{
         width: 50% !important; height: 50% !important; display: flex; justify-content: center; align-items: center; transform: translateX(1px);
         path{fill: var(--arcade-color) !important;}
+        display: none;
     } 
-    &.swiper-button-prev svg { transform: translateX(-1px) rotate(180deg) !important; }
+    &::before{content: ""; width: 100%; height: 100%; background-image: url('/assets/freccia.svg'); background-size: contain; background-repeat: no-repeat; background-position: center; }
+    &.swiper-button-prev::before { transform: translateX(-1px) rotate(180deg) !important; }
 }
 
 //generico sia per suspected sections che per la selezione del colpevole
