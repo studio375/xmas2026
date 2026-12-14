@@ -100,6 +100,7 @@ export const GAME_DATA:GameData = {
                         <strong>Hobby:</strong> Tennis, videogiochi, viaggi e calcio.<br/>
                         <strong>Animali:</strong> Un cane.<br/>
                         <strong>Segni particolari:</strong> Il più giovane dello studio. Utilizza gli occhiali da vista prevalentemente in ufficio e ogni tanto ha qualche difficoltà con i colori.<br/>
+                        <strong>Pausa mattutina:</strong> Caffè o tisana e brioche al pistacchio oppure integrale alla marmellata.<br/>
                         `,
             frameWidth:99,
             frameHeight:198
