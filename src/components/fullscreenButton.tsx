@@ -25,7 +25,7 @@ export default function FullscreenButton() {
     const mode = useSyncExternalStore(subscribe, getMode, () => 'unavailable');
     const [pending, setPending] = useState(false);
     const [message, setMessage] = useState('');
-    if (mode === 'unavailable') return null;
+    // if (mode === 'unavailable') return null;
 
     const toggle = async () => {
         setMessage('');
