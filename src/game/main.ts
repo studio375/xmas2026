@@ -26,6 +26,15 @@ const StartGame = (parent: HTMLElement, selectedPlayerObject: Character) => {
     const game = new Game({ ...config, parent, scale: {
         mode: Scale.EXPAND, width: 1, height, expandParent: false,
     } });
+    // The scale manager's frame polling stops while paused. Read the current
+    // parent bounds before refreshing, including during orientation changes.
+    const resizeObserver = new ResizeObserver(() => {
+        if (!game.isBooted || !parent.clientWidth || !parent.clientHeight) return;
+        game.scale.getParentBounds();
+        game.scale.refresh();
+    });
+    resizeObserver.observe(parent);
+    game.events.once('destroy', () => resizeObserver.disconnect());
     game.scene.add('Game', MainGame, true, { selectedPlayerObject });
     return game;
 }
