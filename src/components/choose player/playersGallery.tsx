@@ -21,7 +21,8 @@ export default function PlayersGallery({characters, onSlideChange}:PlayersGaller
                 grabCursor={true}
                 loop={true} 
                 loopAdditionalSlides={1}
-                slidesPerView={2}
+                slidesPerView={1.5}
+                breakpoints={{ 1025: { slidesPerView: 2 } }}
                 navigation={true}
                 //pagination={true}
                 onSlideChange={(swiper) => {

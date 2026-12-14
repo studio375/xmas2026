@@ -34,9 +34,9 @@ export default function ChooseGuiltyPage() {
             });
     }
     return <div ref={ref} className="absolute top-0 left-0 w-full h-full ">
-        <div ref={firstSectionRef} className="classic-window flex flex-col items-center justify-between px-15 py-5 absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] z-10">
+        <div ref={firstSectionRef} className="classic-window flex flex-col items-center justify-between px-15 py-5 max-xl:px-4 max-xl:py-2 max-xl:gap-1 absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] z-10">
             <ArcadeText addClassName="text-black text-m">Chi è il colpevole?</ArcadeText>
-            <div className="flex flex-wrap justify-center gap-x-15 gap-y-3">
+            <div className="accusation-grid flex flex-wrap justify-center gap-x-15 gap-y-3">
                 {characters.map(character => (
                     <div key={character.id} className={`w-[calc((100%-450px)/4)] flex items-center justify-center relative cursor-pointer shadow-[1px_1px_20px_0px_#00000021]`} onClick={() => handleClickCharacted(character)}>
                         <img src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} alt={character.name} className="w-full h-full object-cover" />
@@ -50,8 +50,8 @@ export default function ChooseGuiltyPage() {
             <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>Conferma</Button>
         </div>
         <div ref={secondSectionRef} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] p-10 flex flex-col items-center justify-center gap-5 opacity-0">
-            <ArcadeText addClassName="text-[50px] text-black text-center">La verità viene a galla</ArcadeText>
-            <ArcadeText ref={fadeText} addClassName="text-[50px] text-black text-center opacity-0">Ecco come è andata realmente...</ArcadeText>
+            <ArcadeText addClassName="text-[50px] max-xl:text-l text-black text-center">La verità viene a galla</ArcadeText>
+            <ArcadeText ref={fadeText} addClassName="text-[50px] max-xl:text-l text-black text-center opacity-0">Ecco come è andata realmente...</ArcadeText>
         </div>
     </div>
 }

@@ -32,14 +32,14 @@ export default function EntryPage() {
     }
     return (
         <>
-            <Image ref={bgRef} src={`/assets/sfondo-basic.png`} width={1920} height={1080} className="w-full h-full object-cover absolute top-0 left-0 hidden z-102 opacity-0" alt="Sfondo" />
-            <div ref={ref} className="classic-bg w-screen h-screen flex flex-col items-center justify-center absolute z-101 gap-4">
-                <div className="flex flex-col items-center justify-start pt-20 w-full h-full">
-                    <Image className="w-94 h-43 object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
+            <Image ref={bgRef} src={`/assets/sfondo-basic.png`} width={1920} height={1080} className="w-full h-full object-cover object-bottom absolute top-0 left-0 hidden z-102 opacity-0" alt="Sfondo" />
+            <div ref={ref} className="classic-bg w-full h-dvh flex flex-col items-center justify-center absolute z-101 gap-4">
+                <div className="flex flex-col items-center justify-start pt-20 max-xl:pt-[14dvh] w-full h-full">
+                    <Image className="w-94 h-43 max-w-[85vw] max-h-[40dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
                     <div className="flex justify-center items-center flex-col mt-[15px] opacity-0 gap-3" ref={subtitleRef}>
                         <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black">by Studio375</ArcadeText>
                     </div>
-                    <Button className="mt-11 opacity-0" onClick={handleStart} ref={buttonRef}>Gioca</Button>
+                    <Button className="mt-11 max-xl:mt-[7dvh] opacity-0" onClick={handleStart} ref={buttonRef}>Gioca</Button>
                 </div>
             </div>
         </>

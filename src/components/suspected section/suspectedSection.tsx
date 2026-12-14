@@ -22,8 +22,8 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 	const characters = GAME_DATA.characters.filter(character => character.id !== selectedPlayer?.id);
 
 	return <>
-		<div className="bg-[var(--black-overlay)] fixed w-screen h-screen flex items-center justify-center z-12" >
-			<div className="classic-window relative flex flex-col items-center w-[90%] h-[90%] overflow-y-auto py-4">
+		<div className="bg-[var(--black-overlay)] fixed inset-0 flex items-center justify-center z-12" >
+			<div className="classic-window relative flex flex-col items-center w-[90%] h-[90%] max-m:w-[96%] max-m:h-[96%] py-4 max-m:py-2">
 				
                 <header className="suspected-heading px-4 mb-auto">
 					{/* <ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText> */}
@@ -41,16 +41,17 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 
 				<div className="w-full px-0">
 					<Swiper
-						className=""
+						className="suspect-gallery"
 						modules={[A11y, Navigation, Pagination, EffectCarousel]}
 						effect="carousel" 
 						grabCursor={true}
 						loop={true} 
-						slidesPerView={1.3}
+						slidesPerView={1}
+						breakpoints={{ 1250: { slidesPerView: 1.3 } }}
 						navigation={true}
 					>
 						{characters.map(character => (
-							<SwiperSlide key={character.id} className="px-[5%] [&:not(.swiper-slide-active)]:!opacity-100">
+							<SwiperSlide key={character.id} className="px-[5%] max-m:px-[7%] [&:not(.swiper-slide-active)]:!opacity-100">
 								<SingleFile 
 									character={character} 
 									status={statuses[character.id] ?? "neutral"}
@@ -64,7 +65,7 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 						))}
 					</Swiper>
 				</div>
-				<div className="flex items-center gap-3 w-full justify-center mt-auto">
+				<div className="flex flex-wrap items-center gap-3 max-m:gap-2 w-full justify-center mt-auto px-1">
 					<Button type="button" onClick={handleOpenClueBoard}>Bacheca indizi</Button>
 					<Button onClick={() => setPopUpOpen(true)}>Ho capito chi è stato!</Button>
 					<Button type="button" onClick={onClose}>Continua la ricerca</Button>

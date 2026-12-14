@@ -4,6 +4,7 @@ import { ASSET_KEYS } from '@/helpers/assets';
 import { GAME_CONFIG } from '@/helpers/gameConfig';
 import { useStore } from '@/store/useStore';
 import { EventBus } from '../EventBus';
+import type { DirectionKeys } from '../VirtualJoystick';
 
 
 export class PlayerController
@@ -14,6 +15,7 @@ export class PlayerController
     keyS: Phaser.Input.Keyboard.Key;
     keyD: Phaser.Input.Keyboard.Key;
     keyW: Phaser.Input.Keyboard.Key;
+    touchKeys?: DirectionKeys;
     isMainGame = useStore.getState().gameStep == 'start';
     lastSceneAction: 'sneaky' | 'stopped' | 'startRun' = 'sneaky';
     startMove: boolean = false;
@@ -91,17 +93,17 @@ export class PlayerController
                 if (this.sprite.anims.currentAnim?.key !== 'turn') this.sprite.anims.play('turn');
                 return;
             } 
-            if (this.cursors.left.isDown || this.keyA.isDown)
+            if (this.cursors.left.isDown || this.keyA.isDown || this.touchKeys?.left.isDown)
             {
                 this.sprite.setVelocityX(-horizontalSpeed);
                 this.sprite.anims.play('left', true);
             }
-            else if (this.cursors.right.isDown || this.keyD.isDown)
+            else if (this.cursors.right.isDown || this.keyD.isDown || this.touchKeys?.right.isDown)
             {
                 this.sprite.setVelocityX(horizontalSpeed);
                 this.sprite.anims.play('right', true);
             }
-            else if ((this.cursors.down.isDown || this.keyS.isDown) && this.sprite.body && !this.sprite.body.blocked.down) {
+            else if ((this.cursors.down.isDown || this.keyS.isDown || this.touchKeys?.down.isDown) && this.sprite.body && !this.sprite.body.blocked.down) {
                 this.sprite.setVelocityX(0);
                 this.sprite.setVelocityY(800);
                 this.sprite.anims.play('down', true);
@@ -112,7 +114,7 @@ export class PlayerController
                 if (this.sprite.anims.currentAnim?.key !== 'turn') this.sprite.anims.play('turn');
             }
 
-            if ((this.cursors.up.isDown || this.cursors.space.isDown || this.keyW.isDown) && this.sprite.body?.blocked.down)
+            if ((this.cursors.up.isDown || this.cursors.space.isDown || this.keyW.isDown || this.touchKeys?.up.isDown) && this.sprite.body?.blocked.down)
             {
                 this.sprite.setVelocityY(GAME_CONFIG.jumpVelocity);
                 EventBus.emit('jump');
@@ -136,7 +138,7 @@ export class PlayerController
             }
 
             if(!this.sprite.body) return;
-            if(this.sprite?.body?.position.x > window.innerWidth) {
+            if(this.sprite?.body?.position.x > this.scene.scale.width) {
                 this.lastSceneAction = 'stopped';
                 this.game.pause();
                 EventBus.emit('escape-done');

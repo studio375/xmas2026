@@ -59,8 +59,8 @@ export default function ChoosePlayer(){
     }, []);
 
 
-    return <section ref={ref} className={`classic-bg w-screen max-h-dvh overflow-y-auto relative opacity-0`}>
-        <div ref={innerRef} className={`classic-window flex flex-col items-center w-[70%] mx-auto p-4 gap-5`}>
+    return <section ref={ref} className={`classic-bg w-full relative opacity-0`}>
+        <div ref={innerRef} className={`classic-window flex flex-col items-center w-[70%] max-m:w-[88%] max-m:has-[.player-gallery]:w-[min(74%,620px)] mx-auto p-4 gap-5 max-xl:gap-2`}>
             <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Seleziona la difficoltà'}</ArcadeText>
             {
                 step === 0 ? <>

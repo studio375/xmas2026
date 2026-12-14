@@ -20,7 +20,7 @@ import KeysTutorial from './components/keysTutorial';
 import { Howl } from 'howler';
 import SuspectedSection from './components/suspected section/suspectedSection';
 
-function App()
+function App({ orientationBlocked }: { orientationBlocked: boolean })
 {
     //  References to the PhaserGame component (game and scene are exposed)
     const phaserRef = useRef<IRefPhaserGame | null>(null);
@@ -44,7 +44,7 @@ function App()
     const phaserContainerRef = useRef<HTMLDivElement | null>(null);
     const [keysTutorial, setKeysTutorial] = useState<boolean>(true);
     const [sceneReady, setSceneReady] = useState(false);
-    const paused = (sectionOpen || countdown !== 0) && gameStep !== 'revealGuilty';
+    const paused = orientationBlocked || ((sectionOpen || countdown !== 0) && gameStep !== 'revealGuilty');
     console.log(paused);
     useLayoutEffect(() => {
         if (previousSectionOpen.current && !sectionOpen && gameStep === 'start') {
@@ -194,7 +194,7 @@ function App()
             {/* PHASER GAME SECTION */}
             {(gameStep === 'start' || gameStep === 'revealGuilty') && <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>
                 {keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} ready={sceneReady} /> }
-                <PhaserGame ref={phaserRef} paused={paused} onSceneReady={setSceneReady} />
+                <PhaserGame ref={phaserRef} paused={paused} orientationBlocked={orientationBlocked} onSceneReady={setSceneReady} />
             </div>}
             {gameStep === 'start' && countdown !== 0 && (
                 <CountDown count={countdown} setCount={setCountdown} />

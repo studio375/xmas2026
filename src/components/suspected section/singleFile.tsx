@@ -18,8 +18,8 @@ export const SUSPECT_STATUS_LABELS: Record<SuspectStatus, string> = {
 
 
 export default function SingleFile({ character, status, onStatusChange }: FileProps) {
-    return <article className="suspected-file relative flex max-xl:min-h-45 xl:min-h-[45vh] w-full mt-2 mb-1 rounded-[5px]">
-        <div className="suspected-file-identity w-1/2 flex flex-col items-center justify-center gap-[25px] relative overflow-hidden">
+    return <article className="suspected-file relative flex max-l:flex-col max-l:max-w-[680px] mx-auto l:max-xl:h-[46dvh] xl:min-h-[45vh] w-full my-1.5 rounded-[5px]">
+        <div className="suspected-file-identity w-1/2 max-l:w-full max-l:py-3 flex flex-col items-center justify-center gap-[25px] relative overflow-hidden">
             <button className={`polaroid cursor-pointer relative w-22 is-${status}`} onClick={onStatusChange}>
                 <Image src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} width={355} height={413} alt={`Foto segnaletica di ${character.name}`} draggable={false} />
                 <svg className="suspected-circle" viewBox="0 0 100 100" aria-hidden="true">
@@ -33,10 +33,10 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
                 <ArcadeText Tag="span" addClassName="text-xs">{SUSPECT_STATUS_LABELS[status]}</ArcadeText>
             </div>
         </div>
-        <div className="suspected-file-paper w-1/2 py-[35px] pt-[3px] px-[30px]">
+        <div className="suspected-file-paper w-1/2 max-l:w-full py-[35px] pt-[3px] px-[30px]">
             <div className="suspected-notes">
                 <ArcadeText Tag="span" addClassName="absolute text-xs top-[15px] w-full text-center left-1/2 -translate-x-1/2 block"><strong>{character.role}</strong></ArcadeText>
-                <ArcadeText Tag="div" addClassName="suspected-description text-xs">{character.description ? parse(character.description) : "Nessuna nota disponibile."}</ArcadeText>
+                <ArcadeText Tag="div" addClassName="suspected-description">{character.description ? parse(character.description) : "Nessuna nota disponibile."}</ArcadeText>
             </div>
         </div>
     </article>

@@ -9,7 +9,7 @@ export default function CountDown({count, setCount}:any) {
         }
     }, [count]);
     return (
-        <div className="fixed z-20 flex flex-col items-center justify-center gap-5 bg-[#000000aa] w-screen h-screen left-0 top-0" role="status" aria-live="assertive" aria-atomic="true">
+        <div className="fixed z-20 flex flex-col items-center justify-center gap-5 bg-[#000000aa] inset-0" role="status" aria-live="assertive" aria-atomic="true">
             <ArcadeText addClassName="text-white text-[20px]/[25px] font-press" Tag="span">La partita riprende tra</ArcadeText>
             <ArcadeText addClassName="text-white text-[50px]/[55px] font-press" Tag="span">{count}</ArcadeText>
         </div>

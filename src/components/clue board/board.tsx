@@ -110,13 +110,13 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 })}
             </div>
 
-            <div className="flex justify-start h-full w-full items-start flex-wrap relative content-start pt-5 gap-x-15 gap-y-7">
+            <div className="board-notes relative grid auto-rows-fr grid-cols-4 max-[960px]:grid-cols-2 items-stretch justify-items-center pt-5 gap-x-[clamp(40px,8.5vw,170px)] gap-y-[clamp(32px,9dvh,100px)]">
                 {Array.from({ length: 8 }, (_, index) => {
                     if (!clues[index]) return null;
                     const clue = clues[index];
                     const alreadyVisible = index < clueIndex;
                     return (
-                        <div onClick={() => onSelect(index)} className={`w-[calc((100%-450px)/4)] h-[38%] post-it-texture text-[15px]/[18px] !pt-5 cursor-pointer ${alreadyVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`} key={index} ref={(element: HTMLDivElement | null) => { if (element) postIt.current[index] = element; }} >
+                        <div onClick={() => onSelect(index)} className={`w-full max-w-[300px] min-h-[clamp(92px,12dvh,150px)] post-it-texture text-[15px]/[18px] !pt-5 cursor-zoom-in ${alreadyVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`} key={index} ref={(element: HTMLDivElement | null) => { if (element) postIt.current[index] = element; }} >
                             <Image src="/assets/pin.png" className={`absolute ${alreadyVisible ? "opacity-100" : "opacity-0"} top-0 left-1/2 -translate-x-1/2 w-4 h-auto`} alt="pin" width={24} height={24} />
                             <ArcadeText addClassName="text-[12px]/[15px]" Tag="span">
                                 {clue?.text}

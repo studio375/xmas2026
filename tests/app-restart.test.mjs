@@ -79,13 +79,13 @@ function appHarness() {
             return { default: component(name) };
         },
     });
-    function render() {
+    function render(orientationBlocked = false) {
         do {
             dirty = false;
             cursor = 0;
             layoutEffects = [];
             effects = [];
-            tree = exports.default();
+            tree = exports.default({ orientationBlocked });
             layoutEffects.forEach(effect => effect());
             effects.forEach(effect => effect());
         } while (dirty);
@@ -140,4 +140,18 @@ test('closing the menu during a game still starts the resume countdown', () => {
     app.update({ menuOpen: false });
     assert.equal(app.find('./PhaserGame').props.paused, true);
     assert.equal(app.find('./components/countdown').props.count, 3);
+});
+
+test('portrait pauses even the reveal scene; rotating back does not dismiss a menu pause', () => {
+    const app = appHarness();
+    const paused = () => app.find('./PhaserGame').props.paused;
+    app.update({ gameStep: 'revealGuilty' });
+    app.render(true);
+    assert.equal(paused(), true);
+    app.render(false);
+    assert.equal(paused(), false);
+    app.update({ gameStep: 'start', menuOpen: true });
+    app.render(true);
+    app.render(false);
+    assert.equal(paused(), true);
 });

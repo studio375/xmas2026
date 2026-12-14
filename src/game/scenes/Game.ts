@@ -12,6 +12,7 @@ import { GAME_CONFIG } from '@/helpers/gameConfig';
 import { CollectibleManager } from '../entities/CollectibleManager';
 import { UntouchableElements } from '../entities/UntouchableElements';
 import { useStore } from '@/store/useStore';
+import { VirtualJoystick } from '../VirtualJoystick';
 
 export class Game extends Scene
 {
@@ -25,6 +26,7 @@ export class Game extends Scene
 
     floorAndPlatforms: FloorAndPlatforms;
     playerController: PlayerController;
+    private joystick?: VirtualJoystick;
     livesManager: LivesManager;
     bombManager: BombManager;
     starManager: StarManager;
@@ -215,19 +217,48 @@ export class Game extends Scene
         //END HELPER
 
         this.dynamicBg();
+        const touch = window.matchMedia('(pointer: coarse)');
+        const setupJoystick = () => {
+            this.joystick?.destroy();
+            this.joystick = undefined;
+            if (touch.matches && this.playerController.startMove && !this.gameOver) {
+                const parent = this.game.canvas.parentElement;
+                if (!parent) throw new Error('Canvas senza contenitore per i controlli touch.');
+                this.joystick = new VirtualJoystick(parent);
+                this.joystick.setVisible(!this.game.isPaused);
+            }
+            this.playerController.touchKeys = this.joystick?.createCursorKeys();
+        };
         const handleCloseKeysTutorial = () => {
             this.bombManager.addBomb(true);
             this.playerController.startMove = true;
+            setupJoystick();
         };
+        const hideJoystick = () => this.joystick?.setVisible(false);
+        const resumeJoystick = () => this.joystick?.setVisible(!this.gameOver && !this.game.isPaused);
+        this.game.events.on('pause', hideJoystick);
+        this.game.events.on('resume', resumeJoystick);
         const handleEndWorld = () => {
             this.gameOverFunc();
         };
-        if (this.isMainGame) EventBus.once('close-keys-tutorial', handleCloseKeysTutorial);
+        if (this.isMainGame) {
+            touch.addEventListener('change', setupJoystick);
+            EventBus.once('close-keys-tutorial', handleCloseKeysTutorial);
+        }
         EventBus.on('end-world', handleEndWorld);
-        this.events.once('shutdown', () => {
+        const cleanup = () => {
+            touch.removeEventListener('change', setupJoystick);
+            this.joystick?.destroy();
+            this.joystick = undefined;
+            this.game.events.off('pause', hideJoystick);
+            this.game.events.off('resume', resumeJoystick);
             EventBus.removeListener('close-keys-tutorial', handleCloseKeysTutorial);
             EventBus.removeListener('end-world', handleEndWorld);
-        });
+            this.events.off('shutdown', cleanup);
+            this.events.off('destroy', cleanup);
+        };
+        this.events.once('shutdown', cleanup);
+        this.events.once('destroy', cleanup);
         EventBus.emit('current-scene-ready', this);
     }
 
@@ -279,6 +310,7 @@ export class Game extends Scene
         this.playerController.sprite.setTint(0xff0000);
         this.playerController.sprite.anims.play('turn');
         this.gameOver = true;
+        this.joystick?.setVisible(false);
         EventBus.emit('game-over');
     }
 
@@ -303,14 +335,18 @@ export class Game extends Scene
         const state = {val:0};
         let lastTop = -1;
         let lastBottom = -1;
+        let lastWidth = 0;
+        let lastHeight = 0;
         const draw = () => {
             const t = state.val;
             const top = mix(day.top, night.top, t);
             const bottom = mix(day.bottom, night.bottom, t);
 
-            if (top === lastTop && bottom === lastBottom) return;
+            if (top === lastTop && bottom === lastBottom && lastWidth === this.scale.width && lastHeight === this.scale.height) return;
             lastTop = top;
             lastBottom = bottom;
+            lastWidth = this.scale.width;
+            lastHeight = this.scale.height;
             this.sky.clear();
             this.sky.fillGradientStyle(top, top, bottom, bottom, 1);
             this.sky.fillRect(0, 0, this.scale.width, this.scale.height);

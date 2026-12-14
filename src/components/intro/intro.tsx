@@ -26,7 +26,7 @@ export default function Intro() {
         gsap.to(ref.current, { opacity: 1, duration: 0.5, delay: 0.5 });
     }, []);
     return (
-        <section ref={ref} className="w-screen h-screen flex flex-col items-center justify-center absolute bg-black z-99 gap-4 opacity-0">
+        <section ref={ref} className="w-full h-dvh flex flex-col items-center justify-center absolute bg-black z-99 gap-4 opacity-0">
             <video
                 ref={videoRef}
                 src={`/assets/video-intro/${isMobile ? 'mobile' : 'desktop'}.mp4`}
@@ -35,7 +35,7 @@ export default function Intro() {
                 onEnded={handleSkipIntro}
                 className="w-full h-full object-contain"
             />
-            <Button className="!absolute bottom-4 right-4" onClick={handleSkipIntro}>Salta</Button>
+            <Button className="!absolute safe-corner" onClick={handleSkipIntro}>Salta</Button>
         </section>
     );
 }

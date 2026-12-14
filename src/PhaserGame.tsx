@@ -12,7 +12,7 @@ export interface IRefPhaserGame
 }
 
 
-export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneReady: (ready: boolean) => void }>(function PhaserGame({ paused, onSceneReady }, ref)
+export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, orientationBlocked: boolean, onSceneReady: (ready: boolean) => void }>(function PhaserGame({ paused, orientationBlocked, onSceneReady }, ref)
 {
     const game = useRef<Phaser.Game | null>(null);
     const [currentScene, setCurrentScene] = useState<Phaser.Scene | null>(null);
@@ -20,8 +20,13 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneR
     const divRef = useRef<HTMLDivElement | null>(null);
     const musicRef = useRef<Howl | null>(null);
     const { gameStep, musicEnabled } = useStore();
+    const [allowedToBoot, setAllowedToBoot] = useState(!orientationBlocked);
+    useLayoutEffect(() => {
+        if (!orientationBlocked) setAllowedToBoot(true);
+    }, [orientationBlocked]);
 
     useEffect(() => {
+        if (!allowedToBoot) return;
         musicRef.current = new Howl({
             src: ['/assets/sounds/main-music.mp3'],
             loop: true,
@@ -32,14 +37,14 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneR
             musicRef.current?.unload();
             musicRef.current = null;
         };
-    }, []);
+    }, [allowedToBoot]);
 
     useEffect(() => {
         const music = musicRef.current;
         if (!music) return;
         music.mute(!musicEnabled);
         if (musicEnabled && !music.playing()) music.play();
-    }, [musicEnabled]);
+    }, [allowedToBoot, musicEnabled]);
 
 
     //valorizzo il ref del forward ref come un oggetto con dentro l'istanza del gioco e l'istanza della scena
@@ -50,26 +55,23 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneR
 
 
     useLayoutEffect(() => {
+        if (!allowedToBoot || !selectedPlayer || !divRef.current) return;
         const handleSceneReady = (scene: Phaser.Scene) => {
             setCurrentScene(scene);
             onSceneReady(true);
         };
         EventBus.on('current-scene-ready', handleSceneReady);
         //al primo caricamento game.current prende il valore dell'istanza del gioco con tutte le impostazioni
-        if (game.current === null && selectedPlayer) {
-            game.current = StartGame("game-container", selectedPlayer);
-        }else if(selectedPlayer){
-            StartGame("game-container", selectedPlayer);
-        }
+        game.current = StartGame(divRef.current, selectedPlayer);
         return () => {
             EventBus.removeListener('current-scene-ready', handleSceneReady);
             game.current?.resume();
             game.current?.destroy(true);
             game.current = null;
         }
-    }, [selectedPlayer, onSceneReady]);
+    }, [allowedToBoot, selectedPlayer, onSceneReady]);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (!game.current || !currentScene) return;
         currentScene.input.keyboard?.resetKeys();
         if (paused) game.current.pause();
@@ -82,7 +84,7 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, onSceneR
     }, []);
 
     return (
-        <div id="game-container" className={`opacity-0 ${gameStep==='revealGuilty'&&'grayscale-50'}`} ref={divRef}></div>
+        <div id="game-container" className={`relative size-full opacity-0 ${gameStep==='revealGuilty'&&'grayscale-50'}`} ref={divRef}></div>
     );
 
 });

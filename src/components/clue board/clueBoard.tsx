@@ -25,10 +25,12 @@ export default function ClueBoard({handleClickButton, handleGoToSuspects, opened
     };
     
     return <div role="dialog" aria-modal="true" className="clue-board-screen fixed inset-0 bg-[#000000aa] z-12">
-        <Board clues={clues} visibleCount={clueIndex + ((hasNewClue && attached) ? 1 : 0)} onSelect={setExpandedIndex} />
+        <div className="board-viewport">
+            <Board clues={clues} visibleCount={clueIndex + ((hasNewClue && attached) ? 1 : 0)} onSelect={setExpandedIndex} />
+        </div>
         {shouldChooseGuilty && <ChooseGuiltyPopup />}
         {expandedIndex !== null && <CluePreview obj={clues[expandedIndex]} index={expandedIndex} isNew={hasNewClue && !attached} onReturn={returnToBoard} />}
-        <div className="absolute bottom-[8dvh] left-1/2 -translate-x-1/2 flex items-center justify-center w-full gap-3">
+        <div className="board-actions absolute bottom-[8dvh] left-1/2 -translate-x-1/2 flex items-center justify-center w-full gap-3">
             {!shouldChooseGuilty && <Button onClick={handleGoToSuspects}>Vai ai sospettati</Button>}
             {openedByMenu && <Button type="button" autoFocus={expandedIndex === null} tabIndex={expandedIndex === null ? 0 : -1} onClick={handleClickButton} className="cursor-pointer">Continua la ricerca</Button>}
         </div>

@@ -11,7 +11,7 @@ export default function SetDifficulty() {
     const difficulty = useStore(state => state.difficulty);
     const setDifficulty = useStore(state => state.setDifficulty);
     return (
-        <div className="flex items-center gap-5 w-full">
+        <div className="flex items-center gap-5 w-full max-xl:my-[clamp(12px,3dvh,26px)]">
             {difficulties.map(option => (
                 <button
                     key={option.value}

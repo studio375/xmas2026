@@ -20,9 +20,9 @@ export default function Tutorial() {
         gsap.to(ref.current, { opacity: 1, duration: 0.5, delay: 0 });
     }, []);
     return (
-        <div ref={containerRef} className="w-screen h-screen absolute bg-black z-100">
+        <div ref={containerRef} className="w-full h-dvh absolute bg-black z-100">
             <Background />
-            <div ref={ref} className="classic-window flex flex-col items-center justify-center gap-4 [&_*]:text-black absolute top-1/2 left-1/2 -translate-1/2 px-7 py-8 w-auto opacity-0">
+            <div ref={ref} className="classic-window flex flex-col items-center justify-center gap-4 max-xl:gap-2 [&_*]:text-black absolute top-1/2 left-1/2 -translate-1/2 px-7 py-8 max-xl:px-4 max-xl:py-3 w-auto max-xl:w-[88%] opacity-0">
                 <ArcadeText addClassName="text-xl uppercase">{tutorialText.title}</ArcadeText>
                 <ArcadeText addClassName="text-m text-start underline s:whitespace-nowrap">{tutorialText.subtitle}</ArcadeText>
                 <ArcadeText addClassName="text-s mt-3 [&_strong]:text-[#D3121B] [&_li]:text-start [&_li:not(:last-child)]:mb-2">{tutorialText.text}</ArcadeText>

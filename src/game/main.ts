@@ -1,5 +1,5 @@
 import { Game as MainGame } from './scenes/Game';
-import { AUTO, Game, Types } from "phaser";
+import { AUTO, Game, Scale, Types } from "phaser";
 import type { Character } from '@/helpers/gameData';
 
 // Find out more information about the Game Config at:
@@ -19,8 +19,13 @@ const config: Types.Core.GameConfig = {
     input: true
 };
 
-const StartGame = (parent: string, selectedPlayerObject: Character) => {
-    const game = new Game({ ...config, parent, width: window.innerWidth, height: window.innerHeight });
+const StartGame = (parent: HTMLElement, selectedPlayerObject: Character) => {
+    // Let EXPAND derive the entire width from the aspect ratio. Even a rotation
+    // during preload must not change the height used to place the floor.
+    const height = Math.max(800, parent.clientHeight);
+    const game = new Game({ ...config, parent, scale: {
+        mode: Scale.EXPAND, width: 1, height, expandParent: false,
+    } });
     game.scene.add('Game', MainGame, true, { selectedPlayerObject });
     return game;
 }
