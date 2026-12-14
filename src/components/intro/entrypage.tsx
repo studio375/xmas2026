@@ -1,4 +1,5 @@
 import Button from "../button";
+import FullscreenButton from "../fullscreenButton";
 import { useEffect, useRef } from "react";
 import { gsap, SplitText } from "../../helpers/gsap";
 import Background from "../background";
@@ -39,7 +40,10 @@ export default function EntryPage() {
                     <div className="flex justify-center items-center flex-col mt-[15px] opacity-0 gap-3" ref={subtitleRef}>
                         <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black">by Studio375</ArcadeText>
                     </div>
-                    <Button className="mt-11 max-xl:mt-[7dvh] opacity-0" onClick={handleStart} ref={buttonRef}>Gioca</Button>
+                    <div className="mt-11 max-xl:mt-[7dvh] flex items-start justify-center gap-2 opacity-0" ref={buttonRef}>
+                        <Button onClick={handleStart}>Gioca</Button>
+                        <FullscreenButton />
+                    </div>
                 </div>
             </div>
         </>

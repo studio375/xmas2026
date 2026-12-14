@@ -29,7 +29,7 @@ export default function Intro() {
         <section ref={ref} className="w-full h-dvh flex flex-col items-center justify-center absolute bg-black z-99 gap-4 opacity-0">
             <video
                 ref={videoRef}
-                src={`/assets/video-intro/${isMobile ? 'mobile' : 'desktop'}.mp4`}
+                src={`/assets/video-intro/desktop.mp4`}
                 autoPlay
                 playsInline
                 onEnded={handleSkipIntro}

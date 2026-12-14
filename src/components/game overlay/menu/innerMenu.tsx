@@ -1,6 +1,7 @@
 import { useStore } from "@/store/useStore";
 import ArcadeText from "../../arcadeText";
 import Button from "../../button";
+import FullscreenButton from "../../fullscreenButton";
 
 export default function InnerMenu(){
     const {setMenuOpen, resetGame, musicEnabled, effectsEnabled, setMusicEnabled, setEffectsEnabled } = useStore();
@@ -10,6 +11,7 @@ export default function InnerMenu(){
             <ArcadeText addClassName="text-[35px] max-xl:text-l text-black">Menu</ArcadeText>
             <Button className={musicEnabled ? '' : 'opacity-50'} onClick={() => setMusicEnabled(!musicEnabled)}>Musica: {musicEnabled ? 'On' : 'Off'}</Button>
             <Button className={effectsEnabled ? '' : 'opacity-50'} onClick={() => setEffectsEnabled(!effectsEnabled)} >Effetti: {effectsEnabled ? 'On' : 'Off'}</Button>
+            <FullscreenButton />
             <Button onClick={resetGame}>Ricomincia</Button>
             <Button autoFocus onClick={() => setMenuOpen(false)}>Chiudi</Button>
         </div>
