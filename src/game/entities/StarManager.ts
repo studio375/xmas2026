@@ -1,6 +1,7 @@
 import { ASSET_KEYS } from '@/helpers/assets';
 import Phaser from 'phaser';
 import { GAME_CONFIG } from '@/helpers/gameConfig';
+import { EventBus } from '../EventBus';
 
 
 export class StarManager
@@ -25,6 +26,7 @@ export class StarManager
         star.destroy();
         this.score += 1;
         this.onScoreUpdate(this.score);
+        EventBus.emit('collect-star');
     }
 
     spawnStarAt(x: number, y: number)

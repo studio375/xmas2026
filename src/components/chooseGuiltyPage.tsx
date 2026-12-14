@@ -4,8 +4,6 @@ import { useRef } from "react";
 import { gsap } from "@/helpers/gsap";
 import { Character, GAME_DATA, } from "@/helpers/gameData";
 import Button from "./button";
-import Image from "next/image";
-import Background from "./background";
 
 
 export default function ChooseGuiltyPage() {
@@ -52,7 +50,7 @@ export default function ChooseGuiltyPage() {
             <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>Conferma</Button>
         </div>
         <div ref={secondSectionRef} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] p-10 flex flex-col items-center justify-center gap-5 opacity-0">
-            <ArcadeText addClassName="text-[50px] text-black text-center">La verità sorge a galla</ArcadeText>
+            <ArcadeText addClassName="text-[50px] text-black text-center">La verità viene a galla</ArcadeText>
             <ArcadeText ref={fadeText} addClassName="text-[50px] text-black text-center opacity-0">Ecco come è andata realmente...</ArcadeText>
         </div>
     </div>

@@ -101,19 +101,7 @@ body {
 
 .difficulty-option {
     flex: 1;
-    padding: 10px 12px;
     border: 2px solid #000;
-    border-radius: 8px;
-    background: #fff;
-    color: #000;
-    cursor: pointer;
-
-    span {
-        display: block;
-        margin-top: 6px;
-        color: #000;
-    }
-
     &:hover {
         border-color: var(--arcade-color);
     }

@@ -43,6 +43,8 @@ export const GAME_POSITIONS = {
         {x: 550, y: CUBE_SIZE * 4 + 200, hasProp: false, alpha: 0},
         {x: 550, y: CUBE_SIZE * 5 + 200, hasProp: false, alpha: 0},
         {x: 550, y: CUBE_SIZE * 6 + 200, hasProp: false, alpha: 0},
+        {x: 550, y: CUBE_SIZE * 7 + 200, hasProp: false, alpha: 0},
+        {x: 550, y: CUBE_SIZE * 8 + 200, hasProp: false, alpha: 0},
         
         { x: minX + 150, y: 200, hasProp: false },
         { x: minX + 150 + CUBE_SIZE, y: 200, hasProp: true },
@@ -50,23 +52,23 @@ export const GAME_POSITIONS = {
         
         { x: minX + 800, y: 430, hasProp: true },
         
-        { x: minX + 1200, y: 430, hasProp: false },
-        { x: minX + 1200 + CUBE_SIZE, y: 430, hasProp: true },
+        { x: minX + 1150, y: 430, hasProp: false },
+        { x: minX + 1150 + CUBE_SIZE, y: 430, hasProp: true },
         
         { x: minX + 1650, y: 430, hasProp: true },
         { x: minX + 1650 + CUBE_SIZE, y: 430, hasProp: true },
         
-        { x: minX + 2200, y: 200, hasProp: false },
-        { x: minX + 2200 + CUBE_SIZE, y: 200, hasProp: true },
-        { x: minX + 2200 + CUBE_SIZE * 2, y: 200, hasProp: false },
+        { x: minX + 2650, y: 450, hasProp: false },
+        { x: minX + 2650 + CUBE_SIZE, y: 450, hasProp: true },
+        { x: minX + 2650 + CUBE_SIZE * 2, y: 450, hasProp: false },
 
         { x: minX + 3500, y: 430, hasProp: true },
         { x: minX + 3500 + CUBE_SIZE, y: 430, hasProp: true },
         { x: minX + 3500 + CUBE_SIZE * 2, y: 430, hasProp: false },
         
-        { x: minX + 4050, y: 200, hasProp: false },
-        { x: minX + 4050 + CUBE_SIZE, y: 200, hasProp: false },
-        { x: minX + 4050 + CUBE_SIZE * 2, y: 200, hasProp: false },
+        { x: minX + 4050, y: 300, hasProp: false },
+        { x: minX + 4050 + CUBE_SIZE, y: 300, hasProp: false },
+        { x: minX + 4050 + CUBE_SIZE * 2, y: 300, hasProp: false },
 
         { x: minX + 4500 + CUBE_SIZE, y: 430, hasProp: true },
 
@@ -108,8 +110,9 @@ export const GAME_POSITIONS = {
     untouchableElements: [
         {x:0, y:0, key: 'ufficioBack'},
         {x:0, y:0, key: 'ufficioFront', depth: 1},
-        {x:3000, y:0, key: 'gingerHouse', depth: -1},
+        {x:3000, y:0, key: 'gingerHouse'},
         {x:4840, y:0, key: 'igloo'},
+        {x:7300, y:0, key: 'gingerHouse'},
         {x:9060, y:0, key: 'christmas_tree'},
         {x:11070, y:0, key: 'igloo'},
     ]

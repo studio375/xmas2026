@@ -11,21 +11,21 @@ export default function SetDifficulty() {
     const difficulty = useStore(state => state.difficulty);
     const setDifficulty = useStore(state => state.setDifficulty);
     return (
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex items-center gap-5 w-full">
             {difficulties.map(option => (
                 <button
                     key={option.value}
                     type="button"
                     aria-pressed={difficulty === option.value}
-                    className={`difficulty-option w-40 font-press${difficulty === option.value ? " is-selected" : ""}`}
+                    className={`difficulty-option cursor-pointer bg-white rounded-[8px] flex-1 w-30 py-3 px-[12px] font-press${difficulty === option.value ? " is-selected" : ""}`}
                     onClick={() => setDifficulty(option.value)}
                 >
-                    <ArcadeText Tag={'span'} addClassName="block text-s">{option.label}</ArcadeText>
-                    <ArcadeText Tag={'span'} addClassName="block text-xs">
+                    <ArcadeText Tag={'span'} addClassName="block text-s text-black mt-[6px]">{option.label}</ArcadeText>
+                    {/* <ArcadeText Tag={'span'} addClassName="block text-xs">
                         {
                             option.value !== "hard" ? 'Si aggiungerà una pallina da schivare ogni ' + GAME_CONFIG.bombEveryX[option.value] + ' collezionabili raccolti' : 'Si aggiungerà una pallina da schivare ogni collezionabile raccolto'
                         }
-                    </ArcadeText>
+                    </ArcadeText> */}
                     {}
                 </button>
             ))}

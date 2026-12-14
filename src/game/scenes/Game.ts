@@ -247,13 +247,18 @@ export class Game extends Scene
         const isGameOver = this.livesManager.loseLife();
         if (isGameOver)
         {
+            EventBus.emit('game-over');
             this.gameOverFunc();
             return;
         }else if(this.livesManager.recoveredLives < GAME_CONFIG.maxRecoverableLives){
+            EventBus.emit('hit-ball');
             for (let index = 1; index <= 3; index++) {
                 var x = this.playerController.sprite.x+(300*index);
                 if(x >= this.floorAndPlatforms.getTotalWidth(this.floorAndPlatforms.floor)){
                     x = this.playerController.sprite.x-(300*index);
+                }
+                if(this.playerController.sprite.x < 500){
+                    x += 600;
                 }
                 this.starManager.spawnStarAt(x, (Math.random() - 0.4)*this.sys.scale.height);
             }

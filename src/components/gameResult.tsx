@@ -5,6 +5,7 @@ import Image from "next/image";
 import ArcadeText from "./arcadeText";
 import { GAME_DATA } from "@/helpers/gameData";
 import Button from "./button";
+import { EventBus } from "@/game/EventBus";
 
 export default function GameResult() {
     const {selectedGuilty, guilty, setGameStep} = useStore();
@@ -13,12 +14,14 @@ export default function GameResult() {
     const refPopup = useRef<HTMLDivElement | null>(null);
     const isWin = selectedGuilty === guilty;
     const popupText = GAME_DATA.gameResultText[isWin ? "win" : "lose"];
-    console.log(selectedGuilty, guilty);
     useEffect(() => {
         if(!ref.current) return;
         var tml = gsap.timeline();
         tml.to(ref.current, { opacity: 1, duration: 1 })
-           .to(refPopup.current, { opacity: 1, duration: 1, delay: 1 });
+           .to(refPopup.current, { opacity: 1, duration: 1, delay: 1, onStart: () => {
+                if(isWin) EventBus.emit('win-game');
+                else EventBus.emit('game-over');
+            }});
     }, []);
     const handleButtonClick = () => {
         gsap.to(ref.current, { opacity: 0, duration: 1 }).then(() => {

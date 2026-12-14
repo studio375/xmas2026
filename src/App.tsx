@@ -96,14 +96,63 @@ function App()
     //sounds effects
     useEffect(() => {
         if(!effectsEnabled) return;
+
+        //jump
         const jumpSound = new Howl({
             src: ['/assets/sounds/jump.mp3'],
             volume: 0.3,
         });
         const playJumpSound = () => { jumpSound.play(); };
         EventBus.on('jump', playJumpSound);
+
+        //hit ball
+        const hitBallSound = new Howl({
+            src: ['/assets/sounds/hit-ball.mp3'],
+            volume: 0.3,
+        });
+        const playHitBallSound = () => { hitBallSound.play(); };
+        EventBus.on('hit-ball', playHitBallSound);
+
+        //game over
+        const gameOverSound = new Howl({
+            src: ['/assets/sounds/game-over.mp3'],
+            volume: 0.3,
+        });
+        const playGameOverSound = () => { gameOverSound.play(); };
+        EventBus.on('game-over', playGameOverSound);
+
+        //item pickup
+        const itemPickupSound = new Howl({
+            src: ['/assets/sounds/item-pickup.mp3'],
+            volume: 0.6,
+        });
+        const playItemPickupSound = () => { itemPickupSound.play(); };
+        EventBus.on('props-count-update', playItemPickupSound);
+
+        //collect star
+        const collectStarSound = new Howl({
+            src: ['/assets/sounds/collect-star.mp3'],
+            volume: 0.3,
+        });
+        const playCollectStarSound = () => { collectStarSound.play(); };
+        EventBus.on('collect-star', playCollectStarSound);
+
+        //win game
+        const winGameSound = new Howl({
+            src: ['/assets/sounds/win-game.mp3'],
+            volume: 0.3,
+        });
+        const playWinGameSound = () => { winGameSound.play(); };
+        EventBus.on('win-game', playWinGameSound);
+
+
         return () => {
             EventBus.removeListener('jump', playJumpSound);
+            EventBus.removeListener('hit-ball', playHitBallSound);
+            EventBus.removeListener('game-over', playGameOverSound);
+            EventBus.removeListener('props-count-update', playItemPickupSound);
+            EventBus.removeListener('collect-star', playCollectStarSound);
+            EventBus.removeListener('win-game', playWinGameSound);
         }
     }, [effectsEnabled]);
 
