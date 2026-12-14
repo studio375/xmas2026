@@ -64,26 +64,38 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
     }, []);
 
     useEffect(() => {
-        const container = boardClues.current;
-        if (!container || connections.length === 0) return;
+        if (!shouldAnimateLast) return;
 
-        postIt.current.forEach((element, index) => {
-            if (shouldAnimateLast && index === clueIndex) {
-                const rope = container.querySelector<HTMLDivElement>(
-                    `.connection[data-index="${index}"]`
-                );
-                if (index > 0 && !rope) return;
+        const container = boardClues.current!;
+        const element = postIt.current[clueIndex];
+        const rope = container.querySelector<HTMLDivElement>(
+            `.connection[data-index="${clueIndex}"]`
+        );
+        if (clueIndex > 0 && !rope) return;
 
-                const tml = gsap.timeline();
-                if (rope) {
-                    tml.to(rope, { width: Number(rope.dataset.length), duration: 1, ease: "none" });
-                }
-                const img = element.querySelector<HTMLImageElement>("img");
-                tml.to(img, {opacity: 1, duration: 0.5}, 0.5)
-                   .to(element, { opacity: 1, duration: 0.5 }, '<').then(() => {element.style.pointerEvents = "auto";});
-            }
+        const tml = gsap.timeline({
+            onComplete: () => { element.style.pointerEvents = "auto"; },
         });
-    }, [visibleCount, connections.length]);
+        const viewport = container.closest<HTMLDivElement>(".board-viewport")!;
+        const noteBounds = element.getBoundingClientRect();
+        const visibleTop = viewport.getBoundingClientRect().top + viewport.clientTop;
+        const visibleBottom = visibleTop + viewport.clientHeight;
+        const margin = 12;
+
+        if (noteBounds.top < visibleTop + margin || noteBounds.bottom > visibleBottom - margin) {
+            const noteTop = noteBounds.top - visibleTop + viewport.scrollTop;
+            const inset = Math.max(margin, (viewport.clientHeight - noteBounds.height) / 2);
+            const scrollTop = Math.max(0, Math.min(noteTop - inset, viewport.scrollHeight - viewport.clientHeight));
+            tml.to(viewport, { scrollTop, duration: 1, ease: "ease" }, 0);
+        }
+        if (rope) {
+            tml.to(rope, { width: Number(rope.dataset.length), duration: 1.5, ease: "none" }, 0);
+        }
+        const img = element.querySelector<HTMLImageElement>("img")!;
+        tml.to([img, element], { opacity: 1, duration: 0.5 }, 1);
+
+        return () => { tml.kill(); };
+    }, [shouldAnimateLast, clueIndex, connections.length]);
 
     return (
         <div className="board" ref={boardClues}>
