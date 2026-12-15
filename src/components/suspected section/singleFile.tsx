@@ -12,8 +12,8 @@ interface FileProps {
 
 export const SUSPECT_STATUS_LABELS: Record<SuspectStatus, string> = {
     neutral: "Neutro",
-    suspected: "Sospettato",
     excluded: "Escluso",
+    suspected: "Sospettato",
 };
 
 
