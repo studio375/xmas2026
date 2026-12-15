@@ -122,7 +122,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                 })}
             </div>
 
-            <div className="board-notes relative grid auto-rows-fr grid-cols-4 max-[960px]:grid-cols-2 items-stretch justify-items-center pt-5 gap-x-[clamp(50px,10vw,170px)] gap-y-[clamp(32px,9dvh,100px)]">
+            <div className="board-notes relative grid auto-rows-fr grid-cols-4 max-[960px]:grid-cols-2 items-stretch justify-items-center pt-5 gap-x-[clamp(50px,5vw,170px)] gap-y-[clamp(32px,5dvh,100px)]">
                 {Array.from({ length: 8 }, (_, index) => {
                     if (!clues[index]) return null;
                     const clue = clues[index];

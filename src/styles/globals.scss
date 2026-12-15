@@ -675,6 +675,7 @@ body {
     .suspected-file-paper { padding: 8px clamp(16px, 3vw, 30px) 24px; }
     .suspected-notes { height: auto; padding: 18px clamp(16px, 3vw, 28px); }
     .suspected-description { max-height: none; overflow: visible; font-size: 11px; }
+    .board-viewport{border-width: 5px; }
 }
 
 @media (max-height: 560px) {
@@ -686,4 +687,5 @@ body {
     .clue-preview { padding: var(--safe-y) var(--safe-x); gap: 8px; }
     .clue-expanded { width: min(300px, 78vw); max-height: 100%; aspect-ratio: 1.3; overflow: auto; }
     .clue-expanded .font-press { font-size: 11px; line-height: 1.5; }
+    .suspected-description{--rule-step: 17px; font-size: 9px;}
 }
