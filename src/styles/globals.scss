@@ -578,15 +578,15 @@ body {
 
 @media only screen and (max-width: 1024px) { 
     .suspect-gallery{
-        .swiper-button-next{right: 3vw !important; position: fixed;}
-        .swiper-button-prev{left: 3vw !important; position: fixed;}
+        .swiper-button-next{right: calc(var(--safe-x) + 2vw) !important; position: fixed;}
+        .swiper-button-prev{left: calc(var(--safe-x) + 2vw) !important; position: fixed;}
     }
 }
 
 @media only screen and (max-width: 768px) { 
     .suspect-gallery{
-        .swiper-button-next{right: 20px !important; }
-        .swiper-button-prev{left: 20px !important; }
+        .swiper-button-next{right: calc(var(--safe-x) + 10px) !important; }
+        .swiper-button-prev{left: calc(var(--safe-x) + 10px) !important; }
     }
 }
 
