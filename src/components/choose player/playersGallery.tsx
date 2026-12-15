@@ -1,4 +1,5 @@
 import { Character } from "@/helpers/gameData"
+import { characterPortraitSrc } from "@/helpers/assets"
 import Image from "next/image"
 import { Swiper, SwiperSlide } from "swiper/react"
 import ArcadeText from "../arcadeText"
@@ -12,8 +13,10 @@ import 'swiper/css/navigation';
 interface PlayersGalleryProps{
     characters:Character[],
     onSlideChange(char:Character):void
+    onPortraitLoad(id: number): void
+    onPortraitError(): void
 }
-export default function PlayersGallery({characters, onSlideChange}:PlayersGalleryProps){
+export default function PlayersGallery({characters, onSlideChange, onPortraitLoad, onPortraitError}:PlayersGalleryProps){
     return <Swiper 
                 className="player-gallery !w-full [&_.swiper-pagination-bullet]:!bg-white"
                 modules={[A11y, Navigation, Pagination, EffectCarousel]}
@@ -33,7 +36,8 @@ export default function PlayersGallery({characters, onSlideChange}:PlayersGaller
             characters.map((character) => {
                 return <SwiperSlide key={character.id} className="[&:not(.swiper-slide-active)]:!opacity-50">
                     <div className="relative flex flex-col items-center gap-3">
-                        <Image className="h-25 w-auto" src={`/assets/characters/${character.name}/${(character.name).toLowerCase()}-front.png`} width={400} height={100} alt={character.name} />
+                        <Image className="h-25 w-auto" src={characterPortraitSrc(character.name)} width={400} height={100}
+                            alt={character.name} loading="eager" onLoad={() => onPortraitLoad(character.id)} onError={onPortraitError} />
                         <ArcadeText Tag="span" addClassName="text-black">{character.name}</ArcadeText>
                     </div>
                 </SwiperSlide>

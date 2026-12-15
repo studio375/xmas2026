@@ -27,6 +27,10 @@ export const ASSET_KEYS = {
 
 export type AssetKey = keyof typeof ASSET_KEYS;
 
+export function characterPortraitSrc(name: string) {
+    return `/assets/characters/${name}/${name.toLowerCase()}-front.png`;
+}
+
 export const ASSET_PATHS = {
     ground: '/platforms/platform_01.png',
     ground2: '/platforms/platform_02.png',

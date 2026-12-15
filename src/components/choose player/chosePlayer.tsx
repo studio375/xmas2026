@@ -14,6 +14,11 @@ export default function ChoosePlayer(){
     const startGame = useStore(state => state.startGame);
     const [character, setCharacter] = useState <Character>(GAME_DATA.characters[0]);
     const [step, setStep] = useState<number>(0);
+    const [loadedPortraits, setLoadedPortraits] = useState<Set<number> | 'error'>(() => new Set());
+    const portraitsReady = loadedPortraits !== 'error' && loadedPortraits.size === GAME_DATA.characters.length;
+    const handlePortraitLoad = (id: number) => {
+        setLoadedPortraits(loaded => loaded === 'error' || loaded.has(id) ? loaded : new Set(loaded).add(id));
+    };
     const ref = useRef<HTMLDivElement>(null);
     const innerRef = useRef<HTMLDivElement>(null);
     const pickRandomClue = (used: number[], guiltyId:number) => {
@@ -64,10 +69,17 @@ export default function ChoosePlayer(){
             <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Seleziona la difficoltà'}</ArcadeText>
             {
                 step === 0 ? <>
-                    <div className="character-selection-content flex flex-col md:flex-row items-center gap-3 w-full relative justify-between">
-                        <PlayersGallery characters={GAME_DATA.characters} onSlideChange={(char:Character) => {setCharacter(char)}} />
-                    </div>
-                    <Button onClick={() => setStep(1)}>Avanti</Button>
+                    {loadedPortraits === 'error' ? <>
+                        <p role="alert" className="font-press text-s text-black text-center">Impossibile caricare i ritratti dei personaggi.</p>
+                        <Button onClick={() => setLoadedPortraits(new Set())}>Riprova</Button>
+                    </> : <>
+                        <div className={`character-selection-content flex flex-col md:flex-row items-center gap-3 w-full relative justify-between ${portraitsReady ? '' : '[&>.player-gallery]:invisible'}`}>
+                            {!portraitsReady && <p role="status" className="absolute inset-0 grid place-items-center font-press text-s text-black">Caricamento personaggi…</p>}
+                            <PlayersGallery characters={GAME_DATA.characters} onSlideChange={setCharacter}
+                                onPortraitLoad={handlePortraitLoad} onPortraitError={() => setLoadedPortraits('error')} />
+                        </div>
+                        <Button disabled={!portraitsReady} className="disabled:opacity-50" onClick={() => setStep(1)}>Avanti</Button>
+                    </>}
                 </> : <>
                     <SetDifficulty />
                     <Button onClick={handleChoose}>Start Game</Button>
