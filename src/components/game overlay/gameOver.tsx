@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Button from "../button";
 import { useStore } from "@/store/useStore";
+import ArcadeText from "../arcadeText";
 
 export default function GameOver(){
     const [visible, setVisible] = useState<boolean>(false);
@@ -20,7 +21,7 @@ export default function GameOver(){
     }, [])
     if(!visible) return null;
     return <div role="dialog" aria-modal="true" aria-label="Partita terminata" className="game-over-screen fixed inset-0 z-20 flex flex-col gap-5 items-center justify-center bg-[#000000aa]">
-        <Image src={`/assets/${ASSET_PATHS.gameOver}`} width={100} height={100} className="w-[70vw] h-auto" alt="game over" />
+        <ArcadeText Tag="p" addClassName="text-[100px] max-m:text-[80px] max-[768px]:text-[60px] max-s:text-[50px] uppercase text-[var(--red)]">Game Over</ArcadeText>
         <Button autoFocus onClick={resetGame}>Ricomincia</Button>
     </div>
 }

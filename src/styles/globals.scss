@@ -3,7 +3,7 @@
 :root {
     --spacing: 10px;
     --arcade-color:#facc15;
-    --red: #14532d;
+    --red: #d3121b;
     --black-overlay: #171411b8;
     --rounded-normal: 30px;
     --rounded-big: 50px;
@@ -67,6 +67,16 @@ html, body, #__next {
     height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
+}
+
+.scene-background {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(100vw, min(2560px, 133.333333vw), 177.777778dvh);
+    max-width: none;
+    height: auto;
+    transform: translateX(-50%);
 }
 
 *{

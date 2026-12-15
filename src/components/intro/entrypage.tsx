@@ -33,7 +33,9 @@ export default function EntryPage() {
     }
     return (
         <>
-            <Image ref={bgRef} src={`/assets/sfondo-basic.png`} width={1920} height={1080} className="w-full h-full object-cover object-bottom absolute top-0 left-0 hidden z-102 opacity-0" alt="Sfondo" />
+            <div className="absolute inset-0 overflow-hidden pointer-events-none z-102">
+                <Image ref={bgRef} src={`/assets/sfondo-basic.svg`} width={1920} height={1080} className="scene-background hidden opacity-0" alt="Sfondo" />
+            </div>
             <div ref={ref} className="classic-bg w-full h-dvh flex flex-col items-center justify-center absolute z-101 gap-4">
                 <div className="flex flex-col items-center justify-start pt-15 max-xl:pt-[14dvh] w-full h-full">
                     <Image className="w-130 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
