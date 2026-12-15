@@ -2,11 +2,9 @@ import { useStore } from "@/store/useStore";
 import { Character, ClueVariable, GAME_DATA } from "@/helpers/gameData";
 import ArcadeText from "../arcadeText";
 import Button from "../button";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PlayersGallery from "./playersGallery";
-import PlayerDescription from "./playerDescription";
 import SetDifficulty from "./setDifficulty";
-import Background from "../background";
 import { gsap } from "@/helpers/gsap";
 
 

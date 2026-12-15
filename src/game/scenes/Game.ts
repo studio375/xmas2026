@@ -13,6 +13,7 @@ import { CollectibleManager } from '../entities/CollectibleManager';
 import { UntouchableElements } from '../entities/UntouchableElements';
 import { useStore } from '@/store/useStore';
 import { VirtualJoystick } from '../VirtualJoystick';
+import { EnemiesManager } from '../entities/EnemiesManager';
 
 export class Game extends Scene
 {
@@ -33,6 +34,7 @@ export class Game extends Scene
     cubeManager: CubeManager;
     collectibleManager: CollectibleManager;
     untouchableElements:UntouchableElements;
+    enemiesManager: EnemiesManager;
     coords:any;
     sky: Phaser.GameObjects.Graphics;
     isMainGame: boolean = useStore.getState().gameStep == 'start';
@@ -76,6 +78,15 @@ export class Game extends Scene
                 frameHeight
             }
         );
+
+        this.load.spritesheet(
+            'enemy',
+            `/characters/Enemy/enemy-sprite.png`,
+            {
+                frameWidth: 102,
+                frameHeight: 146
+            }
+        );
     }
 
     create ()
@@ -103,6 +114,12 @@ export class Game extends Scene
         // omino
         this.playerController = new PlayerController(this, this.selectedPlayerObject, this.game, this.gameOverFunc);
         this.playerController.create();
+
+        //nemico
+        if(this.isMainGame){
+            this.enemiesManager = new EnemiesManager(this, this.game);
+            this.enemiesManager.create();
+        }
 
         // camera
         if(this.isMainGame){
@@ -164,6 +181,7 @@ export class Game extends Scene
             this.physics.add.collider(this.collectibleManager.collectibles, this.floorAndPlatforms.platforms);
             this.physics.add.collider(this.collectibleManager.collectibles, this.floorAndPlatforms.floor);
             this.physics.add.collider(this.collectibleManager.collectibles, this.cubeManager.cubes);
+            this.physics.add.collider(this.enemiesManager.enemies.map(enemyObj => enemyObj.sprite), this.floorAndPlatforms.floor); // nemico - pavimento
         }
         this.physics.add.collider(this.playerController.sprite, this.floorAndPlatforms.platforms); // player - piattaforma
         this.physics.add.collider(this.floorAndPlatforms.floor, this.playerController.sprite); // player - pavimenti
@@ -196,6 +214,13 @@ export class Game extends Scene
                 undefined,
                 this
             ); // collezionabile - player
+            this.physics.add.overlap(
+                this.playerController.sprite,
+                this.enemiesManager.enemies.map(enemyObj => enemyObj.sprite),
+                () => this.hitBomb(),
+                undefined,
+                this
+            ); // bomba - player
         }
         
 
@@ -264,7 +289,10 @@ export class Game extends Scene
 
     update()
     {
-        if (!this.gameOver) this.playerController.update();
+        if (!this.gameOver){
+            this.playerController.update();
+            this.enemiesManager.update();
+        }
     }
 
     hitBomb()

@@ -198,7 +198,7 @@ export const GAME_DATA:GameData = {
         text: `<ul>
                     <li>- Leggi l’<strong>IDENTIKIT</strong> di ogni personaggio, fai attenzione ad ogni dettaglio</li>
                     <li>- Raccogli tutti gli oggetti nascosti per svelare nuovi <strong>INDIZI</strong></li>
-                    <li>- Schiva le <strong>PALLINE</strong>...sono cattive!</li>
+                    <li>- Schiva le <strong>PALLINE</strong> e i <strong>PUPAZZI DI NEVE</strong>...sono cattivi!</li>
                     <li>- Se perdi una <strong>VITA</strong>, raccogli 3 stelline per recuperarla</li>
                     <li>- Risolvi il mistero!</li>
                 </ul>`

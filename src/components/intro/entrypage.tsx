@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { characterPortraitSrc } from "@/helpers/assets";
 import { GAME_DATA } from "@/helpers/gameData";
 import { gsap, SplitText } from "../../helpers/gsap";
-import Background from "../background";
 import Image from "next/image";
 import ArcadeText from "../arcadeText";
 import { useStore } from "@/store/useStore";
@@ -17,6 +16,7 @@ export default function EntryPage() {
     const bgRef = useRef<any>(null);
     const {setGameStep} = useStore();
     useEffect(() => {
+        //carico le immagini dei personaggi in background per migliorare il caricamento delle risorse
         for (const { name } of GAME_DATA.characters) {
             const portrait = new window.Image();
             portrait.fetchPriority = "low";

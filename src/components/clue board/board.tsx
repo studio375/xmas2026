@@ -112,7 +112,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                                 top: c.y - ROPE_HEIGHT / 2,
                                 height: ROPE_HEIGHT,
                                 width: c.index < clueIndex ? c.length : 0,
-                                backgroundSize: `auto ${ROPE_HEIGHT}px`,
+                                backgroundSize: `auto ${ROPE_HEIGHT-0.1}px`,
                                 backgroundPosition: "0 0",
                                 transformOrigin: "0 50%",
                                 transform: `rotate(${c.angle}deg)`,
