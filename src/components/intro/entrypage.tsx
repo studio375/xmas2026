@@ -45,7 +45,7 @@ export default function EntryPage() {
             </div>
             <div ref={ref} className="classic-bg w-full h-dvh flex flex-col items-center justify-center absolute z-101 gap-4">
                 <div className="flex flex-col items-center justify-start pt-15 max-xl:pt-[14dvh] w-full h-full">
-                    <Image className="w-130 2xl:w-90 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
+                    <Image className="w-130 2xl:w-79 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
                     <div className="flex justify-center items-center flex-col mt-[15px] opacity-0 gap-3" ref={subtitleRef}>
                         <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black">by Studio375</ArcadeText>
                     </div>
