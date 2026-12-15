@@ -220,7 +220,7 @@ export class Game extends Scene
                 () => this.hitBomb(),
                 undefined,
                 this
-            ); // bomba - player
+            ); // enemy - player
         }
         
 
@@ -291,7 +291,7 @@ export class Game extends Scene
     {
         if (!this.gameOver){
             this.playerController.update();
-            this.enemiesManager.update();
+            if(this.isMainGame)this.enemiesManager.update();
         }
     }
 
