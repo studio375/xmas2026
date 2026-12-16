@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap } from "@/helpers/gsap";
 import { Character, GAME_DATA, } from "@/helpers/gameData";
 import Button from "./button";
+import { EventBus } from "@/game/EventBus";
 
 
 export default function ChooseGuiltyPage() {
@@ -30,6 +31,7 @@ export default function ChooseGuiltyPage() {
             .to(fadeText.current, { opacity: 1, duration: 2 })
             .to(ref.current, { opacity: 0, duration: 1 })
             .then(() => {
+                EventBus.emit('reaveal-guilty', guilty);
                 restartGame();
             });
     }

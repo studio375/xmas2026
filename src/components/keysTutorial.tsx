@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Button from "./button";
 import Image from "next/image";
 
-export default function KeysTutorial({ onClick, ready }: { onClick: () => void, ready: boolean }) {
+export default function KeysTutorial({ onClick, ready, visible }: { onClick: () => void, ready: boolean, visible: boolean }) {
     const ref = useRef<HTMLDivElement | null>(null);
     const handleClick = () => {
         gsap.to(ref.current, { opacity: 0, duration: 0.5 }).then(() => {
@@ -11,7 +11,7 @@ export default function KeysTutorial({ onClick, ready }: { onClick: () => void, 
         });
     };
     return (
-        <div ref={ref} className="bg-[#000000cc] flex flex-col gap-3 justify-center items-center absolute w-full h-full z-9999">
+        <div ref={ref} className={`bg-[#000000cc] flex flex-col gap-3 justify-center items-center absolute w-full h-full z-9999 ${visible ? '' : 'hidden'}`}>
             <Image src="/assets/overlay-elements/comandi-pc.png" alt="Keys Tutorial" className="keyboard-guide w-1/2 h-auto max-h-[68dvh] object-contain" width={400} height={300} />
             <p className="touch-guide font-press text-center text-s">Muovi il joystick a sinistra o a destra.<br />Spingi in alto per saltare, anche in diagonale.<br />Spingi in basso in aria per scendere.</p>
             <Button onClick={handleClick} disabled={!ready}>Ho capito</Button>

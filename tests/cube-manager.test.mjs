@@ -17,7 +17,7 @@ runInNewContext(outputText, {
     exports,
     require: name => {
         if (name === '@/helpers/assets') return { ASSET_KEYS: { cube: 'full', emptyCube: 'empty', emptyCube2: 'plain' } };
-        if (name === '@/helpers/objectsPosition') return { GAME_POSITIONS: { cubes: positions } };
+        if (name === '@/helpers/objectsPosition') return { GAME_POSITIONS: { mainGame: { cubes: positions } } };
         if (name === '@/helpers/gameConfig') return { GAME_CONFIG: { defaultScale: 1 } };
         throw new Error(`Unexpected dependency: ${name}`);
     },

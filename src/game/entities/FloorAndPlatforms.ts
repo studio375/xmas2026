@@ -1,5 +1,5 @@
 import { ASSET_KEYS } from '@/helpers/assets';
-import { GAME_POSITIONS } from '@/helpers/objectsPosition';
+import { GAME_POSITIONS, type ScenePositions } from '@/helpers/objectsPosition';
 import { Physics } from 'phaser';
 import { GAME_CONFIG } from '@/helpers/gameConfig';
 
@@ -8,10 +8,22 @@ export class FloorAndPlatforms
     floor: Phaser.Physics.Arcade.StaticGroup;
     platforms: Phaser.Physics.Arcade.StaticGroup;
 
-    constructor(private scene: Phaser.Scene) {}
+    constructor(private scene: Phaser.Scene, private positions: ScenePositions = GAME_POSITIONS.mainGame) {}
 
     create()
     {
+        this.floor = this.scene.physics.add.staticGroup();
+        this.platforms = this.scene.physics.add.staticGroup();
+        this.createFloor();
+        this.createPlatforms();
+    }
+
+    // Ricrea gli elementi negli stessi gruppi, così i collider già creati restano validi.
+    setPositions(positions: ScenePositions)
+    {
+        this.positions = positions;
+        this.floor.clear(true, true);
+        this.platforms.clear(true, true);
         this.createFloor();
         this.createPlatforms();
     }
@@ -19,11 +31,11 @@ export class FloorAndPlatforms
     private createFloor()
     {
         const floorWidth = this.scene.textures.get(ASSET_KEYS.base).get().width;
-        this.floor = this.scene.physics.add.staticGroup({
+        this.floor.createMultiple({
             key: ASSET_KEYS.base,
-            repeat: GAME_POSITIONS.floorTiles - 1,
+            repeat: this.positions.floorTiles - 1,
             setXY: {
-                x: 0,
+                x: this.positions.floorX ?? 0,
                 y: this.scene.registry.get('floor-start'),
                 stepX: floorWidth
             },
@@ -35,8 +47,7 @@ export class FloorAndPlatforms
 
     private createPlatforms()
     {
-        this.platforms = this.scene.physics.add.staticGroup();
-        GAME_POSITIONS.platforms.forEach(element => {
+        this.positions.platforms.forEach(element => {
             this.platforms.create(element.x, this.scene.registry.get('floor-start')-element.y, ASSET_KEYS[element.key]).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setAlpha(element.alpha ?? 1).refreshBody();
         });
     }

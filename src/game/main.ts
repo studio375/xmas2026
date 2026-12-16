@@ -1,6 +1,7 @@
 import { Game as MainGame } from './scenes/Game';
 import { AUTO, Game, Scale, Types } from "phaser";
 import type { Character } from '@/helpers/gameData';
+import { FirstScene } from './scenes/FirstScene';
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -19,7 +20,7 @@ const config: Types.Core.GameConfig = {
     input: true
 };
 
-const StartGame = (parent: HTMLElement, selectedPlayerObject: Character) => {
+const StartGame = (parent: HTMLElement) => {
     // Let EXPAND derive the entire width from the aspect ratio. Even a rotation
     // during preload must not change the height used to place the floor.
     const height = Math.max(800, parent.clientHeight);
@@ -35,8 +36,9 @@ const StartGame = (parent: HTMLElement, selectedPlayerObject: Character) => {
     });
     resizeObserver.observe(parent);
     game.events.once('destroy', () => resizeObserver.disconnect());
-    game.scene.add('Game', MainGame, true, { selectedPlayerObject });
+    game.scene.add('FirstScene', FirstScene, true);
+    game.scene.add('Game', MainGame, false, {selectedPlayerObject: null}); //scena del gioco principale da chiamare dopo la FirstScene
     return game;
-}
+}   
 
 export default StartGame;

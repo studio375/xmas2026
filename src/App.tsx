@@ -19,6 +19,7 @@ import Tutorial from './components/intro/tutorial';
 import KeysTutorial from './components/keysTutorial';
 import { Howl } from 'howler';
 import SuspectedSection from './components/suspected section/suspectedSection';
+import LoadingPage from './components/intro/loadingPage';
 
 function App({ orientationBlocked }: { orientationBlocked: boolean })
 {
@@ -45,7 +46,6 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
     const [keysTutorial, setKeysTutorial] = useState<boolean>(true);
     const [sceneReady, setSceneReady] = useState(false);
     const paused = orientationBlocked || ((sectionOpen || countdown !== 0) && gameStep !== 'revealGuilty');
-    console.log(paused);
     useLayoutEffect(() => {
         if (previousSectionOpen.current && !sectionOpen && gameStep === 'start') {
             setCountdown(3);
@@ -85,9 +85,9 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
             gsap.to(phaserContainerRef.current, { opacity: 1, duration: 0.5 });
         }
         const handleEscapeDone = () => {
-            var tml = gsap.timeline();
-            tml.to(phaserContainerRef.current, { opacity: 0, duration: 1.5, delay: 0.5 })
-               .then(() => setGameStep('gameResult'));
+            setTimeout(() => {
+                setGameStep('gameResult')
+            }, 500);
         }
         EventBus.on('escape-done', handleEscapeDone);
         return () => {
@@ -175,8 +175,18 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
     }
     return (
         <div id="app">
+
+            {/* PHASER GAME SECTION */}
+            <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>
+                <KeysTutorial onClick={handleCloseKeysTutorial} ready={sceneReady} visible={gameStep === 'start' && keysTutorial} />
+                <PhaserGame ref={phaserRef} paused={paused} orientationBlocked={orientationBlocked} onSceneReady={setSceneReady} />
+            </div>
+            
+            {/* LOADING PAGE */}
+            {gameStep === 'loading' && <LoadingPage />}
+            
             {/* ENTRY PAGE */}
-            {gameStep === 'welcomePage' && <EntryPage />}
+            {(gameStep === 'loading' || gameStep === 'welcomePage') && <EntryPage active={gameStep === 'welcomePage'} />}
             {gameStep === 'tutorial' && <Tutorial />}
             {gameStep === 'intro' && <Intro />}
             {gameStep === 'choosePlayer' && <ChoosePlayer />}
@@ -191,11 +201,6 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
                 />
             )}
             
-            {/* PHASER GAME SECTION */}
-            {(gameStep === 'start' || gameStep === 'revealGuilty') && <div ref={phaserContainerRef} className={`absolute w-full h-full ${gameStep === 'start' ? 'opacity-0' : ''}`}>
-                {keysTutorial && <KeysTutorial onClick={handleCloseKeysTutorial} ready={sceneReady} /> }
-                <PhaserGame ref={phaserRef} paused={paused} orientationBlocked={orientationBlocked} onSceneReady={setSceneReady} />
-            </div>}
             {gameStep === 'start' && countdown !== 0 && (
                 <CountDown count={countdown} setCount={setCountdown} />
             )}

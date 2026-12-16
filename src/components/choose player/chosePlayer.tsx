@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import PlayersGallery from "./playersGallery";
 import SetDifficulty from "./setDifficulty";
 import { gsap } from "@/helpers/gsap";
+import { EventBus } from "@/game/EventBus";
 
 
 export default function ChoosePlayer(){
@@ -32,8 +33,6 @@ export default function ChoosePlayer(){
         const suspects = GAME_DATA.characters.filter(candidate => candidate.id !== character.id);
         if (suspects.length === 0) throw new Error('Nessun sospettato disponibile per la partita.');
         const guilty = suspects[Math.floor(Math.random() * suspects.length)];
-        // const guilty = suspects[0];
-        console.log('Guilty character:', guilty);
         const currentClues: ClueVariable[] = [];
         const newUsedClues:number[] = [];
         for (let index = 0; index < 8; index++) {
@@ -49,12 +48,8 @@ export default function ChoosePlayer(){
         currentClues.sort((a,b) => {
             return (a.exclusivityLevel ?? 0) - (b.exclusivityLevel ?? 0);
         });
-        console.log('Sorted clues:', currentClues);
-        var tml = gsap.timeline();
-        tml.to(innerRef.current, { opacity: 0, duration: 0.5 })
-           .then(() => {
-               startGame(character, guilty, currentClues);
-           });
+        EventBus.emit('change-scene', character);
+        startGame(character, guilty, currentClues);
     };
 
     useEffect(() => {
@@ -62,7 +57,7 @@ export default function ChoosePlayer(){
     }, []);
 
 
-    return <section ref={ref} className={`classic-bg w-full relative opacity-0`}>
+    return <section ref={ref} className={`classic-bg w-full opacity-0 absolute top-0 left-0 w-full h-full flex items-center justify-center`}>
         <div ref={innerRef} className={`classic-window flex flex-col items-center w-[70%] max-m:w-[88%] max-m:has-[.player-gallery]:w-[min(74%,620px)] mx-auto p-4 gap-5 max-xl:gap-2`}>
             <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Seleziona la difficoltà'}</ArcadeText>
             {

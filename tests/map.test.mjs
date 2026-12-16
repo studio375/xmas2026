@@ -10,7 +10,7 @@ const { outputText } = ts.transpileModule(source, {
 });
 const exports = {};
 runInNewContext(outputText, {exports});
-const map = exports.GAME_POSITIONS;
+const map = exports.GAME_POSITIONS.mainGame;
 const imageWidth = path => readFileSync(new URL(`../public/assets/${path}`, import.meta.url)).readUInt32BE(16);
 const imageHeight = path => readFileSync(new URL(`../public/assets/${path}`, import.meta.url)).readUInt32BE(20);
 const configSource = readFileSync(new URL('../src/helpers/gameConfig.ts', import.meta.url), 'utf8');

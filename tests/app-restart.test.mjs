@@ -116,7 +116,7 @@ for (const restartFromMenu of [true, false]) {
         app.render();
         app.find('./components/keysTutorial').props.onClick();
         app.render();
-        assert.equal(app.find('./components/keysTutorial'), undefined);
+        assert.equal(app.find('./components/keysTutorial').props.visible, false);
 
         if (restartFromMenu) app.update({ menuOpen: true });
         app.update({ gameStep: 'welcomePage', menuOpen: false });
@@ -129,7 +129,7 @@ for (const restartFromMenu of [true, false]) {
         assert.equal(app.find('./components/keysTutorial').props.ready, true);
         app.find('./components/keysTutorial').props.onClick();
         app.render();
-        assert.equal(app.find('./components/keysTutorial'), undefined);
+        assert.equal(app.find('./components/keysTutorial').props.visible, false);
         assert.deepEqual(app.emitted, ['close-keys-tutorial', 'close-keys-tutorial']);
     });
 }

@@ -14,6 +14,7 @@ import { UntouchableElements } from '../entities/UntouchableElements';
 import { useStore } from '@/store/useStore';
 import { VirtualJoystick } from '../VirtualJoystick';
 import { EnemiesManager } from '../entities/EnemiesManager';
+import { fadeInScene, fadeToScene } from './transition';
 
 export class Game extends Scene
 {
@@ -37,7 +38,7 @@ export class Game extends Scene
     enemiesManager: EnemiesManager;
     coords:any;
     sky: Phaser.GameObjects.Graphics;
-    isMainGame: boolean = useStore.getState().gameStep == 'start';
+    isMainGame: boolean;
 
 
     constructor ()
@@ -46,15 +47,26 @@ export class Game extends Scene
     }
 
     // fase prima del preload, dove al caricamento posso passare dei dati
-    init(data: { selectedPlayerObject: Character })
+    init(data: { selectedPlayerObject: Character|null, isMainGame?: boolean })
     {
-        this.selectedPlayerObject = data.selectedPlayerObject;
-        this.gameOver = false;
-        this.playerHitted = false;
+        if(data.selectedPlayerObject){
+            this.selectedPlayerObject = data.selectedPlayerObject;
+            this.gameOver = false;
+            this.playerHitted = false;
+            this.isMainGame = data.isMainGame ?? true;
+        }
     }
 
     preload ()
     {
+        this.cameras.main.setBackgroundColor('#000000');
+
+        //cancello dalla memoria tutte le animazioni e lo sprite del personaggio precedente (se c'è)
+        ['left', 'right', 'turn', 'down'].forEach(key => {
+            if (this.anims.exists(key)) this.anims.remove(key);
+        });
+        if (this.textures.exists(ASSET_KEYS.dude)) this.textures.remove(ASSET_KEYS.dude);
+
         this.load.setPath('assets');
         const imageKeys = Object.keys(ASSET_KEYS) as (keyof typeof ASSET_KEYS)[];
         imageKeys.forEach(key => {
@@ -91,14 +103,12 @@ export class Game extends Scene
 
     create ()
     {
+        fadeInScene(this);
+
         var start = this.sys.scale.height - this.textures.get(ASSET_KEYS.base).getSourceImage().height;
         this.registry.set('floor-start', start);
 
         this.camera = this.cameras.main;
-
-        //elementi di sfondo
-        // this.untouchableElements = new UntouchableElements(this);
-        // this.untouchableElements.create();
 
         // pavimento e piattaforme
         this.floorAndPlatforms = new FloorAndPlatforms(this);
@@ -112,7 +122,7 @@ export class Game extends Scene
         this.untouchableElements.create();
         
         // omino
-        this.playerController = new PlayerController(this, this.selectedPlayerObject, this.game, this.gameOverFunc);
+        this.playerController = new PlayerController(this, this.selectedPlayerObject, this.game, this.gameOverFunc, this.isMainGame);
         this.playerController.create();
 
         //nemico
@@ -266,11 +276,16 @@ export class Game extends Scene
         const handleEndWorld = () => {
             this.gameOverFunc();
         };
+        const handleChooseGuilty = () => fadeToScene(this, 'FirstScene', { animateCharacters: false });
+        // Ricomincia: si torna alla schermata iniziale, che ha la FirstScene come sfondo.
+        const handleResetGame = () => fadeToScene(this, 'FirstScene');
         if (this.isMainGame) {
             touch.addEventListener('change', setupJoystick);
             EventBus.once('close-keys-tutorial', handleCloseKeysTutorial);
+            EventBus.on('choose-guilty', handleChooseGuilty);
         }
         EventBus.on('end-world', handleEndWorld);
+        EventBus.on('reset-game', handleResetGame);
         const cleanup = () => {
             touch.removeEventListener('change', setupJoystick);
             this.joystick?.destroy();
@@ -278,7 +293,9 @@ export class Game extends Scene
             this.game.events.off('pause', hideJoystick);
             this.game.events.off('resume', resumeJoystick);
             EventBus.removeListener('close-keys-tutorial', handleCloseKeysTutorial);
+            EventBus.removeListener('choose-guilty', handleChooseGuilty);
             EventBus.removeListener('end-world', handleEndWorld);
+            EventBus.removeListener('reset-game', handleResetGame);
             this.events.off('shutdown', cleanup);
             this.events.off('destroy', cleanup);
         };

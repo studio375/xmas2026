@@ -11,6 +11,7 @@ export default function ChooseGuiltyPopup({fromSuspected=false, onClickClose = (
     const handleClick = () => {
         setGameStep('chooseGuilty');
         EventBus.emit('close-clue');
+        EventBus.emit('choose-guilty');
         if(!fromSuspected) setClueIndex(clueIndex + 1)
         setShowComponents([]);
     }

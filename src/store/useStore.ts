@@ -5,7 +5,7 @@ import { persist } from "zustand/middleware";
 
 export type SuspectStatus = 'neutral' | 'excluded' | 'suspected';
 type GameOverlay = 'clues' | 'suspected';
-type GameStep = 'welcomePage' | 'tutorial' | 'intro' | 'choosePlayer' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
+type GameStep = 'loading' | 'welcomePage' | 'tutorial' | 'intro' | 'choosePlayer' | 'start' | 'chooseGuilty' | 'revealGuilty' | 'gameResult' | 'closure';
 
 interface GameSession {
    gameStep: GameStep;
@@ -20,6 +20,7 @@ interface GameSession {
    selectedGuilty: Character | null;
    musicEnabled: boolean;
    effectsEnabled: boolean;
+   isSceneReady: boolean;
 }
 
 interface GameState extends GameSession {
@@ -35,10 +36,11 @@ interface GameState extends GameSession {
    setSelectedGuilty: (character: Character | null) => void;
    setMusicEnabled: (enabled: boolean) => void;
    setEffectsEnabled: (enabled: boolean) => void;
+   setIsSceneReady: (ready: boolean) => void;
 }
 
 const initialState: GameSession = {
-   gameStep: 'welcomePage',
+   gameStep: 'loading',
    showComponents: [],
    suspectStatuses: {},
    menuOpen: false,
@@ -50,6 +52,7 @@ const initialState: GameSession = {
    selectedGuilty: null,
    musicEnabled: true,
    effectsEnabled: true,
+   isSceneReady: false,
 };
 
 export const useStore = create<GameState>()(persist((set) => ({
@@ -59,6 +62,7 @@ export const useStore = create<GameState>()(persist((set) => ({
    setSelectedGuilty: (selectedGuilty) => set({selectedGuilty}),
    setMusicEnabled: (musicEnabled) => set({musicEnabled}),
    setEffectsEnabled: (effectsEnabled) => set({effectsEnabled}),
+   setIsSceneReady: (isSceneReady) => set({isSceneReady}),
    cycleSuspect: (characterId) => set(state => { //state è la variabile di set che sta è a disposizione per leggere lo stato corrente della variabile suspectStatuses
       const current = state.suspectStatuses[characterId] ?? 'neutral';
       const next: SuspectStatus = current === 'neutral' ? 'excluded' : current === 'excluded' ? 'suspected' : 'neutral';
@@ -78,6 +82,7 @@ export const useStore = create<GameState>()(persist((set) => ({
    })),
    resetGame: () => set(state => ({
       ...initialState,
+      gameStep: 'welcomePage',
       musicEnabled: state.musicEnabled,
       effectsEnabled: state.effectsEnabled,
    })),

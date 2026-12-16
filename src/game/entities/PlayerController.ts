@@ -16,11 +16,10 @@ export class PlayerController
     keyD: Phaser.Input.Keyboard.Key;
     keyW: Phaser.Input.Keyboard.Key;
     touchKeys?: DirectionKeys;
-    isMainGame = useStore.getState().gameStep == 'start';
     lastSceneAction: 'sneaky' | 'stopped' | 'startRun' = 'sneaky';
     startMove: boolean = false;
 
-    constructor(private scene: Phaser.Scene, private character: Character, private game: Phaser.Game, private gameOverFunc: () => void) {}
+    constructor(private scene: Phaser.Scene, private character: Character, private game: Phaser.Game, private gameOverFunc: () => void, private isMainGame: boolean) {}
 
     create()
     {
@@ -54,7 +53,6 @@ export class PlayerController
 
     private createAnimations()
     {
-        if (this.scene.anims.exists('left')) return;
 
         if(this.isMainGame){
             this.scene.anims.create({

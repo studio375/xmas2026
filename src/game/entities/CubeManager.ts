@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { ASSET_KEYS } from '@/helpers/assets';
-import { GAME_POSITIONS } from '@/helpers/objectsPosition';
+import { GAME_POSITIONS, type ScenePositions } from '@/helpers/objectsPosition';
 import { CollectibleManager } from './CollectibleManager';
 import { GAME_CONFIG } from '@/helpers/gameConfig';
 
@@ -9,35 +9,53 @@ const HIT_MARGIN = 8;
 export class CubeManager
 {
     cubes: Phaser.Physics.Arcade.StaticGroup;
+    private hitZones: Phaser.Physics.Arcade.StaticGroup;
+    private zoneCubes = new Map<unknown, Phaser.Physics.Arcade.Sprite>();
 
-    constructor(private scene: Phaser.Scene, private CollectibleManager: CollectibleManager) {}
+    constructor(private scene: Phaser.Scene, private CollectibleManager: CollectibleManager, private positions: ScenePositions = GAME_POSITIONS.mainGame) {}
 
-    create(player: Phaser.Physics.Arcade.Sprite)
+    create(player?: Phaser.Physics.Arcade.Sprite)
+    {
+        this.cubes = this.scene.physics.add.staticGroup();
+        this.hitZones = this.scene.physics.add.staticGroup();
+        this.createCubes();
+
+        if(player) {
+            // Controlla prima della separazione fisica, senza modificare i flag di collisione del player.
+            this.scene.physics.add.overlap(player, this.hitZones, undefined, (_player, zone) => {
+                const cube = this.zoneCubes.get(zone);
+                if (!cube) throw new Error('Zona di collisione senza cubo associato.');
+                this.hit(player, cube);
+                return false;
+            });
+        }
+    }
+
+    // Ricrea i cubi negli stessi gruppi, così i collider già creati restano validi.
+    setPositions(positions: ScenePositions)
+    {
+        this.positions = positions;
+        this.cubes.clear(true, true);
+        this.hitZones.clear(true, true);
+        this.zoneCubes.clear();
+        this.createCubes();
+    }
+
+    private createCubes()
     {
         var floorStart = this.scene.registry.get('floor-start');
-        this.cubes = this.scene.physics.add.staticGroup();
-        const hitZones = this.scene.physics.add.staticGroup();
-        const zoneCubes = new Map<unknown, Phaser.Physics.Arcade.Sprite>();
-        GAME_POSITIONS.cubes.forEach(elem => {
+        this.positions.cubes.forEach(elem => {
             if(elem.hasProp) {
                 const cube = this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.cube)
                     .setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).refreshBody().setData('has-prop', true) as Phaser.Physics.Arcade.Sprite;
                 const body = cube.body as Phaser.Physics.Arcade.StaticBody;
                 const zone = this.scene.add.zone(body.center.x, body.bottom, body.width + HIT_MARGIN * 2, HIT_MARGIN * 2);
-                hitZones.add(zone);
-                zoneCubes.set(zone, cube);
+                this.hitZones.add(zone);
+                this.zoneCubes.set(zone, cube);
             }
             else{
                 this.cubes.create(elem.x, floorStart - elem.y, ASSET_KEYS.emptyCube2).setOrigin(0,1).setScale(GAME_CONFIG.defaultScale).setAlpha(elem.alpha ?? 1).refreshBody();
             }
-        });
-
-        // Controlla prima della separazione fisica, senza modificare i flag di collisione del player.
-        this.scene.physics.add.overlap(player, hitZones, undefined, (_player, zone) => {
-            const cube = zoneCubes.get(zone);
-            if (!cube) throw new Error('Zona di collisione senza cubo associato.');
-            this.hit(player, cube);
-            return false;
         });
     }
 

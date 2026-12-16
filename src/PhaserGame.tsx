@@ -21,6 +21,9 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, orientat
     const musicRef = useRef<Howl | null>(null);
     const { gameStep, musicEnabled } = useStore();
     const [allowedToBoot, setAllowedToBoot] = useState(!orientationBlocked);
+    const {setIsSceneReady} = useStore();
+
+
     useLayoutEffect(() => {
         if (!orientationBlocked) setAllowedToBoot(true);
     }, [orientationBlocked]);
@@ -55,21 +58,29 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, orientat
 
 
     useLayoutEffect(() => {
-        if (!allowedToBoot || !selectedPlayer || !divRef.current) return;
-        const handleSceneReady = (scene: Phaser.Scene) => {
+        if (!allowedToBoot || !divRef.current) return;
+        const handleFirstSceneReady = (scene: Phaser.Scene) => {
+            setCurrentScene(scene);
+            setIsSceneReady(true);
+        };
+        // "Ho capito" si abilita solo quando Game ha registrato 'close-keys-tutorial': prima l'evento andrebbe perso.
+        const handleGameReady = (scene: Phaser.Scene) => {
             setCurrentScene(scene);
             onSceneReady(true);
         };
-        EventBus.on('current-scene-ready', handleSceneReady);
+        EventBus.on('first-scene-ready', handleFirstSceneReady);
+        EventBus.on('current-scene-ready', handleGameReady);
+
         //al primo caricamento game.current prende il valore dell'istanza del gioco con tutte le impostazioni
-        game.current = StartGame(divRef.current, selectedPlayer);
+        game.current = StartGame(divRef.current);
         return () => {
-            EventBus.removeListener('current-scene-ready', handleSceneReady);
+            EventBus.removeListener('first-scene-ready', handleFirstSceneReady);
+            EventBus.removeListener('current-scene-ready', handleGameReady);
             game.current?.resume();
             game.current?.destroy(true);
             game.current = null;
         }
-    }, [allowedToBoot, selectedPlayer, onSceneReady]);
+    }, [allowedToBoot, onSceneReady]);
 
     useLayoutEffect(() => {
         if (!game.current || !currentScene) return;
