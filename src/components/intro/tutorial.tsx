@@ -1,12 +1,15 @@
 import { useRef, useEffect } from "react";
 import Background from "../background";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import Button from "../button";
 import { gsap } from "@/helpers/gsap";
 import ArcadeText from "../arcadeText";
 import { useStore } from "@/store/useStore";
 
 export default function Tutorial() {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const tutorialText = GAME_DATA.tutorialText;
     const setGameStep = useStore(state => state.setGameStep);
     const containerRef = useRef(null);

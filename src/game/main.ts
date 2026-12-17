@@ -1,6 +1,6 @@
 import { Game as MainGame } from './scenes/Game';
 import { AUTO, Game, Scale, Types } from "phaser";
-import type { Character } from '@/helpers/gameData';
+import type { Character } from '@/helpers/it/gameData';
 import { FirstScene } from './scenes/FirstScene';
 
 // Find out more information about the Game Config at:

@@ -1,5 +1,7 @@
 import { useStore } from "@/store/useStore";
-import { Character, ClueVariable, GAME_DATA } from "@/helpers/gameData";
+import { Character, ClueVariable } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import ArcadeText from "../arcadeText";
 import Button from "../button";
 import { useEffect, useRef, useState } from "react";
@@ -10,6 +12,8 @@ import { EventBus } from "@/game/EventBus";
 
 
 export default function ChoosePlayer(){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const startGame = useStore(state => state.startGame);
     const [character, setCharacter] = useState <Character>(GAME_DATA.characters[0]);
     const [step, setStep] = useState<number>(0);
@@ -59,7 +63,7 @@ export default function ChoosePlayer(){
 
     return <section ref={ref} className={`classic-bg w-full opacity-0 absolute top-0 left-0 w-full h-full flex items-center justify-center`}>
         <div ref={innerRef} className={`classic-window flex flex-col items-center w-[70%] max-m:w-[88%] max-m:has-[.player-gallery]:w-[min(74%,620px)] mx-auto p-4 gap-5 max-xl:gap-2`}>
-            <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? 'Seleziona un personaggio' : 'Seleziona la difficoltà'}</ArcadeText>
+            <ArcadeText addClassName="w-full text-center text-black text-m">{step === 0 ? GAME_DATA.ui.choosePlayer.pickCharacter : GAME_DATA.ui.choosePlayer.pickDifficulty}</ArcadeText>
             {
                 step === 0 ? <>
                     {loadedPortraits === 'error' ? <>

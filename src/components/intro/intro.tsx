@@ -2,7 +2,8 @@ import gsap from "gsap";
 import Button from "../button";
 import { useRef, useEffect, useState, useSyncExternalStore } from "react";
 import { useStore } from "@/store/useStore";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 
 const subscribeToResize = (callback: () => void) => {
     window.addEventListener('resize', callback);
@@ -10,6 +11,8 @@ const subscribeToResize = (callback: () => void) => {
 };
 
 export default function Intro() {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const ref = useRef<HTMLElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
     const finishing = useRef(false);
@@ -31,7 +34,7 @@ export default function Intro() {
         <section ref={ref} className="w-full h-dvh flex flex-col items-center justify-center absolute bg-black z-99 gap-4 opacity-0">
             <video
                 ref={videoRef}
-                src={`/assets/video-intro/desktop.mp4`}
+                src={`/assets/video-intro/desktop${language==='en' ? '-en' : ''}.mp4`}
                 autoPlay
                 playsInline
                 onEnded={handleSkipIntro}

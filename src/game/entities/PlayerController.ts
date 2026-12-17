@@ -1,5 +1,5 @@
 import Phaser, {Input} from 'phaser';
-import { Character } from '@/helpers/gameData';
+import { Character } from '@/helpers/it/gameData';
 import { ASSET_KEYS } from '@/helpers/assets';
 import { GAME_CONFIG } from '@/helpers/gameConfig';
 import { useStore } from '@/store/useStore';

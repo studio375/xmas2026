@@ -1,8 +1,10 @@
-import { Character, GAME_DATA } from "@/helpers/gameData";
+import { Character } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
+import { useStore, type SuspectStatus } from "@/store/useStore";
 import Image from "next/image";
 import parse from "html-react-parser";
 import ArcadeText from "../arcadeText";
-import type { SuspectStatus } from "@/store/useStore";
 
 interface FileProps {
     character: Character;
@@ -10,14 +12,18 @@ interface FileProps {
     onStatusChange: () => void;
 }
 
-export const SUSPECT_STATUS_LABELS: Record<SuspectStatus, string> = {
-    neutral: GAME_DATA.ui.suspected.statusNeutral,
-    excluded: GAME_DATA.ui.suspected.statusExcluded,
-    suspected: GAME_DATA.ui.suspected.statusSuspect,
-};
+export const getSuspectStatusLabels = (gameData: typeof GAME_DATA_IT): Record<SuspectStatus, string> => ({
+    neutral: gameData.ui.suspected.statusNeutral,
+    excluded: gameData.ui.suspected.statusExcluded,
+    suspected: gameData.ui.suspected.statusSuspect,
+});
 
 
 export default function SingleFile({ character, status, onStatusChange }: FileProps) {
+    const { language } = useStore();
+    console.log(language);
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
+    const statusLabels = getSuspectStatusLabels(GAME_DATA);
     return <article className="suspected-file relative flex max-l:flex-col max-l:max-w-[680px] mx-auto l:max-xl:h-[46dvh] xl:min-h-[45vh] w-full my-1.5 rounded-[5px]">
         <div className="suspected-file-identity w-1/2 max-l:w-full max-l:py-3 flex flex-col items-center justify-center gap-[25px] relative overflow-hidden">
             <button className={`polaroid cursor-pointer relative w-22 is-${status}`} onClick={onStatusChange}>
@@ -30,7 +36,7 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
                 <ArcadeText Tag="h3" addClassName="text-m">{character.name}</ArcadeText>
             </div>
             <div className={`suspected-label is-${status} absolute top-4 -left-5 w-20 h-3 bg-black -rotate-45 flex items-center justify-center`}>
-                <ArcadeText Tag="span" addClassName="text-xs">{SUSPECT_STATUS_LABELS[status]}</ArcadeText>
+                <ArcadeText Tag="span" addClassName="text-xs">{statusLabels[status]}</ArcadeText>
             </div>
         </div>
         <div className="suspected-file-paper w-1/2 max-l:w-full py-[35px] pt-[3px] px-[30px]">

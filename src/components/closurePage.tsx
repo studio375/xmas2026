@@ -1,4 +1,6 @@
-import { GAME_DATA } from '../helpers/gameData';
+import { GAME_DATA as GAME_DATA_IT } from '../helpers/it/gameData';
+import { GAME_DATA as GAME_DATA_EN } from '../helpers/en/gameData_en';
+import { useStore } from '../store/useStore';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap } from '@/helpers/gsap';
@@ -6,6 +8,8 @@ import Button from './button';
 import ArcadeText from './arcadeText';
 
 export default function ClosurePage(){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const text = GAME_DATA.clousureText;
     const ref = useRef<HTMLDivElement>(null);
     useEffect(() => {

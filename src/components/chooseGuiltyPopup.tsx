@@ -5,9 +5,12 @@ import { useStore } from "@/store/useStore";
 import { EventBus } from "@/game/EventBus";
 import Image from "next/image";
 import { gsap } from "@/helpers/gsap";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 
 export default function ChooseGuiltyPopup({fromSuspected=false, onClickClose = () => {}}: {fromSuspected?: boolean, onClickClose?: () => void}) {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const { setGameStep, setShowComponents, setClueIndex, clueIndex } = useStore();
     const handleClick = () => {
         setGameStep('chooseGuilty');

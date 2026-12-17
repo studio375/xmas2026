@@ -2,12 +2,16 @@ import { useStore } from "@/store/useStore";
 import ArcadeText from "./arcadeText";
 import { useRef } from "react";
 import { gsap } from "@/helpers/gsap";
-import { Character, GAME_DATA, } from "@/helpers/gameData";
+import { Character } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import Button from "./button";
 import { EventBus } from "@/game/EventBus";
 
 
 export default function ChooseGuiltyPage() {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const selectedPlayer = useStore(state => state.selectedPlayer);
     const { selectedGuilty, setSelectedGuilty, guilty, restartGame, setShowComponents } = useStore();
     const characters = GAME_DATA.characters.filter(character => character.id !== selectedPlayer?.id);

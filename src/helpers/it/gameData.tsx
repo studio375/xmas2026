@@ -89,6 +89,9 @@ export interface UiTexts {
     choosePlayer: {
         loadError: string,
         loadingPortraits: string,
+        pickCharacter: string,
+        pickDifficulty: string,
+        difficultyLabels: { easy: string, medium: string, hard: string },
     },
     chooseGuilty: {
         title: string,
@@ -374,6 +377,9 @@ export const GAME_DATA:GameData = {
         choosePlayer: {
             loadError: 'Impossibile caricare i ritratti dei personaggi.',
             loadingPortraits: 'Caricamento personaggi…',
+            pickCharacter: 'Seleziona un personaggio',
+            pickDifficulty: 'Seleziona la difficoltà',
+            difficultyLabels: { easy: 'Facile', medium: 'Media', hard: 'Difficile' },
         },
         chooseGuilty: {
             title: 'Chi è il colpevole?',

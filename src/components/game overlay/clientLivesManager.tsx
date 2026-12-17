@@ -3,9 +3,13 @@ import { GAME_CONFIG } from "@/helpers/gameConfig";
 import { EventBus } from "@/game/EventBus";
 import { ASSET_PATHS } from "@/helpers/assets";
 import ArcadeText from "../arcadeText";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
+import { useStore } from "@/store/useStore";
 
 export default function ClientLivesManager({manageRecovered=false}: { manageRecovered?: boolean }){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const [lives, setLives] = useState<number>(GAME_CONFIG.initialLives);
     const [recoveredLives, setRecoveredLives] = useState<number>(0);
 

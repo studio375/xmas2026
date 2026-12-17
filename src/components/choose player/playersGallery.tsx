@@ -1,4 +1,4 @@
-import { Character } from "@/helpers/gameData"
+import { Character } from "@/helpers/it/gameData"
 import { characterPortraitSrc } from "@/helpers/assets"
 import Image from "next/image"
 import { Swiper, SwiperSlide } from "swiper/react"

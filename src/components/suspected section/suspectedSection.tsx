@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { useStore } from "@/store/useStore";
 import Button from "../button";
 import ChooseGuiltyPopup from "../chooseGuiltyPopup";
 import ArcadeText from "../arcadeText";
-import SingleFile, { SUSPECT_STATUS_LABELS } from "./singleFile";
+import SingleFile, { getSuspectStatusLabels } from "./singleFile";
 import { Swiper, SwiperSlide } from "swiper/react"
 import EffectCarousel from '@/addons/effect-carousel/effect-carousel.esm';
 import { A11y, Navigation, Pagination } from "swiper/modules";
@@ -14,6 +15,9 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
 export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onClose: () => void, handleOpenClueBoard: () => void }) {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
+    const statusLabels = getSuspectStatusLabels(GAME_DATA);
 	const selectedPlayer = useStore(state => state.selectedPlayer);
 	const statuses = useStore(state => state.suspectStatuses);
 	const cycleSuspect = useStore(state => state.cycleSuspect);
@@ -58,7 +62,7 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 									onStatusChange={() => {
 										cycleSuspect(character.id);
 										const nextStatus = useStore.getState().suspectStatuses[character.id] ?? "neutral";
-										setAnnouncement(`${character.name}: ${SUSPECT_STATUS_LABELS[nextStatus]}`);
+										setAnnouncement(`${character.name}: ${statusLabels[nextStatus]}`);
 									}}
 								/>
 							</SwiperSlide>

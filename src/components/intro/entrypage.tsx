@@ -1,44 +1,48 @@
 import Button from "../button";
 import FullscreenButton from "../fullscreenButton";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { characterPortraitSrc } from "@/helpers/assets";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { gsap, SplitText } from "../../helpers/gsap";
 import Image from "next/image";
 import ArcadeText from "../arcadeText";
 import { useStore } from "@/store/useStore";
 import { EventBus } from "@/game/EventBus";
 import { sceneObstacleProps, SCENE_OBSTACLES_CHANGED } from "@/game/sceneObstacles";
+import LogoComponent from "./logo/logoComponent";
 
 const notifySceneObstacles = () => EventBus.emit(SCENE_OBSTACLES_CHANGED);
 
 // Montata già durante il caricamento (inattiva), così la FirstScene posiziona i personaggi attorno a logo e pulsanti.
 export default function EntryPage({ active }: { active: boolean }) {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const ref = useRef<any>(null);
-    const titleRef = useRef<any>(null);
     const subtitleRef = useRef<any>(null);
     const buttonRef = useRef<any>(null);
     const {setGameStep} = useStore();
+    const [logoAnimated, setLogoAnimated] = useState(false);
+    const handleLogoAnimationComplete = useCallback(() => setLogoAnimated(true), []);
     useEffect(() => {
-        if (!active) return;
-        //carico le immagini dei personaggi in background per migliorare il caricamento delle risorse
-        for (const { name } of GAME_DATA.characters) {
+        if (!active || !logoAnimated) return;
+        //i nomi dei personaggi sono uguali in entrambe le lingue (usati per gli asset), quindi basta una sola fonte
+        for (const { name } of GAME_DATA_IT.characters) {
             const portrait = new window.Image();
             portrait.fetchPriority = "low";
             portrait.src = characterPortraitSrc(name);
         }
-        if(!titleRef.current || !subtitleRef.current || !buttonRef.current) return;
+        if(!subtitleRef.current || !buttonRef.current) return;
         var tml = gsap.timeline(); 
-        tml.to(titleRef.current, {duration: 1,ease: "none",opacity: 1, delay: 0.5})
-            .to(subtitleRef.current, { duration: 1, opacity: 1 })
+        tml.to(subtitleRef.current, { duration: 1, opacity: 1 })
             .to(buttonRef.current, { duration: 1, opacity: 1 }, '<');
         return () => {
             tml.kill();
         };
-    }, [active]);
+    }, [active, logoAnimated]);
     useEffect(() => {
         const observer = new ResizeObserver(notifySceneObstacles);
-        [titleRef.current, subtitleRef.current, buttonRef.current].forEach(element => element && observer.observe(element));
+        [subtitleRef.current, buttonRef.current].forEach(element => element && observer.observe(element));
         return () => observer.disconnect();
     }, []);
     const handleStart = () => {
@@ -48,7 +52,7 @@ export default function EntryPage({ active }: { active: boolean }) {
     return (
         <div ref={ref} inert={!active} className="classic-bg w-full h-dvh flex flex-col items-center justify-center absolute z-101 gap-4">
             <div className="flex flex-col items-center justify-start pt-15 max-xl:pt-[14dvh] w-full h-full">
-                <Image {...sceneObstacleProps} onLoad={notifySceneObstacles} className="w-130 2xl:w-79 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt={GAME_DATA.ui.labels.logo} />
+                <LogoComponent active={active} onAnimationComplete={handleLogoAnimationComplete} />
                 <div {...sceneObstacleProps} className="flex justify-center items-center flex-col mt-[15px] opacity-0 gap-3" ref={subtitleRef}>
                     <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black max-l:text-[12px] block px-6">{GAME_DATA.ui.labels.byline}</ArcadeText>
                 </div>

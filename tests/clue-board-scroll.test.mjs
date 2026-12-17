@@ -39,7 +39,8 @@ function reveal({ top = 650, height = 180, newClue = true } = {}) {
                 useEffect: fn => { effect = fn; },
             };
             if (name === '@/store/useStore') return { useStore: () => ({ clueIndex: 2 }) };
-            if (name === '@/helpers/gameData') return { GAME_DATA: { ui: { labels: { pin: 'Pin' } } } };
+            if (name === '@/helpers/it/gameData') return { GAME_DATA: { ui: { labels: { pin: 'Pin' } } } };
+            if (name === '@/helpers/en/gameData_en') return { GAME_DATA: { ui: { labels: { pin: 'Pin' } } } };
             if (name === '@/helpers/gsap') return { gsap: { timeline: options => {
                 completion = options.onComplete;
                 return timeline;

@@ -5,7 +5,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import CluePreview from "./cluePreview";
 import Button from "../button";
 import ChooseGuiltyPopup from "../chooseGuiltyPopup";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { gsap } from "@/helpers/gsap";
 
 interface ClueBoardProps {
@@ -15,6 +16,8 @@ interface ClueBoardProps {
 }
 
 export default function ClueBoard({handleClickButton, handleGoToSuspects, openedByMenu = false}: ClueBoardProps){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const {clues, clueIndex} = useStore();
     const [attached, setAttached] = useState(false);
     const hasNewClue = !openedByMenu && clueIndex < clues.length; //controllo di non essere all'ultima indizio e che la lavagna non sia stata aperta dal menu

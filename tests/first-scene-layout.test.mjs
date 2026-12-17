@@ -21,7 +21,7 @@ const image = path => {
 
 const { computeFirstSceneLayout } = load('helpers/firstSceneLayout.ts');
 const { GAME_CONFIG } = load('helpers/gameConfig.ts');
-const { GAME_DATA } = load('helpers/gameData.tsx', () => ({ DEFINITIVE_CLUES: [] }));
+const { GAME_DATA } = load('helpers/it/gameData.tsx', () => ({ DEFINITIVE_CLUES: [] }));
 const { CharactersPresentation } = load('game/entities/charactersPresentation.ts', name => {
     if (name === '@/helpers/gameConfig') return { GAME_CONFIG };
     if (name === '../EventBus') return { EventBus: {} };
@@ -59,6 +59,14 @@ const VIEWPORTS = {
     '1680x1050': { width: 1680, height: 1050, overlay: [[434, 150, 1246, 623], [684, 638, 996, 662], [768, 772, 912, 822]] },
     '1728x1117': { width: 1728, height: 1117, overlay: [[432, 150, 1296, 653], [708, 668, 1020, 692], [792, 802, 936, 852]] },
     '1920x1080': { width: 1920, height: 1080, overlay: [[543, 150, 1377, 636], [864, 651, 1056, 675], [888, 785, 1032, 835]] },
+    '810x444 component': { width: 810 * 800 / 444, height: 800, overlay: [
+        [167, 62.15625, 643, 284.8671875], [179, 26, 224, 118],
+        [303, 299.8671875, 507, 317.8671875], [333, 348.9453125, 477, 388.9453125],
+    ].map(rect => rect.map(value => value * 800 / 444)) },
+    '1920x1080 English component': { width: 1920, height: 1080, overlay: [
+        [487, 150, 1433, 586.3671875], [509, 91, 587, 254],
+        [804, 601.3671875, 1116, 625.3671875], [888, 735.3671875, 1032, 785.3671875],
+    ] },
     '2560x1440': { width: 2560, height: 1440, overlay: [[885, 150, 1675, 610], [1184, 625, 1376, 649], [1208, 759, 1352, 809]] },
 };
 

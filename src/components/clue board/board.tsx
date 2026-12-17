@@ -1,4 +1,6 @@
-import { ClueVariable, GAME_DATA } from "@/helpers/gameData";
+import { ClueVariable } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/helpers/gsap";
 import { useStore } from "@/store/useStore";
@@ -22,6 +24,8 @@ interface Connection {
 const ROPE_HEIGHT = 8;
 
 export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const boardClues = useRef<HTMLDivElement>(null);
     const postIt = useRef<HTMLDivElement[]>([]);
     const [connections, setConnections] = useState<Connection[]>([]);

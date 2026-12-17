@@ -1,4 +1,4 @@
-import type { Character, ClueVariable } from "@/helpers/gameData";
+import type { Character, ClueVariable } from "@/helpers/it/gameData";
 import type { Difficulty } from "@/helpers/gameConfig";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -21,6 +21,7 @@ interface GameSession {
    musicEnabled: boolean;
    effectsEnabled: boolean;
    isSceneReady: boolean;
+   language: 'it' | 'en';
 }
 
 interface GameState extends GameSession {
@@ -37,6 +38,7 @@ interface GameState extends GameSession {
    setMusicEnabled: (enabled: boolean) => void;
    setEffectsEnabled: (enabled: boolean) => void;
    setIsSceneReady: (ready: boolean) => void;
+   setLanguage: (language: 'it' | 'en') => void;
 }
 
 const initialState: GameSession = {
@@ -53,6 +55,7 @@ const initialState: GameSession = {
    musicEnabled: false,
    effectsEnabled: false,
    isSceneReady: false,
+   language: 'it'
 };
 
 export const useStore = create<GameState>()(persist((set) => ({
@@ -63,6 +66,7 @@ export const useStore = create<GameState>()(persist((set) => ({
    setMusicEnabled: (musicEnabled) => set({musicEnabled}),
    setEffectsEnabled: (effectsEnabled) => set({effectsEnabled}),
    setIsSceneReady: (isSceneReady) => set({isSceneReady}),
+   setLanguage: (language) => set({language}),
    cycleSuspect: (characterId) => set(state => { //state è la variabile di set che sta è a disposizione per leggere lo stato corrente della variabile suspectStatuses
       const current = state.suspectStatuses[characterId] ?? 'neutral';
       const next: SuspectStatus = current === 'neutral' ? 'excluded' : current === 'excluded' ? 'suspected' : 'neutral';
@@ -79,12 +83,14 @@ export const useStore = create<GameState>()(persist((set) => ({
       difficulty: state.difficulty,
       musicEnabled: state.musicEnabled,
       effectsEnabled: state.effectsEnabled,
+      language: state.language,
    })),
    resetGame: () => set(state => ({
       ...initialState,
       gameStep: 'welcomePage',
       musicEnabled: state.musicEnabled,
       effectsEnabled: state.effectsEnabled,
+      language: state.language,
    })),
    setGameStep: (gameStep) => set({gameStep}),
    restartGame: () => set(state => ({
@@ -96,6 +102,7 @@ export const useStore = create<GameState>()(persist((set) => ({
       difficulty: state.difficulty,
       musicEnabled: state.musicEnabled,
       effectsEnabled: state.effectsEnabled,
+      language: state.language,
    })),
 }), {
    name: 'xmas2026-audio-preferences',

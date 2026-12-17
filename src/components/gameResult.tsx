@@ -3,11 +3,14 @@ import { useStore } from "@/store/useStore";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import ArcadeText from "./arcadeText";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import Button from "./button";
 import { EventBus } from "@/game/EventBus";
 
 export default function GameResult() {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const {selectedGuilty, guilty, setGameStep} = useStore();
     const ref = useRef<HTMLDivElement | null>(null);
     const refImage = useRef<HTMLImageElement | null>(null);

@@ -1,6 +1,6 @@
 import { Scene, Cameras, Display, Physics } from 'phaser';
 import { EventBus } from '../EventBus';
-import { Character } from '@/helpers/gameData';
+import { Character } from '@/helpers/it/gameData';
 import { FloorAndPlatforms } from '../entities/FloorAndPlatforms';
 import { PlayerController } from '../entities/PlayerController';
 import { LivesManager } from '../entities/LivesManager';

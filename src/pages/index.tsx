@@ -2,7 +2,9 @@ import Head from "next/head";
 import dynamic from "next/dynamic";
 import { Press_Start_2P } from 'next/font/google';
 import { useSyncExternalStore } from 'react';
-import { GAME_DATA } from '@/helpers/gameData';
+import { GAME_DATA as GAME_DATA_IT } from '@/helpers/it/gameData';
+import { GAME_DATA as GAME_DATA_EN } from '@/helpers/en/gameData_en';
+import { useStore } from '@/store/useStore';
 
 const press_start = Press_Start_2P({
     weight: '400',
@@ -20,6 +22,8 @@ function subscribeToOrientation(notify: () => void) {
 }
 
 export default function Home() {
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const blocked = useSyncExternalStore(subscribeToOrientation, () => window.matchMedia(portraitTouch).matches, () => false);
     return (
         <>

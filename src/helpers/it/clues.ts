@@ -1,5 +1,4 @@
 
-import { GAME_DATA } from "./gameData";
 import type { ClueVariable } from "./gameData";
 
 

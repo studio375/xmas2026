@@ -8,9 +8,12 @@ import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useRef } from "react";
 import { gsap } from "@/helpers/gsap";
 import Image from "next/image";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 
 export default function GameOverlay(){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const {gameStep} = useStore(useShallow(state => ({
         gameStep: state.gameStep
     })));   

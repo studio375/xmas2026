@@ -1,11 +1,14 @@
 import { EventBus } from "@/game/EventBus";
-import { GAME_DATA } from "@/helpers/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { useStore } from "@/store/useStore";
 import ArcadeText from "../../arcadeText";
 import Button from "../../button";
 import FullscreenButton from "../../fullscreenButton";
 
 export default function InnerMenu(){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const {setMenuOpen, resetGame, musicEnabled, effectsEnabled, setMusicEnabled, setEffectsEnabled } = useStore();
     const handleRestart = () => {
         EventBus.emit('reset-game');

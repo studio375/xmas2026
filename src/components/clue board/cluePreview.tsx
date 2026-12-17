@@ -1,4 +1,7 @@
-import { ClueVariable, GAME_DATA } from "@/helpers/gameData";
+import { ClueVariable } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
+import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
+import { useStore } from "@/store/useStore";
 import { useLayoutEffect, useRef } from "react";
 import Button from "../button";
 import { gsap } from "@/helpers/gsap";
@@ -12,6 +15,8 @@ interface CluePreviewProps {
 }
 
 export default function CluePreview({obj, index, isNew, onReturn}: CluePreviewProps){
+    const { language } = useStore();
+    const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const paper = useRef<HTMLButtonElement>(null); //post it
     const ref = useRef<HTMLDivElement>(null); //container
     const returnButton = useRef<HTMLButtonElement>(null);
