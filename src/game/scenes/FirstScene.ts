@@ -26,6 +26,7 @@ export class FirstScene extends Scene
     sky: Phaser.GameObjects.Graphics;
     charactersPresentation: CharactersPresentation;
     animateCharacters: boolean;
+    startScene: boolean = false;
     private layout: FirstSceneLayout;
     private layoutDirty = false;
     private cloudsWidth = 0;
@@ -148,6 +149,8 @@ export class FirstScene extends Scene
         this.events.once('shutdown', cleanup);
         this.events.once('destroy', cleanup);
         EventBus.emit('first-scene-ready', this);
+
+        EventBus.on('loading-page-skipped', () => {this.startScene = true;})
     }
 
     update()
@@ -158,7 +161,8 @@ export class FirstScene extends Scene
             const layout = this.computeLayout();
             if (!sameFirstSceneLayout(layout, this.layout)) this.applyLayout(layout);
         }
-        if(this.animateCharacters)
+
+        if(this.animateCharacters && this.startScene)
             this.charactersPresentation.update();
     }
 

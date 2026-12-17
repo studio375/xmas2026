@@ -29,7 +29,7 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 					{/* <ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText> */}
 					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
 					<div className="flex flex-col mt-2">
-						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca una foto per cambiare annotazione.</ArcadeText>
+						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca sulla foto per cambiare annotazione</ArcadeText>
 						<ArcadeText Tag="span" addClassName="flex block flex-wrap justify-center items-center gap-x-[12px] gap-y-[4px] mt-[6px] text-xs text-black">
 							<span>Da valutare</span><span>→</span>
 							<span className="text-[#777] line-through">Escluso</span><span>→</span>

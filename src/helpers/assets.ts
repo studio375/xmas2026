@@ -23,6 +23,7 @@ export const ASSET_KEYS = {
     ufficioFront: 'ufficio-front',
     ufficioBack: 'ufficio-back',
     gingerHouse: 'ginger-house',
+    gingerHouse2: 'ginger-house-2',
 } as const;
 
 export type AssetKey = keyof typeof ASSET_KEYS;
@@ -55,4 +56,5 @@ export const ASSET_PATHS = {
     ufficioFront: '/bg-elements/ufficio-front.png',
     ufficioBack: '/bg-elements/ufficio-back.png',
     gingerHouse: '/bg-elements/ginger-house.png',
+    gingerHouse2: '/bg-elements/ginger-house-2.png',
 } as const satisfies Record<Exclude<AssetKey, 'dude'>, string>;

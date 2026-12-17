@@ -121,7 +121,7 @@ export const GAME_POSITIONS = {
             {x:0, y:0, key: 'ufficioFront', depth: 1},
             {x:3000, y:0, key: 'gingerHouse'},
             {x:4840, y:0, key: 'igloo'},
-            {x:7300, y:0, key: 'gingerHouse'},
+            {x:7300, y:0, key: 'gingerHouse2'},
             {x:9060, y:0, key: 'christmas_tree'},
             {x:11070, y:0, key: 'igloo'},
         ]

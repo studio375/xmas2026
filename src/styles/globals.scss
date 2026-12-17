@@ -287,7 +287,7 @@ body {
     min-height: 0;
     padding: clamp(12px, 2vw, 30px);
     box-shadow: -1px 2px 2px 0px #555, inset 0 0 10px 0 #555;
-    background-image: url('/assets/sughero.png');
+    background-image: url('/assets/sughero.webp');
     background-size: cover;
     background-repeat: no-repeat;
     position: relative;
@@ -583,6 +583,13 @@ body {
             background: white;
             pointer-events: none;
         }
+    }
+}
+
+@media only screen and (min-width: 2000px) {
+    .suspected-description {
+        --rule-step: 25px;
+        font-size: 12px;
     }
 }
 

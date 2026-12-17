@@ -22,6 +22,7 @@ export default function Intro() {
             setGameStep('choosePlayer');
         } });
     }
+    const {musicEnabled} = useStore();
     useEffect(() => {
         gsap.to(ref.current, { opacity: 1, duration: 0.5, delay: 0.5 });
     }, []);
@@ -34,6 +35,7 @@ export default function Intro() {
                 playsInline
                 onEnded={handleSkipIntro}
                 className="w-full h-full object-contain"
+                muted={!musicEnabled}
             />
             <Button className="!absolute safe-corner" onClick={handleSkipIntro}>Salta</Button>
         </section>

@@ -52,8 +52,8 @@ export default function ChooseGuiltyPage() {
             <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>Conferma</Button>
         </div>
         <div ref={secondSectionRef} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] p-10 flex flex-col items-center justify-center gap-5 opacity-0">
-            <ArcadeText addClassName="text-[50px] max-xl:text-l text-black text-center">La verità viene a galla</ArcadeText>
-            <ArcadeText ref={fadeText} addClassName="text-[50px] max-xl:text-l text-black text-center opacity-0">Ecco come è andata realmente...</ArcadeText>
+            <ArcadeText addClassName="text-[50px] max-xl:text-l text-black text-center">Indagine conclusa!</ArcadeText>
+            <ArcadeText ref={fadeText} addClassName="text-[50px] max-xl:text-l text-black text-center opacity-0">Ecco il filmato del giorno del rapimento…</ArcadeText>
         </div>
     </div>
 }

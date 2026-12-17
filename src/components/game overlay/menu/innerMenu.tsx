@@ -18,7 +18,7 @@ export default function InnerMenu(){
             <Button className={effectsEnabled ? '' : 'opacity-50'} onClick={() => setEffectsEnabled(!effectsEnabled)} >Effetti: {effectsEnabled ? 'On' : 'Off'}</Button>
             <FullscreenButton />
             <Button onClick={handleRestart}>Ricomincia</Button>
-            <Button autoFocus onClick={() => setMenuOpen(false)}>Chiudi</Button>
+            <Button onClick={() => setMenuOpen(false)}>Chiudi</Button>
         </div>
     </div>
 }

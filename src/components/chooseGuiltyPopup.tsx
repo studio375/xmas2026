@@ -18,7 +18,7 @@ export default function ChooseGuiltyPopup({fromSuspected=false, onClickClose = (
     const ref = useRef<HTMLDivElement>(null);
     useEffect(() => {
         if(fromSuspected || !ref.current) return;
-        gsap.to(ref.current, { opacity: 1, duration: 0.5, delay: 2 });
+        gsap.to(ref.current, { opacity: 1, duration: 1 });
     }, [fromSuspected]);
 
     return <div ref={ref} className={`absolute left-0 top-0 w-full h-full bg-[#00000080] flex justify-center items-center z-13 ${!fromSuspected ? 'opacity-0' : ''}`}>

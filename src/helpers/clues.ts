@@ -98,7 +98,7 @@ const CLUE_DATABASE: ClueVariable[] = [
     },
     {
         id: 14,
-        text: 'Vedendo gli indiziati, il testimone principale è convinto che il rapitore non indossava felpa o maglietta nera.',
+        text: 'Vedendo gli indiziati, il testimone principale è convinto che il rapitore non indossasse felpa o maglietta nera.',
         suspected: [1, 4, 5, 6, 7, 8, 9],
     },
     {
@@ -133,7 +133,7 @@ const CLUE_DATABASE: ClueVariable[] = [
     },
     {
         id: 21,
-        text: 'Un testimone ha notato un capo blu o azzurro.',
+        text: 'Un testimone ha notato un indumento blu o azzurro.',
         suspected: [2, 6, 8, 9],
     },
 
@@ -147,12 +147,12 @@ const CLUE_DATABASE: ClueVariable[] = [
     },
     {
         id: 23,
-        text: 'Il pelo rinvenuto nei pressi della slitta si tratta di un pelo di gatto.',
+        text: 'Il pelo rinvenuto nei pressi della slitta è di un pelo di gatto.',
         suspected: [2, 5, 8],
     },
     {
         id: 24,
-        text: 'Il pelo rinvenuto nei pressi della slitta si tratta di un pelo di cane.',
+        text: 'Il pelo rinvenuto nei pressi della slitta è di un pelo di cane.',
         suspected: [4, 5, 6, 7, 9],
     },
 
@@ -176,12 +176,12 @@ const CLUE_DATABASE: ClueVariable[] = [
     },
     {
         id: 28,
-        text: 'Un testimone sostiene di aver notato una macchia di caffè nei vestiti del sospettato.',
+        text: 'Un testimone sostiene di aver notato una macchia di caffè sui vestiti del sospettato.',
         suspected: [1, 2, 3, 4, 5, 7, 9],
     },
     {
         id: 29,
-        text: 'Un testimone sostiene di aver notato una macchia di the o tisana nei vestiti del sospettato.',
+        text: 'Un testimone sostiene di aver notato una macchia di the o tisana sui vestiti del sospettato.',
         suspected: [1, 4, 6, 8, 9],
     },
 

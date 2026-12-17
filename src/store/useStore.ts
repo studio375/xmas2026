@@ -50,8 +50,8 @@ const initialState: GameSession = {
    guilty: null,
    difficulty: 'medium',
    selectedGuilty: null,
-   musicEnabled: true,
-   effectsEnabled: true,
+   musicEnabled: false,
+   effectsEnabled: false,
    isSceneReady: false,
 };
 

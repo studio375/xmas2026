@@ -17,7 +17,6 @@ export default function CluePreview({obj, index, isNew, onReturn}: CluePreviewPr
     const returnButton = useRef<HTMLButtonElement>(null);
 
     useLayoutEffect(() => {
-        returnButton.current?.focus();
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             var tml = gsap.timeline();
             tml.fromTo(paper.current, {scale: 0.5, opacity: 0}, {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out',});

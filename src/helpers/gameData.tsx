@@ -194,11 +194,11 @@ export const GAME_DATA:GameData = {
 
     tutorialText: {
         title: 'Come si gioca',
-        subtitle: 'In questo gioco il detective sarai tu!',
+        subtitle: 'In questo gioco il detective sei tu!',
         text: `<ul>
-                    <li>- Leggi l’<strong>IDENTIKIT</strong> di ogni personaggio, fai attenzione ad ogni dettaglio</li>
-                    <li>- Raccogli tutti gli oggetti nascosti per svelare nuovi <strong>INDIZI</strong></li>
-                    <li>- Schiva le <strong>PALLINE</strong> e i <strong>PUPAZZI DI NEVE</strong>...sono cattivi!</li>
+                    <li>- Raccogli i <strong>BASTONCINI DI ZUCCHERO</strong> per svelare nuovi <strong>INDIZI</strong></li>
+                    <li>- Leggi l’identikit di ogni personaggio, fai attenzione ai dettagli</li>
+                    <li>- Schiva le <strong>PALLINE</strong> e i <strong>PUPAZZI DI NEVE</strong>...fanno male!</li>
                     <li>- Se perdi una <strong>VITA</strong>, raccogli 3 stelline per recuperarla</li>
                     <li>- Risolvi il mistero!</li>
                 </ul>`
@@ -207,16 +207,16 @@ export const GAME_DATA:GameData = {
     gameResultText:{
         win: {
             title: 'Hai vinto!',
-            paragraph: 'Complimenti! Il mistero è risolto!'
+            paragraph: 'Babbo Natale è salvo e il Natale pure!'
         },
         lose: {
             title: 'Hai perso!',
-            paragraph: 'Ci dispiace! Il colpevole l\'ha fatta franca.'
+            paragraph: 'Hai accusato un innocente!<br />Babbo Natale aspetta ancora… riprova!'
         }
     },
 
     clousureText: {
         title: 'Grazie per aver giocato!',
-        paragraph: 'Speriamo che risolvere questo mistero ti abbia strappato un sorriso.<br>Il team di Studio375 ti augura buone feste!'
+        paragraph: 'Speriamo che risolvere questo mistero ti abbia<br />strappato un sorriso.<br>Il team di Studio375 ti augura buone feste!'
     }
 }
