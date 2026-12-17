@@ -29,6 +29,10 @@ export default function Intro() {
     const {musicEnabled} = useStore();
     useEffect(() => {
         gsap.to(ref.current, { opacity: 1, duration: 0.5, delay: 0.5 });
+
+        if (videoRef.current && musicEnabled) {
+            videoRef.current.volume = 0.3;
+        }
     }, []);
     return (
         <section ref={ref} className="w-full h-dvh flex flex-col items-center justify-center absolute bg-black z-99 gap-4 opacity-0">

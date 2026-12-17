@@ -33,7 +33,6 @@ interface GameState extends GameSession {
    setClueIndex: (index: number) => void;
    startGame: (player: Character, guilty: Character, clues: ClueVariable[]) => void;
    restartGame: () => void;
-   resetGame: () => void;
    setSelectedGuilty: (character: Character | null) => void;
    setMusicEnabled: (enabled: boolean) => void;
    setEffectsEnabled: (enabled: boolean) => void;
@@ -85,13 +84,6 @@ export const useStore = create<GameState>()(persist((set) => ({
       effectsEnabled: state.effectsEnabled,
       language: state.language,
    })),
-   resetGame: () => set(state => ({
-      ...initialState,
-      gameStep: 'welcomePage',
-      musicEnabled: state.musicEnabled,
-      effectsEnabled: state.effectsEnabled,
-      language: state.language,
-   })),
    setGameStep: (gameStep) => set({gameStep}),
    restartGame: () => set(state => ({
       ...initialState,
@@ -107,7 +99,7 @@ export const useStore = create<GameState>()(persist((set) => ({
 }), {
    name: 'xmas2026-audio-preferences',
    partialize: (state) => ({
-      musicEnabled: state.musicEnabled,
-      effectsEnabled: state.effectsEnabled,
+      // musicEnabled: state.musicEnabled,
+      // effectsEnabled: state.effectsEnabled,
    }),
 }));

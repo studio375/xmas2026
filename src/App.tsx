@@ -17,7 +17,7 @@ import { GAME_DATA } from './helpers/it/gameData';
 import ClosurePage from './components/closurePage';
 import Tutorial from './components/intro/tutorial';
 import KeysTutorial from './components/keysTutorial';
-import { Howl } from 'howler';
+import { Howl, Howler } from 'howler';
 import SuspectedSection from './components/suspected section/suspectedSection';
 import LoadingPage from './components/intro/loadingPage';
 
@@ -25,7 +25,7 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
 {
     //  References to the PhaserGame component (game and scene are exposed)
     const phaserRef = useRef<IRefPhaserGame | null>(null);
-    const {gameStep, clues, clueIndex, setClueIndex, showComponents, setShowComponents, menuOpen, setGameStep, effectsEnabled} = useStore(useShallow(state => ({
+    const {gameStep, clues, clueIndex, setClueIndex, showComponents, setShowComponents, menuOpen, setGameStep, effectsEnabled, musicEnabled, setMusicEnabled, setEffectsEnabled} = useStore(useShallow(state => ({
         gameStep: state.gameStep,
         clues: state.clues,
         clueIndex: state.clueIndex,
@@ -35,6 +35,9 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
         menuOpen: state.menuOpen,
         setGameStep: state.setGameStep,
         effectsEnabled: state.effectsEnabled,
+        musicEnabled: state.musicEnabled,
+        setMusicEnabled: state.setMusicEnabled,
+        setEffectsEnabled: state.setEffectsEnabled,
     })));
     const [showClue, setShowClue] = useState(false);
     const boardOpenedByMenu = showComponents.includes('clues');
@@ -90,10 +93,18 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
             }, 500);
         }
         EventBus.on('escape-done', handleEscapeDone);
+
         return () => {
             EventBus.removeListener('escape-done', handleEscapeDone);
         }
     }, [gameStep]);
+
+    // Durante il video intro la musica viene abbassata a 0 (il video ha già l'audio quando la musica è abilitata)
+    useEffect(() => {
+        if (gameStep !== 'intro' || !musicEnabled) return;
+        Howler.volume(0);
+        return () => { Howler.volume(1); };
+    }, [gameStep, musicEnabled]);
 
 
     //sounds effects
@@ -158,6 +169,7 @@ function App({ orientationBlocked }: { orientationBlocked: boolean })
             EventBus.removeListener('win-game', playWinGameSound);
         }
     }, [effectsEnabled]);
+
 
     const handleCloseBoard = (openSuspects = false) => {
         const newIndex = showClue ? clueIndex + 1 : clueIndex;

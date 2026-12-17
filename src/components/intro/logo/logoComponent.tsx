@@ -71,8 +71,8 @@ export default function LogoComponent({active, onAnimationComplete}: {active: bo
             const width = height * 99.43 / 215.12;
             polishArriveY.current = base.top;
             gsap.set(externalBabbo.current, santa);
-            gsap.set(polishRef.current, { left: base.left, width, height, ...(polishLanded.current ? { top: base.top } : {}) });
-            gsap.set(polishObstacle.current, { left: base.left - 2, top: base.top - height - 2, width: width + 4, height: height + 4 });
+            gsap.set(polishRef.current, { left: base.left + 10, width, height, ...(polishLanded.current ? { top: base.top } : {}) });
+            gsap.set(polishObstacle.current, { left: base.left + 2, top: base.top - height - 2, width: width + 4, height: height + 4 });
             EventBus.emit(SCENE_OBSTACLES_CHANGED);
         };
         updatePositions();
@@ -98,18 +98,18 @@ export default function LogoComponent({active, onAnimationComplete}: {active: bo
             const j = Math.floor(Math.random() * (i + 1));
             [newRects[i], newRects[j]] = [newRects[j], newRects[i]];
         }
-        const timeline = gsap.timeline({ onComplete: () => onAnimationComplete?.() })
+        const timeline = gsap.timeline()
            .fromTo(ref.current, {scale: 0, opacity: 1}, {scale: 1, duration: 1})
            .to(newRects, { opacity: 1, duration: 0.25, stagger: 0.0015 })
            .to(stroke.current.querySelectorAll('path'), { strokeDashoffset: 0, duration: 3 }, '<0.5')
            .to(externalBabbo.current, { scale: 1, y: 0, duration: 0.5, ease: "power3.out" }, '<0.5')
            .to(externalBabbo.current, {opacity: 1, duration: 0 }, '<')
-           .to(pats, { opacity: 1, duration: 0.5 }, '<0.5')
-           .to(g, { opacity: 1, duration: 0.5 }, '<')
            .to(polishRef.current, { top: () => polishArriveY.current, opacity: 1, duration: 0.5, onComplete: () => {
                polishLanded.current = true;
                gsap.set(polishRef.current, { top: polishArriveY.current });
-           } }, '<');
+           } }, '<')
+           .to(pats, { opacity: 1, duration: 0.5, onStart: () => {onAnimationComplete?.()} }, '<0.5')
+           .to(g, { opacity: 1, duration: 0.5 }, '<');
 
         return () => { timeline.kill(); };
     }, [active, onAnimationComplete]); 

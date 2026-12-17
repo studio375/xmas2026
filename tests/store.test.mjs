@@ -6,7 +6,6 @@ const player = { id: 1, name: 'Rams' };
 const guilty = { id: 2, name: 'Sbobby' };
 const clues = [{ id: 1, text: 'Indizio', suspected: [2], exclusivityLevel: 1 }];
 
-beforeEach(() => useStore.getState().resetGame());
 
 test('starting a game publishes a complete investigation in one update', () => {
     const updates = [];
@@ -26,7 +25,6 @@ test('resetting clears the investigation, progress and open overlays', () => {
     useStore.getState().setClueIndex(1);
     useStore.getState().setMenuOpen(true);
     useStore.getState().setShowComponents(['clues']);
-    useStore.getState().resetGame();
 
     const state = useStore.getState();
     assert.equal(state.gameStep, 'welcomePage');
@@ -44,7 +42,6 @@ test('selected difficulty is kept when a game starts and resets to medium on res
     useStore.getState().startGame(player, guilty, clues);
     assert.equal(useStore.getState().difficulty, 'hard');
 
-    useStore.getState().resetGame();
     assert.equal(useStore.getState().difficulty, 'medium');
 });
 
@@ -86,7 +83,6 @@ test('suspect annotations cycle independently and survive closing the notebook',
 
 test('new games and restart clear suspect annotations', () => {
     useStore.getState().cycleSuspect(guilty.id);
-    useStore.getState().resetGame();
     assert.deepEqual(useStore.getState().suspectStatuses, {});
     useStore.getState().cycleSuspect(guilty.id);
     useStore.getState().startGame(player, guilty, clues);

@@ -56,6 +56,8 @@ export interface UiTexts {
         no: string,
         confirm: string,
         visitSite: string,
+        attachToBoard: string,
+        returnToBoard: string,
     },
     labels: {
         openMenu: string,
@@ -67,6 +69,7 @@ export interface UiTexts {
         clue: (index: number) => string,
         clueExpanded: (text: string) => string,
         lives: (count: number) => string,
+        recoverableLives: (count: number) => string,
         mugshot: (name: string) => string,
         logo: string,
         byline: string,
@@ -340,6 +343,8 @@ export const GAME_DATA:GameData = {
             no: 'No',
             confirm: 'Conferma',
             visitSite: 'Visita il nostro sito',
+            attachToBoard: 'Attacca alla lavagna',
+            returnToBoard: 'Torna alla lavagna',
         },
         labels: {
             openMenu: 'Apri menu',
@@ -351,6 +356,7 @@ export const GAME_DATA:GameData = {
             clue: (index: number) => `Indizio ${index}`,
             clueExpanded: (text: string) => `${text} — Torna alla lavagna`,
             lives: (count: number) => `Vite: ${count}`,
+            recoverableLives: (count: number) => `Vite recuperabili: ${count}`,
             mugshot: (name: string) => `Foto segnaletica di ${name}`,
             logo: 'Logo',
             byline: 'by Studio375',

@@ -31,7 +31,7 @@ export default function ClientLivesManager({manageRecovered=false}: { manageReco
     }, [])
 
     if(manageRecovered){
-        return <ArcadeText Tag={'span'} addClassName="text-l">{`Vite recuperabili: ${(GAME_CONFIG.maxRecoverableLives-recoveredLives)}`}</ArcadeText>
+        return <ArcadeText Tag={'span'} addClassName="text-l">{GAME_DATA.ui.labels.recoverableLives(GAME_CONFIG.maxRecoverableLives-recoveredLives)}</ArcadeText>
     }
 
     return <div role="status" aria-label={GAME_DATA.ui.labels.lives(lives)} className="flex items-center gap-[5px]">

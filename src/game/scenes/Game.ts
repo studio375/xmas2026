@@ -39,6 +39,7 @@ export class Game extends Scene
     coords:any;
     sky: Phaser.GameObjects.Graphics;
     isMainGame: boolean;
+    tutorialSkipped:boolean;
 
 
     constructor ()
@@ -54,6 +55,7 @@ export class Game extends Scene
             this.gameOver = false;
             this.playerHitted = false;
             this.isMainGame = data.isMainGame ?? true;
+            this.tutorialSkipped = (data.isMainGame) ? false : true;
         }
     }
 
@@ -267,6 +269,7 @@ export class Game extends Scene
         const handleCloseKeysTutorial = () => {
             this.bombManager.addBomb(true);
             this.playerController.startMove = true;
+            this.tutorialSkipped = true;
             setupJoystick();
         };
         const hideJoystick = () => this.joystick?.setVisible(false);
@@ -277,15 +280,13 @@ export class Game extends Scene
             this.gameOverFunc();
         };
         const handleChooseGuilty = () => fadeToScene(this, 'FirstScene', { animateCharacters: false });
-        // Ricomincia: si torna alla schermata iniziale, che ha la FirstScene come sfondo.
-        const handleResetGame = () => fadeToScene(this, 'FirstScene');
+
         if (this.isMainGame) {
             touch.addEventListener('change', setupJoystick);
             EventBus.once('close-keys-tutorial', handleCloseKeysTutorial);
             EventBus.on('choose-guilty', handleChooseGuilty);
         }
         EventBus.on('end-world', handleEndWorld);
-        EventBus.on('reset-game', handleResetGame);
         const cleanup = () => {
             touch.removeEventListener('change', setupJoystick);
             this.joystick?.destroy();
@@ -295,7 +296,6 @@ export class Game extends Scene
             EventBus.removeListener('close-keys-tutorial', handleCloseKeysTutorial);
             EventBus.removeListener('choose-guilty', handleChooseGuilty);
             EventBus.removeListener('end-world', handleEndWorld);
-            EventBus.removeListener('reset-game', handleResetGame);
             this.events.off('shutdown', cleanup);
             this.events.off('destroy', cleanup);
         };
@@ -308,7 +308,8 @@ export class Game extends Scene
     {
         if (!this.gameOver){
             this.playerController.update();
-            if(this.isMainGame)this.enemiesManager.update();
+            if(this.tutorialSkipped && this.isMainGame)
+                this.enemiesManager.update();
         }
     }
 

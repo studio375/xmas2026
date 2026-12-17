@@ -133,14 +133,11 @@ export class FirstScene extends Scene
             fadeToScene(this, 'Game', { selectedPlayerObject: guilty, isMainGame: false });
         };
         // Ricomincia durante la scelta del colpevole: si riparte con l'entrata dei personaggi.
-        const handleResetGame = () => fadeRestartScene(this);
         EventBus.on('change-scene', handleChangeScene);
         EventBus.on('reaveal-guilty', handleRevealGuilty);
-        EventBus.on('reset-game', handleResetGame);
         const cleanup = () => {
             EventBus.removeListener('change-scene', handleChangeScene);
             EventBus.removeListener('reaveal-guilty', handleRevealGuilty);
-            EventBus.removeListener('reset-game', handleResetGame);
             EventBus.removeListener(SCENE_OBSTACLES_CHANGED, requestLayout);
             this.scale.off(Scale.Events.RESIZE, requestLayout);
             this.events.off('shutdown', cleanup);

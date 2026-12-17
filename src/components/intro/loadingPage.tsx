@@ -9,7 +9,7 @@ import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
 import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 
 const LANGUAGE_COOKIE = 'language-choice';
-const LANGUAGE_COOKIE_MAX_AGE = 60; // 1 hour
+const LANGUAGE_COOKIE_MAX_AGE = 30; // 30 seconds
 
 const hasLanguageCookie = () => document.cookie.split('; ').some(cookie => cookie.startsWith(`${LANGUAGE_COOKIE}=`));
 const setLanguageCookie = (lang: 'it' | 'en') => {

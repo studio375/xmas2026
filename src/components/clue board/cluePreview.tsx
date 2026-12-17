@@ -38,6 +38,6 @@ export default function CluePreview({obj, index, isNew, onReturn}: CluePreviewPr
         <button type="button" ref={paper} className="clue-expanded post-it-texture relative !p-5 flex items-start justify-start" aria-label={GAME_DATA.ui.labels.clueExpanded(obj.text)} onClick={handleReturn}>
             <ArcadeText Tag="span" addClassName="text-black text-start text-s">{obj.text}</ArcadeText>
         </button>
-        <Button ref={returnButton} className="clue-return" onClick={handleReturn}>{isNew ? 'Attacca alla lavagna' : 'Torna alla lavagna'}</Button>
+        <Button ref={returnButton} className="clue-return" onClick={handleReturn}>{isNew ? GAME_DATA.ui.buttons.attachToBoard : GAME_DATA.ui.buttons.returnToBoard}</Button>
     </div>;
 }

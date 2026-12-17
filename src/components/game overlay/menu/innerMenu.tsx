@@ -9,10 +9,9 @@ import FullscreenButton from "../../fullscreenButton";
 export default function InnerMenu(){
     const { language } = useStore();
     const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
-    const {setMenuOpen, resetGame, musicEnabled, effectsEnabled, setMusicEnabled, setEffectsEnabled } = useStore();
+    const {setMenuOpen, musicEnabled, effectsEnabled, setMusicEnabled, setEffectsEnabled } = useStore();
     const handleRestart = () => {
-        EventBus.emit('reset-game');
-        resetGame();
+        window.location.reload();
     };
    
     return <div role="dialog" aria-modal="true" aria-label={GAME_DATA.ui.labels.menuDialog} className="fixed inset-0 z-10 bg-[#000000c9] pointer-events-auto flex items-center justify-center">

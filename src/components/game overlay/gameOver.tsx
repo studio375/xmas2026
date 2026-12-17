@@ -12,10 +12,8 @@ export default function GameOver(){
     const { language } = useStore();
     const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const [visible, setVisible] = useState<boolean>(false);
-    const resetGame = useStore(state => state.resetGame);
     const handleRestart = () => {
-        EventBus.emit('reset-game');
-        resetGame();
+        window.location.reload();
     };
     useEffect(() => {
         const onGameOver = () => {

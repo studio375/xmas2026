@@ -56,6 +56,8 @@ export interface UiTexts {
         no: string,
         confirm: string,
         visitSite: string,
+        attachToBoard: string,
+        returnToBoard: string,
     },
     labels: {
         openMenu: string,
@@ -67,6 +69,7 @@ export interface UiTexts {
         clue: (index: number) => string,
         clueExpanded: (text: string) => string,
         lives: (count: number) => string,
+        recoverableLives: (count: number) => string,
         mugshot: (name: string) => string,
         logo: string,
         byline: string,
@@ -340,6 +343,8 @@ export const GAME_DATA:GameData = {
             no: 'No',
             confirm: 'Confirm',
             visitSite: 'Visit our website',
+            attachToBoard: 'Pin to the board',
+            returnToBoard: 'Back to the board',
         },
         labels: {
             openMenu: 'Open menu',
@@ -351,6 +356,7 @@ export const GAME_DATA:GameData = {
             clue: (index: number) => `Clue ${index}`,
             clueExpanded: (text: string) => `${text} — Back to the board`,
             lives: (count: number) => `Lives: ${count}`,
+            recoverableLives: (count: number) => `Recoverable lives: ${count}`,
             mugshot: (name: string) => `Mugshot of ${name}`,
             logo: 'Logo',
             byline: 'by Studio375',
