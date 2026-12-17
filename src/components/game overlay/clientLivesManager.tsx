@@ -3,6 +3,7 @@ import { GAME_CONFIG } from "@/helpers/gameConfig";
 import { EventBus } from "@/game/EventBus";
 import { ASSET_PATHS } from "@/helpers/assets";
 import ArcadeText from "../arcadeText";
+import { GAME_DATA } from "@/helpers/gameData";
 
 export default function ClientLivesManager({manageRecovered=false}: { manageRecovered?: boolean }){
     const [lives, setLives] = useState<number>(GAME_CONFIG.initialLives);
@@ -29,7 +30,7 @@ export default function ClientLivesManager({manageRecovered=false}: { manageReco
         return <ArcadeText Tag={'span'} addClassName="text-l">{`Vite recuperabili: ${(GAME_CONFIG.maxRecoverableLives-recoveredLives)}`}</ArcadeText>
     }
 
-    return <div role="status" aria-label={`Vite: ${lives}`} className="flex items-center gap-[5px]">
+    return <div role="status" aria-label={GAME_DATA.ui.labels.lives(lives)} className="flex items-center gap-[5px]">
         {
             Array.from({ length: Math.max(GAME_CONFIG.initialLives, lives) }).map((_, index) => {
                 const lifeNumber = index + 1;

@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import CluePreview from "./cluePreview";
 import Button from "../button";
 import ChooseGuiltyPopup from "../chooseGuiltyPopup";
+import { GAME_DATA } from "@/helpers/gameData";
 import { gsap } from "@/helpers/gsap";
 
 interface ClueBoardProps {
@@ -39,9 +40,9 @@ export default function ClueBoard({handleClickButton, handleGoToSuspects, opened
         {shouldChooseGuilty && openPopUp && <ChooseGuiltyPopup />}
         {expandedIndex !== null && <CluePreview obj={clues[expandedIndex]} index={expandedIndex} isNew={hasNewClue && !attached} onReturn={returnToBoard} />}
         <div ref={actionsRef} className={`board-actions absolute bottom-[8dvh] left-1/2 -translate-x-1/2 flex items-center justify-center w-full gap-3 ${!openedByMenu ? 'opacity-0' : ''}`}>
-            {!shouldChooseGuilty && <Button onClick={handleGoToSuspects}>Vai ai sospettati</Button>}
-            {openedByMenu && <Button type="button" tabIndex={expandedIndex === null ? 0 : -1} onClick={handleClickButton} className="cursor-pointer">Continua la ricerca</Button>}
-            {shouldChooseGuilty && <Button onClick={() => setOpenPopUp(true)}>Avanti</Button>}
+            {!shouldChooseGuilty && <Button onClick={handleGoToSuspects}>{GAME_DATA.ui.buttons.goToSuspects}</Button>}
+            {openedByMenu && <Button type="button" tabIndex={expandedIndex === null ? 0 : -1} onClick={handleClickButton} className="cursor-pointer">{GAME_DATA.ui.buttons.continueSearch}</Button>}
+            {shouldChooseGuilty && <Button onClick={() => setOpenPopUp(true)}>{GAME_DATA.ui.buttons.next}</Button>}
         </div>
     </div>
 }

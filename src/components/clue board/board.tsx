@@ -1,4 +1,4 @@
-import type { ClueVariable } from "@/helpers/gameData";
+import { ClueVariable, GAME_DATA } from "@/helpers/gameData";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/helpers/gsap";
 import { useStore } from "@/store/useStore";
@@ -129,7 +129,7 @@ export default function Board({ clues, visibleCount, onSelect }: BoardProps) {
                     const alreadyVisible = index < clueIndex;
                     return (
                         <div onClick={() => onSelect(index)} className={`w-full max-w-[300px] min-h-[clamp(92px,12dvh,150px)] post-it-texture text-[15px]/[18px] !pt-5 cursor-zoom-in ${alreadyVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`} key={index} ref={(element: HTMLDivElement | null) => { if (element) postIt.current[index] = element; }} >
-                            <Image src="/assets/pin.png" className={`absolute ${alreadyVisible ? "opacity-100" : "opacity-0"} top-0 left-1/2 -translate-x-1/2 w-4 h-auto`} alt="pin" width={24} height={24} />
+                            <Image src="/assets/pin.png" className={`absolute ${alreadyVisible ? "opacity-100" : "opacity-0"} top-0 left-1/2 -translate-x-1/2 w-4 h-auto`} alt={GAME_DATA.ui.labels.pin} width={24} height={24} />
                             <ArcadeText addClassName="text-[12px]/[15px]" Tag="span">
                                 {clue?.text}
                             </ArcadeText>

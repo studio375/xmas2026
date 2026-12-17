@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ArcadeText from "./arcadeText";
+import { GAME_DATA } from "@/helpers/gameData";
 
 export default function CountDown({count, setCount}:any) {
     useEffect(() => {
@@ -10,7 +11,7 @@ export default function CountDown({count, setCount}:any) {
     }, [count]);
     return (
         <div className="fixed z-20 flex flex-col items-center justify-center gap-5 bg-[#000000aa] inset-0" role="status" aria-live="assertive" aria-atomic="true">
-            <ArcadeText addClassName="text-white text-[20px]/[25px] font-press" Tag="span">La partita riprende tra</ArcadeText>
+            <ArcadeText addClassName="text-white text-[20px]/[25px] font-press" Tag="span">{GAME_DATA.ui.countdown.resumeIn}</ArcadeText>
             <ArcadeText addClassName="text-white text-[50px]/[55px] font-press" Tag="span">{count}</ArcadeText>
         </div>
     );  

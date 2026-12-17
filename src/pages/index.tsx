@@ -2,6 +2,7 @@ import Head from "next/head";
 import dynamic from "next/dynamic";
 import { Press_Start_2P } from 'next/font/google';
 import { useSyncExternalStore } from 'react';
+import { GAME_DATA } from '@/helpers/gameData';
 
 const press_start = Press_Start_2P({
     weight: '400',
@@ -23,8 +24,8 @@ export default function Home() {
     return (
         <>
             <Head>
-                <title>Xmas 2026</title>
-                <meta name="description" content="Scegli il tuo personaggio, raccogli gli indizi e scopri il colpevole." />
+                <title>{GAME_DATA.ui.site.pageTitle}</title>
+                <meta name="description" content={GAME_DATA.ui.site.pageDescription} />
                 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
                 <link rel="icon" href="/favicon.png" />
             </Head>
@@ -33,8 +34,8 @@ export default function Home() {
                     <AppWithoutSSR orientationBlocked={blocked} />
                 </div>
                 <aside className="orientation-screen font-press">
-                    <h1>Ruota il dispositivo</h1>
-                    <p>Per giocare, tienilo in orizzontale.</p>
+                    <h1>{GAME_DATA.ui.site.rotateTitle}</h1>
+                    <p>{GAME_DATA.ui.site.rotateText}</p>
                 </aside>
             </main>
         </>

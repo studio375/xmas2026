@@ -48,12 +48,12 @@ export default function EntryPage({ active }: { active: boolean }) {
     return (
         <div ref={ref} inert={!active} className="classic-bg w-full h-dvh flex flex-col items-center justify-center absolute z-101 gap-4">
             <div className="flex flex-col items-center justify-start pt-15 max-xl:pt-[14dvh] w-full h-full">
-                <Image {...sceneObstacleProps} onLoad={notifySceneObstacles} className="w-130 2xl:w-79 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt="Logo" />
+                <Image {...sceneObstacleProps} onLoad={notifySceneObstacles} className="w-130 2xl:w-79 h-auto max-w-[85vw] max-h-[45dvh] object-contain opacity-0" ref={titleRef} src="/assets/logo.svg" width={936} height={432} alt={GAME_DATA.ui.labels.logo} />
                 <div {...sceneObstacleProps} className="flex justify-center items-center flex-col mt-[15px] opacity-0 gap-3" ref={subtitleRef}>
-                    <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black max-l:text-[12px] block px-6">by Studio375</ArcadeText>
+                    <ArcadeText Tag="h2" addClassName="text-xxs text-center text-black max-l:text-[12px] block px-6">{GAME_DATA.ui.labels.byline}</ArcadeText>
                 </div>
                 <div {...sceneObstacleProps} className="mt-11 max-xl:mt-[7dvh] flex items-start justify-center gap-2 opacity-0" ref={buttonRef}>
-                    <Button onClick={handleStart}>Gioca</Button>
+                    <Button onClick={handleStart}>{GAME_DATA.ui.buttons.start}</Button>
                     <FullscreenButton />
                 </div>
             </div>

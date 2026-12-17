@@ -27,13 +27,13 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 				
                 <header className="suspected-heading px-4 mb-auto">
 					{/* <ArcadeText Tag="span" addClassName="text-xxs text-black">Archivio investigativo</ArcadeText> */}
-					<ArcadeText Tag="h2" addClassName="text-m text-black">Fascicoli dei sospettati</ArcadeText>
+					<ArcadeText Tag="h2" addClassName="text-m text-black">{GAME_DATA.ui.suspected.title}</ArcadeText>
 					<div className="flex flex-col mt-2">
-						<ArcadeText Tag="span" addClassName="text-xs text-black">Clicca sulla foto per cambiare annotazione</ArcadeText>
+						<ArcadeText Tag="span" addClassName="text-xs text-black">{GAME_DATA.ui.suspected.hint}</ArcadeText>
 						<ArcadeText Tag="span" addClassName="flex block flex-wrap justify-center items-center gap-x-[12px] gap-y-[4px] mt-[6px] text-xs text-black">
-							<span>Da valutare</span><span>→</span>
-							<span className="text-[#777] line-through">Escluso</span><span>→</span>
-							<span className="text-[var(--red)] border-[2px] border-solid border-[var(--red)] rounded-[50%] p-[8px] rotate-[-4deg]">Sospettato</span>
+							<span>{GAME_DATA.ui.suspected.statusPending}</span><span>→</span>
+							<span className="text-[#777] line-through">{GAME_DATA.ui.suspected.statusExcluded}</span><span>→</span>
+							<span className="text-[var(--red)] border-[2px] border-solid border-[var(--red)] rounded-[50%] p-[8px] rotate-[-4deg]">{GAME_DATA.ui.suspected.statusSuspect}</span>
 						</ArcadeText>
 					</div>
 					
@@ -66,9 +66,9 @@ export default function SuspectedSection({ onClose, handleOpenClueBoard }: { onC
 					</Swiper>
 				</div>
 				<div className="flex flex-wrap items-center gap-3 max-m:gap-2 w-full justify-center mt-auto px-1">
-					<Button type="button" onClick={handleOpenClueBoard}>Bacheca indizi</Button>
-					<Button onClick={() => setPopUpOpen(true)}>Ho capito chi è stato!</Button>
-					<Button type="button" onClick={onClose}>Continua la ricerca</Button>
+					<Button type="button" onClick={handleOpenClueBoard}>{GAME_DATA.ui.buttons.clueBoard}</Button>
+					<Button onClick={() => setPopUpOpen(true)}>{GAME_DATA.ui.buttons.solvedMystery}</Button>
+					<Button type="button" onClick={onClose}>{GAME_DATA.ui.buttons.continueSearch}</Button>
 				</div>
 				<span className="sr-only" role="status">{announcement}</span>
 			</div>

@@ -1,4 +1,4 @@
-import type { ClueVariable } from "@/helpers/gameData";
+import { ClueVariable, GAME_DATA } from "@/helpers/gameData";
 import { useLayoutEffect, useRef } from "react";
 import Button from "../button";
 import { gsap } from "@/helpers/gsap";
@@ -28,9 +28,9 @@ export default function CluePreview({obj, index, isNew, onReturn}: CluePreviewPr
         gsap.to(ref.current, {opacity: 0, duration: 0.5, onComplete: onReturn });
     };
 
-    return <div role="dialog" aria-modal="true" aria-label={`Indizio ${index + 1}`} className="clue-preview" ref={ref}>
-        <button type="button" className="clue-preview-backdrop" tabIndex={-1} aria-label="Torna alla lavagna" onClick={handleReturn} />
-        <button type="button" ref={paper} className="clue-expanded post-it-texture relative !p-5 flex items-start justify-start" aria-label={`${obj.text} — Torna alla lavagna`} onClick={handleReturn}>
+    return <div role="dialog" aria-modal="true" aria-label={GAME_DATA.ui.labels.clue(index + 1)} className="clue-preview" ref={ref}>
+        <button type="button" className="clue-preview-backdrop" tabIndex={-1} aria-label={GAME_DATA.ui.labels.backToBoard} onClick={handleReturn} />
+        <button type="button" ref={paper} className="clue-expanded post-it-texture relative !p-5 flex items-start justify-start" aria-label={GAME_DATA.ui.labels.clueExpanded(obj.text)} onClick={handleReturn}>
             <ArcadeText Tag="span" addClassName="text-black text-start text-s">{obj.text}</ArcadeText>
         </button>
         <Button ref={returnButton} className="clue-return" onClick={handleReturn}>{isNew ? 'Attacca alla lavagna' : 'Torna alla lavagna'}</Button>

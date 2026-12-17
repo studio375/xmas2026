@@ -1,4 +1,4 @@
-import { Character } from "@/helpers/gameData";
+import { Character, GAME_DATA } from "@/helpers/gameData";
 import Image from "next/image";
 import parse from "html-react-parser";
 import ArcadeText from "../arcadeText";
@@ -11,9 +11,9 @@ interface FileProps {
 }
 
 export const SUSPECT_STATUS_LABELS: Record<SuspectStatus, string> = {
-    neutral: "Neutro",
-    excluded: "Escluso",
-    suspected: "Sospettato",
+    neutral: GAME_DATA.ui.suspected.statusNeutral,
+    excluded: GAME_DATA.ui.suspected.statusExcluded,
+    suspected: GAME_DATA.ui.suspected.statusSuspect,
 };
 
 
@@ -21,7 +21,7 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
     return <article className="suspected-file relative flex max-l:flex-col max-l:max-w-[680px] mx-auto l:max-xl:h-[46dvh] xl:min-h-[45vh] w-full my-1.5 rounded-[5px]">
         <div className="suspected-file-identity w-1/2 max-l:w-full max-l:py-3 flex flex-col items-center justify-center gap-[25px] relative overflow-hidden">
             <button className={`polaroid cursor-pointer relative w-22 is-${status}`} onClick={onStatusChange}>
-                <Image src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} width={355} height={413} alt={`Foto segnaletica di ${character.name}`} draggable={false} />
+                <Image src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} width={355} height={413} alt={GAME_DATA.ui.labels.mugshot(character.name)} draggable={false} />
                 <svg className="suspected-circle" viewBox="0 0 100 100" aria-hidden="true">
                     <path d="M 75,12 C 40,-2 3,21 7,53 C 10,91 69,99 89,70 C 111,36 82,5 49,9" />
                 </svg>
@@ -36,7 +36,7 @@ export default function SingleFile({ character, status, onStatusChange }: FilePr
         <div className="suspected-file-paper w-1/2 max-l:w-full py-[35px] pt-[3px] px-[30px]">
             <div className="suspected-notes">
                 <ArcadeText Tag="span" addClassName="absolute text-xs top-[15px] w-full text-center left-1/2 -translate-x-1/2 block"><strong>{character.role}</strong></ArcadeText>
-                <ArcadeText Tag="div" addClassName="suspected-description">{character.description ? parse(character.description) : "Nessuna nota disponibile."}</ArcadeText>
+                <ArcadeText Tag="div" addClassName="suspected-description">{character.description ? parse(character.description) : GAME_DATA.ui.suspected.noNotes}</ArcadeText>
             </div>
         </div>
     </article>

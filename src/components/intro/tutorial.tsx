@@ -26,7 +26,7 @@ export default function Tutorial() {
                 <ArcadeText addClassName="text-xl uppercase">{tutorialText.title}</ArcadeText>
                 <ArcadeText addClassName="text-m text-start underline s:whitespace-nowrap">{tutorialText.subtitle}</ArcadeText>
                 <ArcadeText addClassName="text-s mt-3 [&_strong]:text-[#D3121B] [&_li]:text-start [&_li:not(:last-child)]:mb-2">{tutorialText.text}</ArcadeText>
-                <Button onClick={handleClick}>Inizia</Button>
+                <Button onClick={handleClick}>{GAME_DATA.ui.buttons.beginTutorial}</Button>
             </div>
         </div>
     );

@@ -20,8 +20,8 @@ export default function ClosurePage(){
             <ArcadeText addClassName="text-xl text-black" Tag="h2">{text.title}</ArcadeText>
             <ArcadeText Tag="span" addClassName="text-m text-black">{text.paragraph}</ArcadeText>
             <div className="flex items-center justify-center gap-2">
-                <Button onClick={handleRestart}>Ricomincia</Button>
-                <Button><Link href="https://375.studio" target="_blank">Visita il nostro sito</Link></Button>
+                <Button onClick={handleRestart}>{GAME_DATA.ui.buttons.restart}</Button>
+                <Button><Link href="https://375.studio" target="_blank">{GAME_DATA.ui.buttons.visitSite}</Link></Button>
             </div>
         </div> 
     </div>

@@ -2,6 +2,7 @@ import { gsap } from "@/helpers/gsap";
 import { useRef } from "react";
 import Button from "./button";
 import Image from "next/image";
+import { GAME_DATA } from "@/helpers/gameData";
 
 export default function KeysTutorial({ onClick, ready, visible }: { onClick: () => void, ready: boolean, visible: boolean }) {
     const ref = useRef<HTMLDivElement | null>(null);
@@ -12,9 +13,11 @@ export default function KeysTutorial({ onClick, ready, visible }: { onClick: () 
     };
     return (
         <div ref={ref} className={`bg-[#000000cc] flex flex-col gap-3 justify-center items-center absolute w-full h-full z-9999 ${visible ? '' : 'hidden'}`}>
-            <Image src="/assets/overlay-elements/comandi-pc.png" alt="Keys Tutorial" className="keyboard-guide w-1/2 h-auto max-h-[68dvh] object-contain" width={400} height={300} />
-            <p className="touch-guide font-press text-center text-s">Muovi il joystick a sinistra o a destra.<br />Spingi in alto per saltare, anche in diagonale.<br />Spingi in basso in aria per scendere.</p>
-            <Button onClick={handleClick} disabled={!ready}>Ho capito</Button>
+            <Image src="/assets/overlay-elements/comandi-pc.png" alt={GAME_DATA.ui.labels.keysGuide} className="keyboard-guide w-1/2 h-auto max-h-[68dvh] object-contain" width={400} height={300} />
+            <p className="touch-guide font-press text-center text-s">
+                {GAME_DATA.ui.keysTutorial.touchGuide.map(line => <span key={line} className="block">{line}</span>)}
+            </p>
+            <Button onClick={handleClick} disabled={!ready}>{GAME_DATA.ui.buttons.understood}</Button>
         </div>
     );
 }

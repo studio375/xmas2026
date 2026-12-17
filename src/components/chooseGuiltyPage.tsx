@@ -37,7 +37,7 @@ export default function ChooseGuiltyPage() {
     }
     return <div ref={ref} className="absolute top-0 left-0 w-full h-full ">
         <div ref={firstSectionRef} className="classic-window flex flex-col items-center justify-between px-15 py-5 max-xl:px-4 max-xl:py-2 max-xl:gap-1 absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] z-10">
-            <ArcadeText addClassName="text-black text-m">Chi è il colpevole?</ArcadeText>
+            <ArcadeText addClassName="text-black text-m">{GAME_DATA.ui.chooseGuilty.title}</ArcadeText>
             <div className="accusation-grid flex flex-wrap justify-center gap-x-15 gap-y-3">
                 {characters.map(character => (
                     <div key={character.id} className={`w-[calc((100%-450px)/4)] flex items-center justify-center relative cursor-pointer shadow-[1px_1px_20px_0px_#00000021]`} onClick={() => handleClickCharacted(character)}>
@@ -49,11 +49,11 @@ export default function ChooseGuiltyPage() {
                     </div>
                 ))}
             </div>
-            <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>Conferma</Button>
+            <Button onClick={handleConfirm} className={`${selectedGuilty ? '' : 'opacity-50 pointer-events-none'}`}>{GAME_DATA.ui.buttons.confirm}</Button>
         </div>
         <div ref={secondSectionRef} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 -translate-x-1/2 w-[80%] h-[80%] p-10 flex flex-col items-center justify-center gap-5 opacity-0">
-            <ArcadeText addClassName="text-[50px] max-xl:text-l text-black text-center">Indagine conclusa!</ArcadeText>
-            <ArcadeText ref={fadeText} addClassName="text-[50px] max-xl:text-l text-black text-center opacity-0">Ecco il filmato del giorno del rapimento…</ArcadeText>
+            <ArcadeText addClassName="text-[50px] max-xl:text-l text-black text-center">{GAME_DATA.ui.chooseGuilty.concluded}</ArcadeText>
+            <ArcadeText ref={fadeText} addClassName="text-[50px] max-xl:text-l text-black text-center opacity-0">{GAME_DATA.ui.chooseGuilty.footage}</ArcadeText>
         </div>
     </div>
 }

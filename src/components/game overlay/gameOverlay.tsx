@@ -8,6 +8,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useEffect, useRef } from "react";
 import { gsap } from "@/helpers/gsap";
 import Image from "next/image";
+import { GAME_DATA } from "@/helpers/gameData";
 
 export default function GameOverlay(){
     const {gameStep} = useStore(useShallow(state => ({
@@ -40,7 +41,7 @@ export default function GameOverlay(){
                 // Browsers need not synthesize a click for a second finger.
                 if (event.pointerType === 'touch' && !event.isPrimary) setShowComponents(['clues']);
             }}
-            src="/assets/overlay-elements/taccuino.svg" className="absolute safe-corner w-7 min-w-[42px] h-auto cursor-pointer opacity-0" width={120} height={80} alt="Taccuino" />
+            src="/assets/overlay-elements/taccuino.svg" className="absolute safe-corner w-7 min-w-[42px] h-auto cursor-pointer opacity-0" width={120} height={80} alt={GAME_DATA.ui.labels.notebook} />
         <GameOver />
     </>
 }

@@ -28,6 +28,94 @@ interface GameResultTextValue {
     paragraph: string
 }
 
+export interface UiTexts {
+    site: {
+        pageTitle: string,
+        pageDescription: string,
+        rotateTitle: string,
+        rotateText: string,
+        backgroundAlt: string,
+    },
+    buttons: {
+        start: string,
+        skipIntro: string,
+        beginTutorial: string,
+        next: string,
+        restart: string,
+        retry: string,
+        close: string,
+        closePopup: string,
+        continueSearch: string,
+        goToSuspects: string,
+        goToChoice: string,
+        clueBoard: string,
+        solvedMystery: string,
+        startGame: string,
+        understood: string,
+        yes: string,
+        no: string,
+        confirm: string,
+        visitSite: string,
+    },
+    labels: {
+        openMenu: string,
+        menuDialog: string,
+        menuTitle: string,
+        gameOverDialog: string,
+        gameOverTitle: string,
+        backToBoard: string,
+        clue: (index: number) => string,
+        clueExpanded: (text: string) => string,
+        lives: (count: number) => string,
+        mugshot: (name: string) => string,
+        logo: string,
+        byline: string,
+        notebook: string,
+        pin: string,
+        keysGuide: string,
+    },
+    loading: {
+        title: string,
+        ready: string,
+        askAudioLine1: string,
+        askAudioLine2: string,
+    },
+    countdown: {
+        resumeIn: string,
+    },
+    keysTutorial: {
+        touchGuide: string[],
+    },
+    choosePlayer: {
+        loadError: string,
+        loadingPortraits: string,
+    },
+    chooseGuilty: {
+        title: string,
+        concluded: string,
+        footage: string,
+    },
+    suspected: {
+        title: string,
+        hint: string,
+        statusPending: string,
+        statusNeutral: string,
+        statusExcluded: string,
+        statusSuspect: string,
+        noNotes: string,
+    },
+    guiltyPopup: {
+        askSure: string,
+        allCluesFound: string,
+    },
+    menu: {
+        music: string,
+        effects: string,
+        on: string,
+        off: string,
+    },
+}
+
 interface GameData{
     characters:Character[],
     clues: ClueVariable[],
@@ -40,7 +128,8 @@ interface GameData{
     clousureText: {
         title: string,
         paragraph: string
-    }
+    },
+    ui: UiTexts,
 }
 
 export const GAME_DATA:GameData = {
@@ -218,5 +307,97 @@ export const GAME_DATA:GameData = {
     clousureText: {
         title: 'Grazie per aver giocato!',
         paragraph: 'Speriamo che risolvere questo mistero ti abbia<br />strappato un sorriso.<br>Il team di Studio375 ti augura buone feste!'
-    }
+    },
+
+    ui: {
+        site: {
+            pageTitle: 'Xmas 2026',
+            pageDescription: 'Scegli il tuo personaggio, raccogli gli indizi e scopri il colpevole.',
+            rotateTitle: 'Ruota il dispositivo',
+            rotateText: 'Per giocare, tienilo in orizzontale.',
+            backgroundAlt: 'Sfondo',
+        },
+        buttons: {
+            start: 'Gioca',
+            skipIntro: 'Salta',
+            beginTutorial: 'Inizia',
+            next: 'Avanti',
+            restart: 'Ricomincia',
+            retry: 'Riprova',
+            close: 'Chiudi',
+            closePopup: 'x',
+            continueSearch: 'Continua la ricerca',
+            goToSuspects: 'Vai ai sospettati',
+            goToChoice: 'Vai alla scelta',
+            clueBoard: 'Bacheca indizi',
+            solvedMystery: 'Ho capito chi è stato!',
+            startGame: 'Start Game',
+            understood: 'Ho capito',
+            yes: 'Si',
+            no: 'No',
+            confirm: 'Conferma',
+            visitSite: 'Visita il nostro sito',
+        },
+        labels: {
+            openMenu: 'Apri menu',
+            menuDialog: 'Menu di gioco',
+            menuTitle: 'Menu',
+            gameOverDialog: 'Partita terminata',
+            gameOverTitle: 'Game Over',
+            backToBoard: 'Torna alla lavagna',
+            clue: (index: number) => `Indizio ${index}`,
+            clueExpanded: (text: string) => `${text} — Torna alla lavagna`,
+            lives: (count: number) => `Vite: ${count}`,
+            mugshot: (name: string) => `Foto segnaletica di ${name}`,
+            logo: 'Logo',
+            byline: 'by Studio375',
+            notebook: 'Taccuino',
+            pin: 'pin',
+            keysGuide: 'Keys Tutorial',
+        },
+        loading: {
+            title: 'Loading',
+            ready: 'È tutto pronto!',
+            askAudioLine1: 'Vuoi caricare l’esperienza',
+            askAudioLine2: 'con audio? (consigliato)',
+        },
+        countdown: {
+            resumeIn: 'La partita riprende tra',
+        },
+        keysTutorial: {
+            touchGuide: [
+                'Muovi il joystick a sinistra o a destra.',
+                'Spingi in alto per saltare, anche in diagonale.',
+                'Spingi in basso in aria per scendere.',
+            ],
+        },
+        choosePlayer: {
+            loadError: 'Impossibile caricare i ritratti dei personaggi.',
+            loadingPortraits: 'Caricamento personaggi…',
+        },
+        chooseGuilty: {
+            title: 'Chi è il colpevole?',
+            concluded: 'Indagine conclusa!',
+            footage: 'Ecco il filmato del giorno del rapimento…',
+        },
+        suspected: {
+            title: 'Fascicoli dei sospettati',
+            hint: 'Clicca sulla foto per cambiare annotazione',
+            statusPending: 'Da valutare',
+            statusNeutral: 'Neutro',
+            statusExcluded: 'Escluso',
+            statusSuspect: 'Sospettato',
+            noNotes: 'Nessuna nota disponibile.',
+        },
+        guiltyPopup: {
+            askSure: 'Sei sicuro di chi sia il colpevole?',
+            allCluesFound: 'Hai ottenuto tutti gli indizi! È il momento di scegliere il colpevole.',
+        },
+        menu: {
+            music: 'Musica',
+            effects: 'Effetti',
+            on: 'On',
+            off: 'Off',
+        },
+    },
 }

@@ -34,7 +34,7 @@ export default function GameResult() {
             <div ref={refPopup} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 w-[50vw] max-xl:w-[76vw] p-3 flex flex-col items-center gap-2 opacity-0">
                 <ArcadeText addClassName="text-black text-[50px] max-xl:text-xl text-center" Tag="span">{popupText.title}</ArcadeText>
                 <ArcadeText addClassName="text-black text-[30px] max-xl:text-m text-center" Tag="span">{popupText.paragraph}</ArcadeText>
-                <Button onClick={handleButtonClick}>Avanti</Button>
+                <Button onClick={handleButtonClick}>{GAME_DATA.ui.buttons.next}</Button>
             </div>
         </div>
     );

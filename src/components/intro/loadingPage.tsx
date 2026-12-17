@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import ArcadeText from "../arcadeText";
 import Button from "../button";
 import { EventBus } from "@/game/EventBus";
+import { GAME_DATA } from "@/helpers/gameData";
 
 export default function LoadingPage() {
     const {isSceneReady, setGameStep, setMusicEnabled, setEffectsEnabled} = useStore();
@@ -39,15 +40,15 @@ export default function LoadingPage() {
     return (
         <div ref={ref} className="absolute z-110 w-full h-full bg-black flex items-center justify-center">
             <div className="flex flex-col items-center justify-center">
-                <ArcadeText addClassName="text-xl">Loading</ArcadeText>
+                <ArcadeText addClassName="text-xl">{GAME_DATA.ui.loading.title}</ArcadeText>
                 <ArcadeText addClassName="text-xl [&_span]:opacity-0" ref={pointsRef}><span>.</span><span>.</span><span>.</span></ArcadeText>
             </div>
             <div ref={popupRef} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 classic-window p-5 flex flex-col items-center opacity-0">
-                <ArcadeText addClassName="text-l text-black text-center">È tutto pronto!</ArcadeText>
-                <ArcadeText addClassName="text-s text-black text-center mt-3">Vuoi caricare l&apos;esperienza<br></br>con audio? (consigliato)</ArcadeText>
+                <ArcadeText addClassName="text-l text-black text-center">{GAME_DATA.ui.loading.ready}</ArcadeText>
+                <ArcadeText addClassName="text-s text-black text-center mt-3">{GAME_DATA.ui.loading.askAudioLine1}<br></br>{GAME_DATA.ui.loading.askAudioLine2}</ArcadeText>
                 <div className="flex items-center justify-center gap-3 mt-3">
-                    <Button onClick={() => handleClickButton(true)}>Si</Button>
-                    <Button onClick={() => handleClickButton(false)}>No</Button>
+                    <Button onClick={() => handleClickButton(true)}>{GAME_DATA.ui.buttons.yes}</Button>
+                    <Button onClick={() => handleClickButton(false)}>{GAME_DATA.ui.buttons.no}</Button>
                 </div>
             </div>
         </div>

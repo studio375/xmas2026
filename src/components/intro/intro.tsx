@@ -2,6 +2,7 @@ import gsap from "gsap";
 import Button from "../button";
 import { useRef, useEffect, useState, useSyncExternalStore } from "react";
 import { useStore } from "@/store/useStore";
+import { GAME_DATA } from "@/helpers/gameData";
 
 const subscribeToResize = (callback: () => void) => {
     window.addEventListener('resize', callback);
@@ -37,7 +38,7 @@ export default function Intro() {
                 className="w-full h-full object-contain"
                 muted={!musicEnabled}
             />
-            <Button className="!absolute safe-corner" onClick={handleSkipIntro}>Salta</Button>
+            <Button className="!absolute safe-corner" onClick={handleSkipIntro}>{GAME_DATA.ui.buttons.skipIntro}</Button>
         </section>
     );
 }

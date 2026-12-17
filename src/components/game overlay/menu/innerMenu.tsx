@@ -1,4 +1,5 @@
 import { EventBus } from "@/game/EventBus";
+import { GAME_DATA } from "@/helpers/gameData";
 import { useStore } from "@/store/useStore";
 import ArcadeText from "../../arcadeText";
 import Button from "../../button";
@@ -11,14 +12,14 @@ export default function InnerMenu(){
         resetGame();
     };
    
-    return <div role="dialog" aria-modal="true" aria-label="Menu di gioco" className="fixed inset-0 z-10 bg-[#000000c9] pointer-events-auto flex items-center justify-center">
+    return <div role="dialog" aria-modal="true" aria-label={GAME_DATA.ui.labels.menuDialog} className="fixed inset-0 z-10 bg-[#000000c9] pointer-events-auto flex items-center justify-center">
         <div className="flex flex-col items-center justify-start gap-3 classic-window w-auto px-10 py-7 max-m:py-3">
-            <ArcadeText addClassName="text-[35px] max-xl:text-l text-black">Menu</ArcadeText>
-            <Button className={musicEnabled ? '' : 'opacity-50'} onClick={() => setMusicEnabled(!musicEnabled)}>Musica: {musicEnabled ? 'On' : 'Off'}</Button>
-            <Button className={effectsEnabled ? '' : 'opacity-50'} onClick={() => setEffectsEnabled(!effectsEnabled)} >Effetti: {effectsEnabled ? 'On' : 'Off'}</Button>
+            <ArcadeText addClassName="text-[35px] max-xl:text-l text-black">{GAME_DATA.ui.labels.menuTitle}</ArcadeText>
+            <Button className={musicEnabled ? '' : 'opacity-50'} onClick={() => setMusicEnabled(!musicEnabled)}>{GAME_DATA.ui.menu.music}: {musicEnabled ? GAME_DATA.ui.menu.on : GAME_DATA.ui.menu.off}</Button>
+            <Button className={effectsEnabled ? '' : 'opacity-50'} onClick={() => setEffectsEnabled(!effectsEnabled)} >{GAME_DATA.ui.menu.effects}: {effectsEnabled ? GAME_DATA.ui.menu.on : GAME_DATA.ui.menu.off}</Button>
             <FullscreenButton />
-            <Button onClick={handleRestart}>Ricomincia</Button>
-            <Button onClick={() => setMenuOpen(false)}>Chiudi</Button>
+            <Button onClick={handleRestart}>{GAME_DATA.ui.buttons.restart}</Button>
+            <Button onClick={() => setMenuOpen(false)}>{GAME_DATA.ui.buttons.close}</Button>
         </div>
     </div>
 }

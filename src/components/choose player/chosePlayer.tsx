@@ -63,19 +63,19 @@ export default function ChoosePlayer(){
             {
                 step === 0 ? <>
                     {loadedPortraits === 'error' ? <>
-                        <p role="alert" className="font-press text-s text-black text-center">Impossibile caricare i ritratti dei personaggi.</p>
-                        <Button onClick={() => setLoadedPortraits(new Set())}>Riprova</Button>
+                        <p role="alert" className="font-press text-s text-black text-center">{GAME_DATA.ui.choosePlayer.loadError}</p>
+                        <Button onClick={() => setLoadedPortraits(new Set())}>{GAME_DATA.ui.buttons.retry}</Button>
                     </> : <>
                         <div className={`character-selection-content flex flex-col md:flex-row items-center gap-3 w-full relative justify-between ${portraitsReady ? '' : '[&>.player-gallery]:invisible'}`}>
-                            {!portraitsReady && <p role="status" className="absolute inset-0 grid place-items-center font-press text-s text-black">Caricamento personaggi…</p>}
+                            {!portraitsReady && <p role="status" className="absolute inset-0 grid place-items-center font-press text-s text-black">{GAME_DATA.ui.choosePlayer.loadingPortraits}</p>}
                             <PlayersGallery characters={GAME_DATA.characters} onSlideChange={setCharacter}
                                 onPortraitLoad={handlePortraitLoad} onPortraitError={() => setLoadedPortraits('error')} />
                         </div>
-                        <Button disabled={!portraitsReady} className="disabled:opacity-50" onClick={() => setStep(1)}>Avanti</Button>
+                        <Button disabled={!portraitsReady} className="disabled:opacity-50" onClick={() => setStep(1)}>{GAME_DATA.ui.buttons.next}</Button>
                     </>}
                 </> : <>
                     <SetDifficulty />
-                    <Button onClick={handleChoose}>Start Game</Button>
+                    <Button onClick={handleChoose}>{GAME_DATA.ui.buttons.startGame}</Button>
                 </>
             }
         </div>
