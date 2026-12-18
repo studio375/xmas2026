@@ -95,7 +95,7 @@ export const PhaserGame = forwardRef<IRefPhaserGame, { paused: boolean, orientat
     }, []);
 
     return (
-        <div id="game-container" className={`relative size-full opacity-0 ${gameStep==='revealGuilty'&&'grayscale-50'}`} ref={divRef}></div>
+        <div id="game-container" className={`relative size-full opacity-0 transition-filter ${(gameStep==='revealGuilty' || gameStep==='gameResult')&&'grayscale-50'}`} ref={divRef}></div>
     );
 
 });

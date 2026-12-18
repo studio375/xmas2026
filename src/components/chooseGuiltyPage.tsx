@@ -30,6 +30,13 @@ export default function ChooseGuiltyPage() {
         if(!selectedGuilty || !guilty) return;
         setShowComponents([]);
         var tml = gsap.timeline();
+
+        //faccio un preload dell'immagine di arresto che arriverà dopo
+        const isWin = selectedGuilty === guilty;
+        const portrait = new window.Image();
+        portrait.fetchPriority = "low";
+        portrait.src = `/assets/characters/${selectedGuilty?.name}/${selectedGuilty?.name.toLocaleLowerCase()}-${isWin ? "win" : "lose"}.webp`;
+
         tml.to(firstSectionRef.current, { opacity: 0, duration: 1 })
             .to(secondSectionRef.current, { opacity: 1, duration: 1, delay: 0.5 })
             .to(fadeText.current, { opacity: 1, duration: 2 })
