@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Button from './button';
 
 const touchPointer = '(pointer: coarse)';
@@ -25,6 +25,7 @@ export default function FullscreenButton({force=false}) {
     const mode = useSyncExternalStore(subscribe, getMode, () => 'unavailable');
     const [pending, setPending] = useState(false);
     const [message, setMessage] = useState('');
+    const ref = useRef<HTMLDivElement>(null);
     if (mode === 'unavailable') return null;
     const toggle = async () => {
         setMessage('');
@@ -42,21 +43,12 @@ export default function FullscreenButton({force=false}) {
         }
     };
 
-    useEffect(() => {
-        if(force){
-            (async () => {
-                try {
-                    await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
-                } catch (error) {
-                    console.error('Failed to enter fullscreen mode:', error);
-                }
-            })();
-        }
-    }, [force]);
+    if(force){
+        toggle();
+        return null;
+    }
 
-    if(force) return null;
-
-    return <div className="flex flex-col items-center gap-1">
+    return <div ref={ref} className="flex flex-col items-center gap-1">
         <Button onClick={toggle} disabled={pending}>{mode === 'exit' ? 'Esci da schermo intero' : 'Schermo intero'}</Button>
         {message && <p role="status" className="max-w-[32ch] rounded bg-black/80 px-1 py-[4px] text-center text-xs text-white">{message}</p>}
     </div>;
