@@ -41,8 +41,14 @@ export default function Home() {
                     <AppWithoutSSR orientationBlocked={blocked} />
                 </div>
                 <aside className="orientation-screen font-press">
-                    <h1>{GAME_DATA.ui.site.rotateTitle}</h1>
-                    <p>{GAME_DATA.ui.site.rotateText}</p>
+                    <video
+                        src={`/assets/rotatePhone.mp4`}
+                        autoPlay
+                        playsInline
+                        loop
+                        className="w-full h-full object-contain"
+                        muted={true}
+                    />
                 </aside>
             </main>
         </>

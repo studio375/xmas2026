@@ -2,6 +2,7 @@ import Phaser from "phaser"
 import { GAME_POSITIONS, type ScenePositions } from "@/helpers/objectsPosition";
 import { ASSET_KEYS } from "@/helpers/assets";
 import { GAME_CONFIG } from "@/helpers/gameConfig";
+import { useStore } from "@/store/useStore";
 export class UntouchableElements{
     elements:Phaser.GameObjects.Group;
     private cloudPositions: {x: number, y: number}[] = [];
@@ -34,8 +35,9 @@ export class UntouchableElements{
 
         this.addPlacedElements();
 
-        //add end world element
-        this.addElement(totalWidth-100,this.scene.registry.get('floor-start'), ASSET_KEYS.endWorld, -1);
+        //add end world element (the English version has translated text)
+        const endWorldKey = useStore.getState().language === 'en' ? ASSET_KEYS.endWorldEn : ASSET_KEYS.endWorld;
+        this.addElement(totalWidth-100,this.scene.registry.get('floor-start'), endWorldKey, -1);
     }
 
     // Riposiziona gli elementi fissi lasciando al loro posto le nuvole, che sono casuali.
