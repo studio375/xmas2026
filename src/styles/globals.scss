@@ -560,6 +560,33 @@ body {
     }
 }
 
+.instagram-banner {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 2px solid var(--arcade-color);
+    border-radius: 8px;
+    background: #142522e6;
+    text-align: center;
+
+    p { font-size: 10px; line-height: 1.6; color: #fff; }
+    button {
+        justify-self: center;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 10px;
+        color: #142522;
+        background: var(--arcade-color);
+        border: 0;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+}
+
 @media (pointer: coarse) {
     .keyboard-guide { display: none; }
     .touch-guide { display: block; padding: 1em var(--safe-x); line-height: 1.8; }

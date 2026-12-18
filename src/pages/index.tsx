@@ -1,7 +1,7 @@
 import Head from "next/head";
 import dynamic from "next/dynamic";
 import { Press_Start_2P } from 'next/font/google';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { GAME_DATA as GAME_DATA_IT } from '@/helpers/it/gameData';
 import { GAME_DATA as GAME_DATA_EN } from '@/helpers/en/gameData_en';
 import { useStore } from '@/store/useStore';
@@ -21,10 +21,41 @@ function subscribeToOrientation(notify: () => void) {
     return () => media.removeEventListener('change', notify);
 }
 
+const GAME_LINK = 'https://xmas.375.studio/';
+const noopSubscribe = () => () => {};
+function isInAppBrowser() {
+    return /Instagram|LinkedInApp/i.test(navigator.userAgent);
+}
+
+async function copyGameLink(): Promise<boolean> {
+    try {
+        await navigator.clipboard.writeText(GAME_LINK);
+        return true;
+    } catch {
+        // Instagram's in-app browser can reject the async Clipboard API, so fall back to execCommand.
+        const textarea = document.createElement('textarea');
+        textarea.value = GAME_LINK;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return copied;
+    }
+}
+
 export default function Home() {
     const { language } = useStore();
     const GAME_DATA = language === 'en' ? GAME_DATA_EN : GAME_DATA_IT;
     const blocked = useSyncExternalStore(subscribeToOrientation, () => window.matchMedia(portraitTouch).matches, () => false);
+    const inInAppBrowser = useSyncExternalStore(noopSubscribe, isInAppBrowser, () => false);
+    const [copied, setCopied] = useState(false);
+
+    async function handleCopy() {
+        setCopied(await copyGameLink());
+    }
     return (
         <>
             <Head>
@@ -49,6 +80,15 @@ export default function Home() {
                         className="w-full h-full object-contain"
                         muted={true}
                     />
+                    {inInAppBrowser && (
+                        <div className="instagram-banner" role="note">
+                            <p>Per giocare copia il link e aprilo sul tuo browser</p>
+                            <p>To play, copy the link and open it in your browser</p>
+                            <button type="button" onClick={handleCopy}>
+                                {copied ? 'Copiato! / Copied!' : 'Copia link / Copy link'}
+                            </button>
+                        </div>
+                    )}
                 </aside>
             </main>
         </>
