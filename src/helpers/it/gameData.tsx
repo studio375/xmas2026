@@ -59,6 +59,12 @@ export interface UiTexts {
         attachToBoard: string,
         returnToBoard: string,
     },
+    fullscreen: {
+        enter: string,
+        exit: string,
+        exitHint: string,
+        unavailable: string,
+    },
     labels: {
         openMenu: string,
         menuDialog: string,
@@ -345,6 +351,12 @@ export const GAME_DATA:GameData = {
             visitSite: 'Visita il nostro sito',
             attachToBoard: 'Attacca alla lavagna',
             returnToBoard: 'Torna alla lavagna',
+        },
+        fullscreen: {
+            enter: 'Schermo intero',
+            exit: 'Esci da schermo intero',
+            exitHint: 'Per uscire dallo schermo intero, usa i comandi del browser.',
+            unavailable: 'Schermo intero non disponibile. Prova ad aprire il link nel browser del telefono.',
         },
         labels: {
             openMenu: 'Apri menu',

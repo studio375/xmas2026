@@ -59,6 +59,12 @@ export interface UiTexts {
         attachToBoard: string,
         returnToBoard: string,
     },
+    fullscreen: {
+        enter: string,
+        exit: string,
+        exitHint: string,
+        unavailable: string,
+    },
     labels: {
         openMenu: string,
         menuDialog: string,
@@ -345,6 +351,12 @@ export const GAME_DATA:GameData = {
             visitSite: 'Visit our website',
             attachToBoard: 'Pin to the board',
             returnToBoard: 'Back to the board',
+        },
+        fullscreen: {
+            enter: 'Fullscreen',
+            exit: 'Exit fullscreen',
+            exitHint: 'To exit fullscreen, use your browser controls.',
+            unavailable: 'Fullscreen not available. Try opening the link in your phone browser.',
         },
         labels: {
             openMenu: 'Open menu',
