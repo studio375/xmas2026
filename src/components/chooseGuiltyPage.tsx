@@ -7,6 +7,7 @@ import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
 import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import Button from "./button";
 import { EventBus } from "@/game/EventBus";
+import { characterPolaroidSrc } from "@/helpers/assets";
 
 
 export default function ChooseGuiltyPage() {
@@ -52,7 +53,7 @@ export default function ChooseGuiltyPage() {
             <div className="accusation-grid flex flex-wrap justify-center gap-x-15 gap-y-3">
                 {characters.map(character => (
                     <div key={character.id} className={`w-[calc((100%-450px)/4)] flex items-center justify-center relative cursor-pointer shadow-[1px_1px_20px_0px_#00000021]`} onClick={() => handleClickCharacted(character)}>
-                        <img src={`/assets/characters/${character.name}/${character.name.toLowerCase()}-polaroid.png`} alt={character.name} className="w-full h-full object-cover" />
+                        <img src={characterPolaroidSrc(character.name)} alt={character.name} className="w-full h-full object-cover" />
                         <ArcadeText addClassName="absolute bottom-1 text-black" Tag="span">{character.name}</ArcadeText>
                         <svg className={`suspected-circle ${selectedGuilty?.id === character.id ? 'selected' : ''}`} viewBox="0 0 100 100" aria-hidden="true">
                             <path d="M 75,12 C 40,-2 3,21 7,53 C 10,91 69,99 89,70 C 111,36 82,5 49,9" />

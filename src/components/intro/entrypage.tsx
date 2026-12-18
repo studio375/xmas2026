@@ -1,7 +1,7 @@
 import Button from "../button";
 import FullscreenButton from "../fullscreenButton";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { characterPortraitSrc } from "@/helpers/assets";
+import { characterPolaroidSrc, characterPortraitSrc } from "@/helpers/assets";
 import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
 import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
 import { gsap, SplitText } from "../../helpers/gsap";
@@ -28,9 +28,11 @@ export default function EntryPage({ active }: { active: boolean }) {
         if (!active || !logoAnimated) return;
         //i nomi dei personaggi sono uguali in entrambe le lingue (usati per gli asset), quindi basta una sola fonte
         for (const { name } of GAME_DATA_IT.characters) {
-            const portrait = new window.Image();
-            portrait.fetchPriority = "low";
-            portrait.src = characterPortraitSrc(name);
+            for (const src of [characterPortraitSrc(name), characterPolaroidSrc(name)]) {
+                const image = new window.Image();
+                image.fetchPriority = "low";
+                image.src = src;
+            }
         }
         if(!subtitleRef.current || !buttonRef.current) return;
         var tml = gsap.timeline(); 

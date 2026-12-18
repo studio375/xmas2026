@@ -32,6 +32,10 @@ export function characterPortraitSrc(name: string) {
     return `/assets/characters/${name}/${name.toLowerCase()}-front.png`;
 }
 
+export function characterPolaroidSrc(name: string) {
+    return `/assets/characters/${name}/${name.toLowerCase()}-polaroid.png`;
+}
+
 export const ASSET_PATHS = {
     ground: '/platforms/platform_01.png',
     ground2: '/platforms/platform_02.png',

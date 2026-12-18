@@ -1,7 +1,6 @@
 import { gsap } from "@/helpers/gsap";
 import { useStore } from "@/store/useStore";
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import ArcadeText from "./arcadeText";
 import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
 import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
@@ -33,7 +32,7 @@ export default function GameResult() {
     };
     return (
         <div ref={ref} className="absolute w-full h-full opacity-0 left-0 top-0 flex justify-center items-center">
-            <Image ref={refImage} className="absolute w-full h-full object-cover" src={`/assets/characters/${selectedGuilty?.name}/${selectedGuilty?.name.toLocaleLowerCase()}-${isWin ? "win" : "lose"}.webp`} width={1920} height={1080} alt="" />
+            <img ref={refImage} className="absolute w-full h-full object-cover" src={`/assets/characters/${selectedGuilty?.name}/${selectedGuilty?.name.toLocaleLowerCase()}-${isWin ? "win" : "lose"}.webp`} alt="" />
             <div ref={refPopup} className="classic-window absolute top-1/2 left-1/2 -translate-1/2 w-[50vw] max-xl:w-[76vw] p-3 flex flex-col items-center gap-2 opacity-0">
                 <ArcadeText addClassName="text-black text-[50px] max-xl:text-xl text-center" Tag="span">{popupText.title}</ArcadeText>
                 <ArcadeText addClassName="text-black text-[30px] max-xl:text-m text-center" Tag="span">{popupText.paragraph}</ArcadeText>
