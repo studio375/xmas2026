@@ -34,7 +34,10 @@ export default function Home() {
                 <link rel="icon" href="/favicon.png" />
             </Head>
             <main className={`${press_start.variable}`}>
-                <div inert={blocked}>
+                {/* display:none keeps the app mounted (game state survives rotation) but stops its
+                    off-screen elements from widening the mobile layout viewport, which made the
+                    rotate-device screen load zoomed in. */}
+                <div inert={blocked} hidden={blocked}>
                     <AppWithoutSSR orientationBlocked={blocked} />
                 </div>
                 <aside className="orientation-screen font-press">
