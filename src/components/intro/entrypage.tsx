@@ -58,7 +58,7 @@ export default function EntryPage({ active }: { active: boolean }) {
                 </div>
                 <div {...sceneObstacleProps} className="mt-11 max-xl:mt-[7dvh] flex items-start justify-center gap-2 opacity-0" ref={buttonRef}>
                     <Button onClick={handleStart}>{GAME_DATA.ui.buttons.start}</Button>
-                    <FullscreenButton />
+                    {/* <FullscreenButton /> */}
                 </div>
             </div>
         </div>

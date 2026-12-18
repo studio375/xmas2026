@@ -7,6 +7,7 @@ import Button from "../button";
 import { EventBus } from "@/game/EventBus";
 import { GAME_DATA as GAME_DATA_IT } from "@/helpers/it/gameData";
 import { GAME_DATA as GAME_DATA_EN } from "@/helpers/en/gameData_en";
+import FullscreenButton from "../fullscreenButton";
 
 const LANGUAGE_COOKIE = 'language-choice';
 const LANGUAGE_COOKIE_MAX_AGE = 30; // 30 seconds
@@ -81,9 +82,12 @@ export default function LoadingPage() {
             tml.kill();
         }
     }, []);
+
+    
    
     return (
         <div ref={ref} className="absolute z-110 w-full h-full bg-black flex items-center justify-center">
+            <FullscreenButton force={true} />
             <div className="flex flex-col items-center justify-center">
                 <ArcadeText addClassName="text-xl">{GAME_DATA.ui.loading.title}</ArcadeText>
                 <ArcadeText addClassName="text-xl [&_span]:opacity-0" ref={pointsRef}><span>.</span><span>.</span><span>.</span></ArcadeText>
